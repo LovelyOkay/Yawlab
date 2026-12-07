@@ -1,5 +1,12 @@
 # YawLab · FPS 腰射 yaw 实测与灵敏度换算
 
+[![build](https://github.com/LovelyOkay/YawLab/actions/workflows/build.yml/badge.svg)](https://github.com/LovelyOkay/YawLab/actions/workflows/build.yml)
+[![release](https://img.shields.io/github/v/release/LovelyOkay/YawLab?label=release)](https://github.com/LovelyOkay/YawLab/releases/latest)
+[![license](https://img.shields.io/github/license/LovelyOkay/YawLab)](LICENSE)
+[![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%20x64-2ea44f)](#运行要求)
+
+> **下载免安装版**：[GitHub Releases](https://github.com/LovelyOkay/YawLab/releases/latest) → `YawLab-1.1.0-portable.zip`。解压即用，不需要安装 .NET 8。
+
 YawLab 是一个 Windows 本地小工具：用 **SendInput 相对鼠标位移** 替你在游戏训练场里转一整圈，你只需要盯着准星、按 F7/F8 加减，直到准星回到起点；工具据此算出这个游戏的 **yaw（°/count）** 和 **cm/360**，再换算到另一个游戏。
 
 它参考 KovaaK's SensitivityMatcher 的“软件替人转、人眼看结果”的标定思路，但不读取游戏内存、不注入进程、不修改游戏文件。
@@ -46,7 +53,7 @@ YawLab 是一个 Windows 本地小工具：用 **SendInput 相对鼠标位移** 
 
 ## 直接运行
 
-1. 解压 `YawLab-1.1.0-portable.zip`。
+1. 从 [Releases](https://github.com/LovelyOkay/YawLab/releases/latest) 下载并解压 `YawLab-1.1.0-portable.zip`。
 2. 双击 `YawLab.exe`。
 3. 想便携保存数据，就在 exe 同目录放一个空文件 `portable.txt`（压缩包已带）。否则数据写到 `%LocalAppData%\YawLab`。
 4. 首次运行 Windows 可能弹 SmartScreen；这是未签名单文件 exe 的正常提示。确认来源后选择“更多信息 → 仍要运行”，或自行用源码构建。
@@ -172,7 +179,7 @@ cm/360 = 2.54 × 5143 ÷ 800 = 16.33 cm
 
 | 游戏 | 腰射 yaw (°/count) | 标记 | 备注 |
 |---|---:|---|---|
-| VALORANT / 无畏契约 | 0.07 | 已验证 | Riot 官方口径；社区长期验证 |
+| VALORANT / 无畏契约 | 0.07 | 已验证 | 社区长期复现；Riot 未公开逐项 yaw 表 |
 | CS2 | 0.022 | 已验证 | Source 2 |
 | CS:GO | 0.022 | 已验证 | Source |
 | Apex 英雄 | 0.022 | 已验证 | Source |
@@ -184,6 +191,8 @@ cm/360 = 2.54 × 5143 ÷ 800 = 16.33 cm
 | 三角洲行动 | 0.022 | **待实测** | 社区估计；另有 0.005555 说法，必须用本工具复核 |
 
 数据库是**换算起点**，不是“绝对真理”。游戏版本、输入曲线、FOV 方案都可能变化；以你在当前版本训练场的实测结果为准。自定义预设会存在本地，不覆盖内置表。
+
+> “已验证”表示**社区长期复现或引擎公开常量**，不是厂商逐项认证。每个值的置信度、依据和复核方法见 [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md)。
 
 ## 快捷键
 
@@ -218,7 +227,9 @@ cd yawlab
 release\YawLab.exe
 ```
 
-构建脚本用 SDK 里的 `csc.dll` 直接编译，引用 GAC 里的 WPF 程序集；XAML 以 loose XAML 资源嵌入，运行时 `XamlReader.Load`，因此不需要 MSBuild/BAML。脚本会自动寻找 `C:\Program Files\dotnet\sdk\*\Roslyn\bincore\csc.dll`；如果你的 SDK 不在默认位置，改脚本顶部的 `$sdkRoot` 即可。
+构建脚本用 SDK 里的 `csc.dll` 直接编译，引用 GAC 里的 WPF 程序集；XAML 以 loose XAML 资源嵌入，运行时 `XamlReader.Load`，因此不需要 MSBuild/BAML。
+
+脚本会依次从 `PATH`、`ProgramFiles`、`ProgramFiles(x86)`、`%LOCALAPPDATA%\Microsoft\dotnet` 查找 `dotnet`，再找 `sdk\*\Roslyn\bincore\csc.dll`；也可以通过 `DOTNET_ROOT` 指定 SDK 根目录。框架程序集从 `%WINDIR%\Microsoft.NET` 定位，不再写死盘符。
 
 ### 测试
 
@@ -232,17 +243,40 @@ release\YawLab.exe
 
 `-InputTest` 会验证：注入 200 counts（分 4 段）后，Raw Input 接收端累计正好 200 counts。它不替代真实游戏测试。
 
+### 打包免安装 zip
+
+```powershell
+.\build.ps1 -Package
+```
+
+产物：
+
+```text
+release\YawLab-1.1.0-portable.zip
+release\SHA256SUMS.txt
+```
+
+zip 内包含 exe、`portable.txt`、README、LICENSE、`docs/` 和 `screenshots/`；每次构建都会重新计算 SHA256。
+
+### CI
+
+- `.github/workflows/build.yml`：每次 push/PR 在 `windows-latest` 上构建并跑 35 项核心测试，上传 zip artifact。
+- `.github/workflows/release.yml`：推送 `v*` 标签时构建、测试、打包并创建 GitHub Release。
+
+`-InputTest` 需要可交互桌面，CI 里不运行；它保留给本地验证。
+
 ### 目录
 
 ```text
 yawlab/
   src/                 # 应用源码（WPF + Win32 服务）
-  assets/              # games.json、图标
+  assets/              # games.json、图标、portable.txt 模板
   tests/               # 核心自测 + SendInput 往返自测
-  docs/                # 标定细节、故障排查
-  release/             # YawLab.exe、portable.txt
+  docs/                # 标定细节、数据来源、发布说明
+  .github/workflows/   # 构建 CI / 标签发布
   screenshots/         # 文档截图
   build.ps1
+  LICENSE
 ```
 
 ## 数据目录与卸载
@@ -283,7 +317,17 @@ yawlab/
 
 - KovaaK's SensitivityMatcher（思路参考）：<https://github.com/KovaaK/SensitivityMatcher>
 - Sensswap 灵敏度换算社区：<https://sensswap.com>
-- 内置 yaw 值来自公开社区口径与长期验证；三角洲行动等标记“待实测”的条目请以本工具结果为准。
+- Mouse Sensitivity 社区换算器：<https://www.mouse-sensitivity.com/>
+- 每个内置值的置信度和复核方法：[docs/DATA_SOURCES.md](docs/DATA_SOURCES.md)
+- 三角洲行动等标记“待实测”的条目请以本工具结果为准。
+
+## English summary
+
+YawLab is a portable Windows x64 tool for measuring a game's hip-fire yaw with synthetic relative mouse counts, then converting sensitivity between games. It does not read game memory, inject processes or modify game files. Use it only in a training range. See [Releases](https://github.com/LovelyOkay/YawLab/releases/latest) for the ready-to-run zip, and [docs/CALIBRATION.md](docs/CALIBRATION.md) for the measurement procedure.
+
+## License
+
+[MIT](LICENSE) © 2026 LovelyOkay. 内置 yaw 数值和第三方链接仅作社区参考，不代表游戏厂商授权或认证。
 
 ## 版本
 

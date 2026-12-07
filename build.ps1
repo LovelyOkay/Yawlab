@@ -1,5 +1,9 @@
 #requires -Version 5.1
-param([switch]$Test, [switch]$InputTest)
+param(
+    [switch]$Test,
+    [switch]$InputTest,
+    [switch]$Package
+)
 <#
   YawLab offline build.
 
@@ -15,16 +19,47 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
 Set-Location $root
 
-$sdkRoot = 'C:\Program Files\dotnet\sdk'
-$csc = Get-ChildItem -LiteralPath $sdkRoot -Directory -ErrorAction SilentlyContinue |
-    Sort-Object Name -Descending |
-    ForEach-Object { Join-Path $_.FullName 'Roslyn\bincore\csc.dll' } |
-    Where-Object { Test-Path -LiteralPath $_ } |
+# Locate dotnet from PATH, DOTNET_ROOT, or the usual per-machine/per-user installs.
+# This keeps the script usable on GitHub Actions, x86 PowerShell and custom SDK roots.
+$dotnetCandidates = @()
+$dotnetCommand = Get-Command dotnet -ErrorAction SilentlyContinue
+if ($dotnetCommand) { $dotnetCandidates += $dotnetCommand.Source }
+if ($env:ProgramFiles) { $dotnetCandidates += (Join-Path $env:ProgramFiles 'dotnet\dotnet.exe') }
+if (${env:ProgramFiles(x86)}) { $dotnetCandidates += (Join-Path ${env:ProgramFiles(x86)} 'dotnet\dotnet.exe') }
+if ($env:LOCALAPPDATA) { $dotnetCandidates += (Join-Path $env:LOCALAPPDATA 'Microsoft\dotnet\dotnet.exe') }
+$dotnet = $dotnetCandidates |
+    Where-Object { $_ -and (Test-Path -LiteralPath $_) } |
     Select-Object -First 1
-$dotnet = 'C:\Program Files\dotnet\dotnet.exe'
-$fx = 'C:\Windows\Microsoft.NET\Framework64\v4.0.30319'
-$gacMsil = 'C:\Windows\Microsoft.NET\assembly\GAC_MSIL'
-$gac64 = 'C:\Windows\Microsoft.NET\assembly\GAC_64'
+
+$dotnetRoots = @()
+if ($env:DOTNET_ROOT) { $dotnetRoots += $env:DOTNET_ROOT }
+if ($dotnet) { $dotnetRoots += (Split-Path -Parent $dotnet) }
+if ($env:ProgramFiles) { $dotnetRoots += (Join-Path $env:ProgramFiles 'dotnet') }
+if (${env:ProgramFiles(x86)}) { $dotnetRoots += (Join-Path ${env:ProgramFiles(x86)} 'dotnet') }
+if ($env:LOCALAPPDATA) { $dotnetRoots += (Join-Path $env:LOCALAPPDATA 'Microsoft\dotnet') }
+$dotnetRoots = $dotnetRoots |
+    Where-Object { $_ -and (Test-Path -LiteralPath $_) } |
+    Select-Object -Unique
+
+$csc = $null
+foreach ($rootCandidate in $dotnetRoots) {
+    $sdkRoot = Join-Path $rootCandidate 'sdk'
+    if (-not (Test-Path -LiteralPath $sdkRoot)) { continue }
+    $candidate = Get-ChildItem -LiteralPath $sdkRoot -Directory -ErrorAction SilentlyContinue |
+        Sort-Object Name -Descending |
+        ForEach-Object { Join-Path $_.FullName 'Roslyn\bincore\csc.dll' } |
+        Where-Object { Test-Path -LiteralPath $_ } |
+        Select-Object -First 1
+    if ($candidate) { $csc = $candidate; break }
+}
+
+$windowsRoot = $env:WINDIR
+if (-not $windowsRoot) { $windowsRoot = $env:SystemRoot }
+if (-not $windowsRoot) { $windowsRoot = 'C:\Windows' }
+$fx = Join-Path $windowsRoot 'Microsoft.NET\Framework64\v4.0.30319'
+$gacRoot = Join-Path $windowsRoot 'Microsoft.NET\assembly'
+$gacMsil = Join-Path $gacRoot 'GAC_MSIL'
+$gac64 = Join-Path $gacRoot 'GAC_64'
 
 $refs = @(
     (Join-Path $fx 'mscorlib.dll'),
@@ -39,9 +74,17 @@ $refs = @(
     (Join-Path $gacMsil 'System.Web.Extensions\v4.0_4.0.0.0__31bf3856ad364e35\System.Web.Extensions.dll')
 )
 
-if (-not $csc) { throw "Roslyn csc.dll not found; install .NET SDK 8 or newer." }
-foreach ($path in @($csc, $dotnet) + $refs) {
-    if (-not (Test-Path -LiteralPath $path)) { throw "Missing build dependency: $path" }
+$dependencies = @($csc, $dotnet) + $refs
+$missing = $dependencies |
+    Where-Object { $_ -and -not (Test-Path -LiteralPath $_) }
+if (-not $dotnet) {
+    throw "dotnet.exe not found; install the .NET SDK and make sure dotnet is on PATH."
+}
+if (-not $csc) {
+    throw "Roslyn csc.dll not found; install .NET SDK 8 or newer (or set DOTNET_ROOT)."
+}
+if ($missing) {
+    throw ("Missing build dependency:`n - " + ($missing -join "`n - "))
 }
 
 $sources = @()
@@ -97,6 +140,46 @@ if (-not (Test-Path -LiteralPath $exe)) { throw "csc did not produce $exe" }
 $item = Get-Item -LiteralPath $exe
 Write-Host ("Built: {0} ({1:N0} bytes)" -f $item.FullName, $item.Length)
 Write-Host "Run:   $exe"
+
+if ($Package) {
+    # Keep packaging here so local builds and GitHub Actions produce the same zip.
+    $version = $item.VersionInfo.ProductVersion
+    if ([string]::IsNullOrWhiteSpace($version)) { $version = 'dev' }
+    if ($version -match '^\d+\.\d+\.\d+') { $version = $Matches[0] }
+    $packageRoot = Join-Path $build ("package-" + $version)
+    $stage = Join-Path $packageRoot 'YawLab'
+    if (Test-Path -LiteralPath $packageRoot) {
+        Remove-Item -LiteralPath $packageRoot -Recurse -Force
+    }
+    New-Item -ItemType Directory -Force -Path (Join-Path $stage 'docs') | Out-Null
+    New-Item -ItemType Directory -Force -Path (Join-Path $stage 'screenshots') | Out-Null
+
+    Copy-Item -LiteralPath $exe -Destination $stage -Force
+    Copy-Item -LiteralPath (Join-Path $root 'assets\portable.txt') -Destination $stage -Force
+    Copy-Item -LiteralPath (Join-Path $root 'README.md') -Destination $stage -Force
+    Copy-Item -LiteralPath (Join-Path $root 'LICENSE') -Destination $stage -Force
+    Copy-Item -LiteralPath (Join-Path $root 'docs\CALIBRATION.md') -Destination (Join-Path $stage 'docs') -Force
+    Copy-Item -LiteralPath (Join-Path $root 'docs\DATA_SOURCES.md') -Destination (Join-Path $stage 'docs') -Force
+    Copy-Item -LiteralPath (Join-Path $root 'docs\RELEASE_NOTES.md') -Destination (Join-Path $stage 'docs') -Force
+    Copy-Item -LiteralPath (Join-Path $root 'screenshots\measure.png') -Destination (Join-Path $stage 'screenshots') -Force
+    Copy-Item -LiteralPath (Join-Path $root 'screenshots\convert.png') -Destination (Join-Path $stage 'screenshots') -Force
+    Copy-Item -LiteralPath (Join-Path $root 'screenshots\hud.png') -Destination (Join-Path $stage 'screenshots') -Force
+
+    $zipName = "YawLab-$version-portable.zip"
+    $zipPath = Join-Path $release $zipName
+    if (Test-Path -LiteralPath $zipPath) { Remove-Item -LiteralPath $zipPath -Force }
+    Compress-Archive -Path $stage -DestinationPath $zipPath -CompressionLevel Optimal
+
+    $exeHash = (Get-FileHash -LiteralPath $exe -Algorithm SHA256).Hash
+    $zipHash = (Get-FileHash -LiteralPath $zipPath -Algorithm SHA256).Hash
+    @(
+        "YawLab.exe  $exeHash",
+        "$zipName  $zipHash"
+    ) | Set-Content -LiteralPath (Join-Path $release 'SHA256SUMS.txt') -Encoding ASCII
+
+    Write-Host "Package: $zipPath"
+    Write-Host "SHA256:  $zipHash"
+}
 
 if ($Test) {
     $testExe = Join-Path $build 'SelfTest.exe'

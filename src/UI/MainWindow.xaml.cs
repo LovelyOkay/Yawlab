@@ -1811,7 +1811,9 @@ namespace YawLab.UI
             _settings.CountsPerTurn = _state == null ? 0 : _state.CountsPerTurn;
             _settings.Step = _state == null ? _settings.Step : _state.Step;
             _settings.AutoStep = _state == null ? _settings.AutoStep : _state.AutoStep;
-            _settings.DirectionRight = _settings.DirectionRight;
+            _settings.DirectionRight = _dirRight != null
+                ? _dirRight.IsChecked == true
+                : _settings.DirectionRight;
             _settings.VerifyTurns = Math.Max(2, Math.Min(20, ReadInt(_verifyTurnsBox, _settings.VerifyTurns)));
             _settings.ResultPrecision = ReadPrecision();
             _settings.AdsMode = _adsModeCheck.IsChecked == true;

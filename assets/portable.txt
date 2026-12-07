@@ -1,0 +1,1 @@
+Portable mode: data stays in YawLabData next to the exe.
