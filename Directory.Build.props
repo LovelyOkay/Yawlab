@@ -1,0 +1,20 @@
+<Project>
+  <!-- 版本号唯一来源：仓库根目录 version.txt（由 release-please 自动维护，勿手改）。 -->
+  <PropertyGroup>
+    <YawLabVersion>$([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)version.txt').Trim())</YawLabVersion>
+    <Version>$(YawLabVersion)</Version>
+    <InformationalVersion>$(YawLabVersion)</InformationalVersion>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+
+    <Product>YawLab</Product>
+    <Description>FPS hip-fire yaw measurement and sensitivity converter</Description>
+    <Copyright>© 2026 LovelyOkay</Copyright>
+
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Deterministic>true</Deterministic>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+</Project>
