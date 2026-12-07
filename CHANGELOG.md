@@ -2,6 +2,13 @@
 
 本文件由 [release-please](https://github.com/googleapis/release-please) 根据 Conventional Commits 自动生成，请勿手动编辑。版本号遵循 [语义化版本 2.0.0](https://semver.org/lang/zh-CN/)。
 
+## [2.1.0](https://github.com/LovelyOkay/Yawlab/compare/v2.0.0...v2.1.0) (2026-12-07)
+
+
+### 新功能
+
+* **ui:** 重构为 Fluent 2 侧边导航界面 ([3f7d127](https://github.com/LovelyOkay/Yawlab/commit/3f7d1278920b4fe68b5022faa79a1c0f7b037d07))
+
 ## [2.0.0](https://github.com/LovelyOkay/Yawlab/compare/v1.1.0...v2.0.0) (2026-12-07)
 
 
