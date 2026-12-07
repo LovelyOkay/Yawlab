@@ -2,6 +2,7 @@ name: pr-title
 
 # PR 采用 squash 合并，PR 标题即最终提交信息，必须符合 Conventional Commits，
 # 且描述部分须为中文，例如：feat(hud): 支持选择显示器
+# 只用 GitHub 官方的 actions/github-script，不引入第三方 action。
 on:
   pull_request_target:
     types: [opened, edited, synchronize, reopened]
@@ -14,24 +15,22 @@ jobs:
     name: 检查 PR 标题
     runs-on: ubuntu-latest
     steps:
-      - uses: amannn/action-semantic-pull-request@v5
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/github-script@v7
         with:
-          types: |
-            feat
-            fix
-            perf
-            refactor
-            docs
-            style
-            test
-            build
-            ci
-            chore
-            revert
-          requireScope: false
-          subjectPattern: ^.*[一-鿿].*$
-          subjectPatternError: |
-            PR 标题的描述部分必须包含中文，例如 "feat(hud): 支持选择显示器"。
-            当前描述："{subject}"
+          script: |
+            const title = context.payload.pull_request.title;
+            const types = ['feat', 'fix', 'perf', 'refactor', 'docs', 'style', 'test', 'build', 'ci', 'chore', 'revert'];
+            const m = /^(\w+)(\([\w\-.\/]+\))?(!)?: (.+)$/u.exec(title);
+            if (!m) {
+              core.setFailed(`PR 标题不符合 Conventional Commits：「${title}」。格式：type(scope): 中文描述，例如 feat(hud): 支持选择显示器`);
+              return;
+            }
+            if (!types.includes(m[1])) {
+              core.setFailed(`不支持的类型「${m[1]}」，可用：${types.join(', ')}`);
+              return;
+            }
+            if (!/\p{Script=Han}/u.test(m[4])) {
+              core.setFailed(`PR 标题的描述部分必须包含中文，当前描述：「${m[4]}」`);
+              return;
+            }
+            core.info(`PR 标题检查通过：${title}`);
