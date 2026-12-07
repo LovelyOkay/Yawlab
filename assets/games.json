@@ -1,0 +1,126 @@
+{
+  "version": 1,
+  "updated": "2026-12-07",
+  "games": [
+    {
+      "id": "valorant",
+      "name": "VALORANT",
+      "nameZh": "无畏契约",
+      "aliases": ["Valorant", "瓦罗兰特"],
+      "engine": "Unreal Engine 4",
+      "hipYaw": 0.07,
+      "adsMultiplier": 1.0,
+      "adsNote": "ADS 倍率 = 游戏内开镜灵敏度倍率，默认 1.00。",
+      "source": "verified",
+      "sourceNote": "Riot 官方口径；社区长期验证。"
+    },
+    {
+      "id": "cs2",
+      "name": "Counter-Strike 2",
+      "nameZh": "CS2",
+      "aliases": ["CS2", "Counter-Strike 2"],
+      "engine": "Source 2",
+      "hipYaw": 0.022,
+      "adsMultiplier": 1.0,
+      "adsNote": "ADS 倍率约等于 zoom_sensitivity_ratio；不同倍镜的 FOV 曲线可能不同。",
+      "source": "verified",
+      "sourceNote": "Valve/Source 2；社区长期验证。"
+    },
+    {
+      "id": "csgo",
+      "name": "Counter-Strike: Global Offensive",
+      "nameZh": "CS:GO",
+      "aliases": ["CSGO", "CS:GO"],
+      "engine": "Source",
+      "hipYaw": 0.022,
+      "adsMultiplier": 1.0,
+      "adsNote": "ADS 倍率约等于 zoom_sensitivity_ratio；不同倍镜的 FOV 曲线可能不同。",
+      "source": "verified",
+      "sourceNote": "Valve/Source；社区长期验证。"
+    },
+    {
+      "id": "apex",
+      "name": "Apex Legends",
+      "nameZh": "Apex 英雄",
+      "aliases": ["Apex"],
+      "engine": "Source",
+      "hipYaw": 0.022,
+      "adsMultiplier": 1.0,
+      "adsNote": "ADS 倍率 = 开镜灵敏度倍率；每个倍镜可单独设置。",
+      "source": "verified",
+      "sourceNote": "Source 引擎；社区长期验证。"
+    },
+    {
+      "id": "overwatch2",
+      "name": "Overwatch 2",
+      "nameZh": "守望先锋 2",
+      "aliases": ["OW2", "Overwatch"],
+      "engine": "Overwatch Engine",
+      "hipYaw": 0.0066,
+      "adsMultiplier": 1.0,
+      "adsNote": "ADS 倍率 = 开镜相对灵敏度；默认 100% 时按 1.00 计算。",
+      "source": "verified",
+      "sourceNote": "社区长期验证。"
+    },
+    {
+      "id": "cod-warzone",
+      "name": "Call of Duty: Warzone / MW3",
+      "nameZh": "使命召唤：战区 / MW3",
+      "aliases": ["COD", "Warzone", "MW3", "使命召唤"],
+      "engine": "IW Engine",
+      "hipYaw": 0.0066,
+      "adsMultiplier": 1.0,
+      "adsNote": "ADS 倍率 = 开镜灵敏度倍率。",
+      "source": "verified",
+      "sourceNote": "社区长期验证。"
+    },
+    {
+      "id": "destiny2",
+      "name": "Destiny 2",
+      "nameZh": "命运 2",
+      "aliases": ["Destiny"],
+      "engine": "Tiger Engine",
+      "hipYaw": 0.0066,
+      "adsMultiplier": 1.0,
+      "adsNote": "ADS 倍率 = 开镜灵敏度倍率。",
+      "source": "verified",
+      "sourceNote": "社区长期验证。"
+    },
+    {
+      "id": "fortnite",
+      "name": "Fortnite",
+      "nameZh": "堡垒之夜",
+      "aliases": ["FN"],
+      "engine": "Unreal Engine",
+      "hipYaw": 0.005555,
+      "adsMultiplier": 1.0,
+      "adsNote": "ADS 倍率 = 开镜灵敏度倍率。",
+      "source": "verified",
+      "sourceNote": "Unreal 标准 yaw；社区长期验证。"
+    },
+    {
+      "id": "tarkov",
+      "name": "Escape from Tarkov",
+      "nameZh": "逃离塔科夫",
+      "aliases": ["EFT", "Tarkov"],
+      "engine": "Unity",
+      "hipYaw": 0.125,
+      "adsMultiplier": 1.0,
+      "adsNote": "ADS 倍率 = 瞄准灵敏度相对值，默认 1.00；开镜灵敏度可在游戏内单独设置。",
+      "source": "community",
+      "sourceNote": "社区实测值 0.125；建议用本工具复核。"
+    },
+    {
+      "id": "delta-force",
+      "name": "Delta Force",
+      "nameZh": "三角洲行动",
+      "aliases": ["Delta", "三角洲"],
+      "engine": "Unreal Engine",
+      "hipYaw": 0.022,
+      "adsMultiplier": 1.0,
+      "adsNote": "ADS 倍率 = 开镜灵敏度倍率；数值随版本可能变化。",
+      "source": "pending",
+      "sourceNote": "社区估计 0.022，仍有 0.005555 的说法；标注为待实测。"
+    }
+  ]
+}
