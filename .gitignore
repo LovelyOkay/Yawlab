@@ -2,6 +2,8 @@
 .build_tmp/
 .dotnet/
 _exe_test/
+test-build*/
+TestResults/
 release/
 bin/
 obj/
