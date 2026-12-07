@@ -217,15 +217,11 @@ cm/360 = 2.54 × 5143 ÷ 800 = 16.33 cm
 - .NET Framework 4.8 运行时 + WPF（Windows 自带）
 
 ```powershell
-cd yawlab
 .\build.ps1
 ```
 
-产物：
+产物输出到本地 `release\YawLab.exe`（该目录被 .gitignore 排除，成品走 GitHub Releases，不进 Git）。
 
-```text
-release\YawLab.exe
-```
 
 构建脚本用 SDK 里的 `csc.dll` 直接编译，引用 GAC 里的 WPF 程序集；XAML 以 loose XAML 资源嵌入，运行时 `XamlReader.Load`，因此不需要 MSBuild/BAML。
 
