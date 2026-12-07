@@ -51,8 +51,8 @@ namespace YawLab.UI
                 " · 样本 " + _samples.Count + " 个 · 平均 yaw " + Format(CurrentYaw(), 6) + " °/count";
             _overlayErrorText.Visibility = Visibility.Collapsed;
             _overlayPrimaryButton.Content = "保存预设";
-            _overlayPrimaryButton.Background = Brush("#66E3C4");
-            _overlayPrimaryButton.Foreground = Brush("#07140F");
+            _overlayPrimaryButton.Background = Brush("#5E6AD2");
+            _overlayPrimaryButton.Foreground = Brush("#FFFFFF");
             _overlaySecondaryButton.Content = "取消";
             _overlay.Visibility = Visibility.Visible;
             Dispatcher.BeginInvoke(new Action(() => { _presetNameBox.Focus(); _presetNameBox.SelectAll(); }));
@@ -78,8 +78,8 @@ namespace YawLab.UI
             _overlayFieldsPanel.Visibility = Visibility.Collapsed;
             _overlayErrorText.Visibility = Visibility.Collapsed;
             _overlayPrimaryButton.Content = primaryText;
-            _overlayPrimaryButton.Background = Brush("#FF7F8E");
-            _overlayPrimaryButton.Foreground = Brush("#1A070B");
+            _overlayPrimaryButton.Background = Brush("#F5A3A3");
+            _overlayPrimaryButton.Foreground = Brush("#FFFFFF");
             _overlaySecondaryButton.Content = secondaryText;
             _overlay.Visibility = Visibility.Visible;
         }

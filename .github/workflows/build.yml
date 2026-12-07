@@ -38,6 +38,19 @@ jobs:
         shell: pwsh
         run: ./build.ps1 -Test -Package
 
+      - name: Screenshot main window
+        shell: pwsh
+        run: ./tools/screenshot.ps1 -Exe .build/publish-sc/YawLab.exe -Out screenshots-ci/main.png
+
+      - name: Upload screenshot
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: YawLab-screenshot
+          path: screenshots-ci/
+          if-no-files-found: warn
+          retention-days: 14
+
       - name: Upload portable zip
         uses: actions/upload-artifact@v4
         with:

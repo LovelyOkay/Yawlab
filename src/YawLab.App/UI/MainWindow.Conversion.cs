@@ -189,10 +189,10 @@ namespace YawLab.UI
                 : "目标腰射 yaw";
 
             bool consistent = conversion.CmMatches;
-            _cmMatchChip.Background = Brush(targetSens <= 0 ? "#1A2230" : (consistent ? "#142A25" : "#341F1A"));
-            _cmMatchChip.BorderBrush = Brush(targetSens <= 0 ? "#2A3A50" : (consistent ? "#2B6A58" : "#77452F"));
+            _cmMatchChip.Background = Brush(targetSens <= 0 ? "#23252A" : (consistent ? "#1A1B1E" : "#23252A"));
+            _cmMatchChip.BorderBrush = Brush(targetSens <= 0 ? "#2E3036" : (consistent ? "#3E4148" : "#3E4148"));
             _cmMatchText.Text = targetSens <= 0 ? "无法计算" : (consistent ? "cm/360 一致" : "cm/360 不一致");
-            _cmMatchText.Foreground = Brush(targetSens <= 0 ? "#7E8CA3" : (consistent ? "#72E0A6" : "#F2B45C"));
+            _cmMatchText.Foreground = Brush(targetSens <= 0 ? "#8A8F98" : (consistent ? "#4CB782" : "#F2C94C"));
 
             _formulaYawText.Text = "源 yaw = " + Format(sourceYaw, 6) + " °/count   ·   目标 yaw = " + Format(targetYaw, 6) + " °/count";
             _formulaCmText.Text = sourceSens > 0 && sourceYaw > 0

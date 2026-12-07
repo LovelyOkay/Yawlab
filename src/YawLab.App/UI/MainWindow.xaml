@@ -1,47 +1,39 @@
 <Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       x:Name="RootGrid"
-      Background="#0A0D13"
+      Background="#08090A"
       TextOptions.TextFormattingMode="Display"
       TextOptions.TextRenderingMode="ClearType"
       UseLayoutRounding="True"
       SnapsToDevicePixels="True">
 
     <Grid.Resources>
-        <SolidColorBrush x:Key="Bg" Color="#0A0D13"/>
-        <SolidColorBrush x:Key="Surface" Color="#111722"/>
-        <SolidColorBrush x:Key="Surface2" Color="#16202D"/>
-        <SolidColorBrush x:Key="Surface3" Color="#1B2736"/>
-        <SolidColorBrush x:Key="Line" Color="#233044"/>
-        <SolidColorBrush x:Key="LineSoft" Color="#1A2432"/>
-        <SolidColorBrush x:Key="Text" Color="#E8F0FA"/>
-        <SolidColorBrush x:Key="Muted" Color="#8797AC"/>
-        <SolidColorBrush x:Key="Dim" Color="#5F7189"/>
-        <SolidColorBrush x:Key="Accent" Color="#66E3C4"/>
-        <SolidColorBrush x:Key="AccentDeep" Color="#173B33"/>
-        <SolidColorBrush x:Key="Accent2" Color="#86A9FF"/>
-        <SolidColorBrush x:Key="Warn" Color="#F2B45C"/>
-        <SolidColorBrush x:Key="Danger" Color="#FF7F8E"/>
-        <SolidColorBrush x:Key="Good" Color="#72E0A6"/>
-        <LinearGradientBrush x:Key="HeaderGlow" StartPoint="0,0" EndPoint="1,1">
-            <GradientStop Color="#0E161B" Offset="0"/>
-            <GradientStop Color="#0A0D13" Offset="0.62"/>
-            <GradientStop Color="#0A0F17" Offset="1"/>
-        </LinearGradientBrush>
-        <LinearGradientBrush x:Key="ResultGradient" StartPoint="0,0" EndPoint="1,1">
-            <GradientStop Color="#14352E" Offset="0"/>
-            <GradientStop Color="#10221F" Offset="0.55"/>
-            <GradientStop Color="#0F1A21" Offset="1"/>
-        </LinearGradientBrush>
+        <SolidColorBrush x:Key="Bg" Color="#08090A"/>
+        <SolidColorBrush x:Key="Surface" Color="#141517"/>
+        <SolidColorBrush x:Key="Surface2" Color="#1A1B1E"/>
+        <SolidColorBrush x:Key="Surface3" Color="#23252A"/>
+        <SolidColorBrush x:Key="Line" Color="#2E3036"/>
+        <SolidColorBrush x:Key="LineSoft" Color="#23252A"/>
+        <SolidColorBrush x:Key="Text" Color="#F7F8F8"/>
+        <SolidColorBrush x:Key="Muted" Color="#8A8F98"/>
+        <SolidColorBrush x:Key="Dim" Color="#62666D"/>
+        <SolidColorBrush x:Key="Accent" Color="#5E6AD2"/>
+        <SolidColorBrush x:Key="AccentDeep" Color="#1C1E3A"/>
+        <SolidColorBrush x:Key="Accent2" Color="#A6D1FF"/>
+        <SolidColorBrush x:Key="Warn" Color="#F2C94C"/>
+        <SolidColorBrush x:Key="Danger" Color="#EB5757"/>
+        <SolidColorBrush x:Key="Good" Color="#4CB782"/>
+        <SolidColorBrush x:Key="HeaderGlow" Color="#08090A"/>
+        <SolidColorBrush x:Key="ResultGradient" Color="#141517"/>
 
         <Style TargetType="{x:Type TextBlock}">
-            <Setter Property="FontFamily" Value="Segoe UI, Microsoft YaHei UI"/>
+            <Setter Property="FontFamily" Value="Segoe UI Variable Text, Segoe UI, Microsoft YaHei UI"/>
             <Setter Property="Foreground" Value="{StaticResource Text}"/>
             <Setter Property="TextOptions.TextFormattingMode" Value="Display"/>
         </Style>
 
         <Style x:Key="Mono" TargetType="{x:Type TextBlock}">
-            <Setter Property="FontFamily" Value="Consolas, Microsoft YaHei UI"/>
+            <Setter Property="FontFamily" Value="Cascadia Mono, Consolas, Microsoft YaHei UI"/>
             <Setter Property="Foreground" Value="{StaticResource Text}"/>
         </Style>
 
@@ -65,7 +57,7 @@
             <Setter Property="Foreground" Value="{StaticResource Dim}"/>
         </Style>
         <Style x:Key="MetricValue" TargetType="{x:Type TextBlock}">
-            <Setter Property="FontFamily" Value="Consolas, Microsoft YaHei UI"/>
+            <Setter Property="FontFamily" Value="Cascadia Mono, Consolas, Microsoft YaHei UI"/>
             <Setter Property="FontSize" Value="20"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
             <Setter Property="Foreground" Value="{StaticResource Text}"/>
@@ -75,41 +67,41 @@
             <Setter Property="Background" Value="{StaticResource Surface}"/>
             <Setter Property="BorderBrush" Value="{StaticResource Line}"/>
             <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="CornerRadius" Value="14"/>
+            <Setter Property="CornerRadius" Value="8"/>
             <Setter Property="Padding" Value="18"/>
         </Style>
         <Style x:Key="SubCard" TargetType="{x:Type Border}">
             <Setter Property="Background" Value="{StaticResource Surface2}"/>
             <Setter Property="BorderBrush" Value="{StaticResource LineSoft}"/>
             <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="CornerRadius" Value="6"/>
             <Setter Property="Padding" Value="12"/>
         </Style>
         <Style x:Key="Chip" TargetType="{x:Type Border}">
             <Setter Property="Background" Value="{StaticResource Surface2}"/>
             <Setter Property="BorderBrush" Value="{StaticResource Line}"/>
             <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="CornerRadius" Value="20"/>
+            <Setter Property="CornerRadius" Value="6"/>
             <Setter Property="Padding" Value="10,5"/>
         </Style>
         <Style x:Key="Keycap" TargetType="{x:Type Border}">
-            <Setter Property="Background" Value="#1A2636"/>
-            <Setter Property="BorderBrush" Value="#31425A"/>
+            <Setter Property="Background" Value="#23252A"/>
+            <Setter Property="BorderBrush" Value="#3E4148"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="CornerRadius" Value="6"/>
             <Setter Property="Padding" Value="7,3"/>
             <Setter Property="VerticalAlignment" Value="Center"/>
         </Style>
         <Style x:Key="KeycapText" TargetType="{x:Type TextBlock}">
-            <Setter Property="FontFamily" Value="Consolas"/>
+            <Setter Property="FontFamily" Value="Cascadia Mono, Consolas"/>
             <Setter Property="FontSize" Value="11"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
-            <Setter Property="Foreground" Value="#C8D8EB"/>
+            <Setter Property="Foreground" Value="#C9CED6"/>
         </Style>
 
         <Style x:Key="ButtonBase" TargetType="{x:Type Button}">
             <Setter Property="Cursor" Value="Hand"/>
-            <Setter Property="FontFamily" Value="Segoe UI, Microsoft YaHei UI"/>
+            <Setter Property="FontFamily" Value="Segoe UI Variable Text, Segoe UI, Microsoft YaHei UI"/>
             <Setter Property="FontSize" Value="13"/>
             <Setter Property="HorizontalContentAlignment" Value="Center"/>
             <Setter Property="VerticalContentAlignment" Value="Center"/>
@@ -122,7 +114,7 @@
                         <Border x:Name="Root" Background="{TemplateBinding Background}"
                                 BorderBrush="{TemplateBinding BorderBrush}"
                                 BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="9" Padding="{TemplateBinding Padding}"
+                                CornerRadius="6" Padding="{TemplateBinding Padding}"
                                 SnapsToDevicePixels="True">
                             <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
                                               VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
@@ -151,7 +143,7 @@
         <Style x:Key="PrimaryButton" TargetType="{x:Type Button}" BasedOn="{StaticResource ButtonBase}">
             <Setter Property="Background" Value="{StaticResource Accent}"/>
             <Setter Property="BorderBrush" Value="{StaticResource Accent}"/>
-            <Setter Property="Foreground" Value="#041512"/>
+            <Setter Property="Foreground" Value="#FFFFFF"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
         </Style>
         <Style x:Key="SecondaryButton" TargetType="{x:Type Button}" BasedOn="{StaticResource ButtonBase}">
@@ -166,32 +158,32 @@
             <Setter Property="Padding" Value="10,6"/>
         </Style>
         <Style x:Key="DangerButton" TargetType="{x:Type Button}" BasedOn="{StaticResource ButtonBase}">
-            <Setter Property="Background" Value="#2A1820"/>
-            <Setter Property="BorderBrush" Value="#4A2A34"/>
+            <Setter Property="Background" Value="#1A1B1E"/>
+            <Setter Property="BorderBrush" Value="#2E3036"/>
             <Setter Property="Foreground" Value="{StaticResource Danger}"/>
             <Setter Property="Padding" Value="10,6"/>
         </Style>
         <Style x:Key="AddButton" TargetType="{x:Type Button}" BasedOn="{StaticResource ButtonBase}">
-            <Setter Property="Background" Value="#13261F"/>
-            <Setter Property="BorderBrush" Value="#265341"/>
-            <Setter Property="Foreground" Value="#9CF0CE"/>
+            <Setter Property="Background" Value="#1A1B1E"/>
+            <Setter Property="BorderBrush" Value="#2E3036"/>
+            <Setter Property="Foreground" Value="#8B95F0"/>
             <Setter Property="Padding" Value="14,11"/>
         </Style>
         <Style x:Key="SubButton" TargetType="{x:Type Button}" BasedOn="{StaticResource ButtonBase}">
-            <Setter Property="Background" Value="#281920"/>
-            <Setter Property="BorderBrush" Value="#4B2D38"/>
-            <Setter Property="Foreground" Value="#FFB2BC"/>
+            <Setter Property="Background" Value="#1A1B1E"/>
+            <Setter Property="BorderBrush" Value="#2E3036"/>
+            <Setter Property="Foreground" Value="#F5A3A3"/>
             <Setter Property="Padding" Value="14,11"/>
         </Style>
 
         <Style TargetType="{x:Type TextBox}">
-            <Setter Property="Background" Value="#0A111B"/>
+            <Setter Property="Background" Value="#0F1011"/>
             <Setter Property="BorderBrush" Value="{StaticResource Line}"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="Foreground" Value="{StaticResource Text}"/>
             <Setter Property="CaretBrush" Value="{StaticResource Accent}"/>
-            <Setter Property="SelectionBrush" Value="#2E6E61"/>
-            <Setter Property="FontFamily" Value="Consolas, Microsoft YaHei UI"/>
+            <Setter Property="SelectionBrush" Value="#3E4148"/>
+            <Setter Property="FontFamily" Value="Cascadia Mono, Consolas, Microsoft YaHei UI"/>
             <Setter Property="FontSize" Value="14"/>
             <Setter Property="Padding" Value="11,8"/>
             <Setter Property="VerticalContentAlignment" Value="Center"/>
@@ -211,10 +203,10 @@
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsKeyboardFocusWithin" Value="True">
                                 <Setter TargetName="Root" Property="BorderBrush" Value="{StaticResource Accent}"/>
-                                <Setter TargetName="Root" Property="Background" Value="#0C1520"/>
+                                <Setter TargetName="Root" Property="Background" Value="#141517"/>
                             </Trigger>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Root" Property="BorderBrush" Value="#33465F"/>
+                                <Setter TargetName="Root" Property="BorderBrush" Value="#3E4148"/>
                             </Trigger>
                             <Trigger Property="IsEnabled" Value="False">
                                 <Setter TargetName="Root" Property="Opacity" Value="0.45"/>
@@ -239,10 +231,10 @@
                                 <ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
                             <Border x:Name="Box" Width="18" Height="18" CornerRadius="5"
-                                    Background="#0B121C" BorderBrush="#334158" BorderThickness="1"
+                                    Background="#0F1011" BorderBrush="#3E4148" BorderThickness="1"
                                     VerticalAlignment="Center"/>
                             <Path x:Name="Check" Grid.Column="0" Data="M 3 9 L 7 13 L 15 4"
-                                  Stroke="#06231C" StrokeThickness="2.2" Visibility="Collapsed"
+                                  Stroke="#FFFFFF" StrokeThickness="2.2" Visibility="Collapsed"
                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
                             <ContentPresenter Grid.Column="1" Margin="9,0,0,0" VerticalAlignment="Center"/>
                         </Grid>
@@ -272,15 +264,15 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="{x:Type RadioButton}">
-                        <Border x:Name="Root" Background="#0C1320" BorderBrush="{StaticResource Line}"
+                        <Border x:Name="Root" Background="#141517" BorderBrush="{StaticResource Line}"
                                 BorderThickness="1" CornerRadius="7" Padding="12,7">
                             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsChecked" Value="True">
-                                <Setter TargetName="Root" Property="Background" Value="#17362F"/>
-                                <Setter TargetName="Root" Property="BorderBrush" Value="#3E806F"/>
-                                <Setter Property="Foreground" Value="#B9F8E4"/>
+                                <Setter TargetName="Root" Property="Background" Value="#23252A"/>
+                                <Setter TargetName="Root" Property="BorderBrush" Value="#3E4148"/>
+                                <Setter Property="Foreground" Value="#C4C9FF"/>
                             </Trigger>
                             <Trigger Property="IsMouseOver" Value="True">
                                 <Setter TargetName="Root" Property="Opacity" Value="0.88"/>
@@ -331,11 +323,11 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Root" Property="Background" Value="#1B2A3B"/>
+                                <Setter TargetName="Root" Property="Background" Value="#23252A"/>
                             </Trigger>
                             <Trigger Property="IsSelected" Value="True">
-                                <Setter TargetName="Root" Property="Background" Value="#17362F"/>
-                                <Setter Property="Foreground" Value="#C5FAEA"/>
+                                <Setter TargetName="Root" Property="Background" Value="#23252A"/>
+                                <Setter Property="Foreground" Value="#C4C9FF"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -357,7 +349,7 @@
 
         <Style TargetType="{x:Type ComboBox}">
             <Setter Property="Foreground" Value="{StaticResource Text}"/>
-            <Setter Property="Background" Value="#0A111B"/>
+            <Setter Property="Background" Value="#0F1011"/>
             <Setter Property="BorderBrush" Value="{StaticResource Line}"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="FontSize" Value="12.5"/>
@@ -384,8 +376,8 @@
                             <Popup x:Name="PART_Popup" IsOpen="{TemplateBinding IsDropDownOpen}"
                                    AllowsTransparency="True" StaysOpen="False" Focusable="False"
                                    PopupAnimation="Fade" Placement="Bottom">
-                                <Border Background="#111A26" BorderBrush="#2B3B51" BorderThickness="1"
-                                        CornerRadius="9" Margin="0,5,0,0" Padding="5"
+                                <Border Background="#141517" BorderBrush="#2E3036" BorderThickness="1"
+                                        CornerRadius="6" Margin="0,5,0,0" Padding="5"
                                         MinWidth="{TemplateBinding ActualWidth}">
                                     <ScrollViewer MaxHeight="330" VerticalScrollBarVisibility="Auto"
                                                   HorizontalScrollBarVisibility="Disabled">
@@ -396,7 +388,7 @@
                         </Grid>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Root" Property="BorderBrush" Value="#3B4E68"/>
+                                <Setter TargetName="Root" Property="BorderBrush" Value="#3E4148"/>
                             </Trigger>
                             <Trigger Property="IsDropDownOpen" Value="True">
                                 <Setter TargetName="Root" Property="BorderBrush" Value="{StaticResource Accent}"/>
@@ -442,10 +434,10 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Root" Property="Background" Value="#131D2A"/>
+                                <Setter TargetName="Root" Property="Background" Value="#1A1B1E"/>
                             </Trigger>
                             <Trigger Property="IsSelected" Value="True">
-                                <Setter TargetName="Root" Property="Background" Value="#16312B"/>
+                                <Setter TargetName="Root" Property="Background" Value="#1A1B1E"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -455,7 +447,7 @@
 
         <Style TargetType="{x:Type ProgressBar}">
             <Setter Property="Height" Value="5"/>
-            <Setter Property="Background" Value="#1A2637"/>
+            <Setter Property="Background" Value="#23252A"/>
             <Setter Property="Foreground" Value="{StaticResource Accent}"/>
             <Setter Property="Template">
                 <Setter.Value>
@@ -471,9 +463,9 @@
         </Style>
 
         <Style TargetType="{x:Type ToolTip}">
-            <Setter Property="Background" Value="#182332"/>
+            <Setter Property="Background" Value="#23252A"/>
             <Setter Property="Foreground" Value="{StaticResource Text}"/>
-            <Setter Property="BorderBrush" Value="#33455E"/>
+            <Setter Property="BorderBrush" Value="#3E4148"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="FontSize" Value="11.5"/>
             <Setter Property="Padding" Value="8,5"/>
@@ -488,9 +480,9 @@
         <Style x:Key="StepNumber" TargetType="{x:Type Border}">
             <Setter Property="Width" Value="24"/>
             <Setter Property="Height" Value="24"/>
-            <Setter Property="CornerRadius" Value="12"/>
-            <Setter Property="Background" Value="#17332E"/>
-            <Setter Property="BorderBrush" Value="#2A5C50"/>
+            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="Background" Value="#23252A"/>
+            <Setter Property="BorderBrush" Value="#3E4148"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="VerticalAlignment" Value="Top"/>
         </Style>
@@ -508,8 +500,8 @@
             BorderThickness="0,0,0,1">
         <Grid Margin="26,0">
             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                <Border Width="42" Height="42" CornerRadius="12" Background="#122B26"
-                        BorderBrush="#2D5D50" BorderThickness="1">
+                <Border Width="42" Height="42" CornerRadius="6" Background="#1A1B1E"
+                        BorderBrush="#3E4148" BorderThickness="1">
                     <Grid>
                         <Ellipse Width="20" Height="20" Stroke="{StaticResource Accent}" StrokeThickness="1.4"/>
                         <Rectangle Width="1" Height="30" Fill="{StaticResource Accent}" Opacity="0.8"/>
@@ -520,9 +512,9 @@
                 <StackPanel Margin="13,0,0,0" VerticalAlignment="Center">
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Text="YawLab" FontSize="21" FontWeight="SemiBold" VerticalAlignment="Center"/>
-                        <Border Background="#142F2A" BorderBrush="#2C6153" BorderThickness="1"
+                        <Border Background="#1A1B1E" BorderBrush="#3E4148" BorderThickness="1"
                                 CornerRadius="5" Padding="6,2" Margin="9,2,0,0" VerticalAlignment="Center">
-                            <TextBlock Text="LOCAL" FontFamily="Consolas" FontSize="9.5"
+                            <TextBlock Text="LOCAL" FontFamily="Cascadia Mono, Consolas" FontSize="9.5"
                                        Foreground="{StaticResource Accent}" FontWeight="Bold"/>
                         </Border>
                     </StackPanel>
@@ -591,13 +583,13 @@
                         <StackPanel>
                             <Grid>
                                 <StackPanel Orientation="Horizontal">
-                                    <Border x:Name="StateChip" Background="#142B25" BorderBrush="#2B5B4E"
-                                            BorderThickness="1" CornerRadius="20" Padding="10,5">
+                                    <Border x:Name="StateChip" Background="#1A1B1E" BorderBrush="#3E4148"
+                                            BorderThickness="1" CornerRadius="6" Padding="10,5">
                                         <StackPanel Orientation="Horizontal">
                                             <Ellipse x:Name="StateDot" Width="6" Height="6" Fill="{StaticResource Accent}"
                                                      VerticalAlignment="Center" Margin="0,0,7,0"/>
                                             <TextBlock x:Name="StateText" Text="待试转" FontSize="11"
-                                                       Foreground="#A9F3DE"/>
+                                                       Foreground="#C4C9FF"/>
                                         </StackPanel>
                                     </Border>
                                     <TextBlock Text="第 1 轮" x:Name="RoundText" FontSize="11"
@@ -645,15 +637,15 @@
 
                             <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
                                 <TextBlock Text="步长" FontSize="11" Foreground="{StaticResource Dim}"/>
-                                <TextBlock x:Name="StepValue" Text="50" FontFamily="Consolas" FontSize="11"
+                                <TextBlock x:Name="StepValue" Text="50" FontFamily="Cascadia Mono, Consolas" FontSize="11"
                                            Foreground="{StaticResource Muted}" Margin="5,0,0,0"/>
                                 <TextBlock Text="·" FontSize="11" Foreground="{StaticResource Dim}" Margin="8,0"/>
                                 <TextBlock x:Name="CountHintText" Text="软件将发送 5143 个横向 count" FontSize="11"
                                            Foreground="{StaticResource Dim}"/>
                             </StackPanel>
 
-                            <Border Background="#0A1019" BorderBrush="#1F2B3D" BorderThickness="1"
-                                    CornerRadius="11" Padding="11" Margin="0,15,0,0">
+                            <Border Background="#0F1011" BorderBrush="#23252A" BorderThickness="1"
+                                    CornerRadius="6" Padding="11" Margin="0,15,0,0">
                                 <StackPanel>
                                     <Button x:Name="TestTurnButton" Style="{StaticResource PrimaryButton}"
                                             Height="72" Padding="16,10" HorizontalContentAlignment="Stretch">
@@ -664,14 +656,14 @@
                                             </Grid.ColumnDefinitions>
                                             <StackPanel VerticalAlignment="Center">
                                                 <TextBlock Text="试转一圈" FontSize="19" FontWeight="SemiBold"
-                                                           Foreground="#041512"/>
+                                                           Foreground="#FFFFFF"/>
                                                 <TextBlock x:Name="TestHint" Text="自动发送当前 count，你只盯准星"
-                                                           FontSize="11" Foreground="#0B3B31" Margin="0,3,0,0"/>
+                                                           FontSize="11" Foreground="#1C1E3A" Margin="0,3,0,0"/>
                                             </StackPanel>
-                                            <Border Grid.Column="1" Background="#0E3D33" CornerRadius="7"
+                                            <Border Grid.Column="1" Background="#1C1E3A" CornerRadius="7"
                                                     Padding="10,5" VerticalAlignment="Center">
-                                                <TextBlock Text="F6" FontFamily="Consolas" FontSize="13"
-                                                           FontWeight="Bold" Foreground="#B9F8E4"/>
+                                                <TextBlock Text="F6" FontFamily="Cascadia Mono, Consolas" FontSize="13"
+                                                           FontWeight="Bold" Foreground="#C4C9FF"/>
                                             </Border>
                                         </Grid>
                                     </Button>
@@ -694,11 +686,11 @@
                                         MinHeight="74" HorizontalContentAlignment="Left">
                                     <StackPanel>
                                         <TextBlock Text="还差一点" FontSize="14.5" FontWeight="SemiBold"
-                                                   Foreground="#B6F7DD"/>
+                                                   Foreground="#C4C9FF"/>
                                         <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
-                                            <TextBlock x:Name="AddCountText" Text="+50 counts" FontFamily="Consolas"
-                                                       FontSize="11" Foreground="#73C9AC"/>
-                                            <TextBlock Text="· F7" FontSize="11" Foreground="#5C9F89" Margin="6,0,0,0"/>
+                                            <TextBlock x:Name="AddCountText" Text="+50 counts" FontFamily="Cascadia Mono, Consolas"
+                                                       FontSize="11" Foreground="#8A8F98"/>
+                                            <TextBlock Text="· F7" FontSize="11" Foreground="#62666D" Margin="6,0,0,0"/>
                                         </StackPanel>
                                     </StackPanel>
                                 </Button>
@@ -706,8 +698,8 @@
                                         MinHeight="74" HorizontalContentAlignment="Left">
                                     <StackPanel>
                                         <TextBlock Text="回正了" FontSize="14.5" FontWeight="SemiBold"
-                                                   Foreground="#041512"/>
-                                        <TextBlock Text="记录本轮样本" FontSize="11" Foreground="#0B3B31"
+                                                   Foreground="#FFFFFF"/>
+                                        <TextBlock Text="记录本轮样本" FontSize="11" Foreground="#1C1E3A"
                                                    Margin="0,4,0,0"/>
                                     </StackPanel>
                                 </Button>
@@ -715,11 +707,11 @@
                                         MinHeight="74" HorizontalContentAlignment="Left">
                                     <StackPanel>
                                         <TextBlock Text="转过头了" FontSize="14.5" FontWeight="SemiBold"
-                                                   Foreground="#FFD0D6"/>
+                                                   Foreground="#F7F8F8"/>
                                         <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
                                             <TextBlock x:Name="SubtractCountText" Text="−50 counts"
-                                                       FontFamily="Consolas" FontSize="11" Foreground="#D98E9B"/>
-                                            <TextBlock Text="· F8" FontSize="11" Foreground="#A06B76" Margin="6,0,0,0"/>
+                                                       FontFamily="Cascadia Mono, Consolas" FontSize="11" Foreground="#F5A3A3"/>
+                                            <TextBlock Text="· F8" FontSize="11" Foreground="#8A8F98" Margin="6,0,0,0"/>
                                         </StackPanel>
                                     </StackPanel>
                                 </Button>
@@ -814,7 +806,7 @@
                                            FontSize="10.5" Foreground="{StaticResource Dim}"
                                            VerticalAlignment="Center" Margin="8,0,0,0" TextWrapping="Wrap"/>
                             </Grid>
-                            <Border Background="#0B121C" BorderBrush="{StaticResource LineSoft}" BorderThickness="1"
+                            <Border Background="#0F1011" BorderBrush="{StaticResource LineSoft}" BorderThickness="1"
                                     CornerRadius="8" Padding="11,8" Margin="0,12,0,0">
                                 <TextBlock x:Name="FormulaMeasureText" Style="{StaticResource Mono}" FontSize="11"
                                            Foreground="{StaticResource Muted}" TextWrapping="Wrap"
@@ -844,7 +836,7 @@
                                 <StackPanel>
                                     <TextBlock x:Name="RecordStateText" Text="未开始录制" FontSize="12.5"
                                                Foreground="{StaticResource Muted}"/>
-                                    <TextBlock x:Name="ManualCountsText" Text="0 counts · 0.0 s" FontFamily="Consolas"
+                                    <TextBlock x:Name="ManualCountsText" Text="0 counts · 0.0 s" FontFamily="Cascadia Mono, Consolas"
                                                FontSize="21" FontWeight="SemiBold" Margin="0,4,0,0"
                                                Foreground="{StaticResource Text}"/>
                                     <TextBlock Text="录制期间不要按试转；F4 开始，再按 F4 停止并回填。"
@@ -874,7 +866,7 @@
                                     <ColumnDefinition Width="*"/>
                                 </Grid.ColumnDefinitions>
                                 <Border Style="{StaticResource StepNumber}">
-                                    <TextBlock Text="1" FontFamily="Consolas" FontSize="11" FontWeight="Bold"
+                                    <TextBlock Text="1" FontFamily="Cascadia Mono, Consolas" FontSize="11" FontWeight="Bold"
                                                Foreground="{StaticResource Accent}" HorizontalAlignment="Center"
                                                VerticalAlignment="Center"/>
                                 </Border>
@@ -890,7 +882,7 @@
                                     <ColumnDefinition Width="*"/>
                                 </Grid.ColumnDefinitions>
                                 <Border Style="{StaticResource StepNumber}">
-                                    <TextBlock Text="2" FontFamily="Consolas" FontSize="11" FontWeight="Bold"
+                                    <TextBlock Text="2" FontFamily="Cascadia Mono, Consolas" FontSize="11" FontWeight="Bold"
                                                Foreground="{StaticResource Accent}" HorizontalAlignment="Center"
                                                VerticalAlignment="Center"/>
                                 </Border>
@@ -906,7 +898,7 @@
                                     <ColumnDefinition Width="*"/>
                                 </Grid.ColumnDefinitions>
                                 <Border Style="{StaticResource StepNumber}">
-                                    <TextBlock Text="3" FontFamily="Consolas" FontSize="11" FontWeight="Bold"
+                                    <TextBlock Text="3" FontFamily="Cascadia Mono, Consolas" FontSize="11" FontWeight="Bold"
                                                Foreground="{StaticResource Accent}" HorizontalAlignment="Center"
                                                VerticalAlignment="Center"/>
                                 </Border>
@@ -922,7 +914,7 @@
                                     <ColumnDefinition Width="*"/>
                                 </Grid.ColumnDefinitions>
                                 <Border Style="{StaticResource StepNumber}">
-                                    <TextBlock Text="4" FontFamily="Consolas" FontSize="11" FontWeight="Bold"
+                                    <TextBlock Text="4" FontFamily="Cascadia Mono, Consolas" FontSize="11" FontWeight="Bold"
                                                Foreground="{StaticResource Accent}" HorizontalAlignment="Center"
                                                VerticalAlignment="Center"/>
                                 </Border>
@@ -1016,11 +1008,11 @@
                                                     </Grid.ColumnDefinitions>
                                                     <TextBlock Text="{Binding TimeText}" FontSize="11"
                                                                Foreground="{StaticResource Muted}" VerticalAlignment="Center"/>
-                                                    <TextBlock Grid.Column="1" Text="{Binding CountsText}" FontFamily="Consolas"
+                                                    <TextBlock Grid.Column="1" Text="{Binding CountsText}" FontFamily="Cascadia Mono, Consolas"
                                                                FontSize="11" VerticalAlignment="Center"/>
-                                                    <TextBlock Grid.Column="2" Text="{Binding YawText}" FontFamily="Consolas"
+                                                    <TextBlock Grid.Column="2" Text="{Binding YawText}" FontFamily="Cascadia Mono, Consolas"
                                                                FontSize="11" Foreground="{StaticResource Accent}" VerticalAlignment="Center"/>
-                                                    <TextBlock Grid.Column="3" Text="{Binding CmText}" FontFamily="Consolas"
+                                                    <TextBlock Grid.Column="3" Text="{Binding CmText}" FontFamily="Cascadia Mono, Consolas"
                                                                FontSize="11" VerticalAlignment="Center"/>
                                                 </Grid>
                                             </DataTemplate>
@@ -1161,7 +1153,7 @@
                         <StackPanel>
                             <Grid>
                                 <TextBlock Text="源游戏" Style="{StaticResource CardTitle}"/>
-                                <TextBlock Text="SOURCE" FontFamily="Consolas" FontSize="9.5"
+                                <TextBlock Text="SOURCE" FontFamily="Cascadia Mono, Consolas" FontSize="9.5"
                                            Foreground="{StaticResource Dim}" HorizontalAlignment="Right"
                                            VerticalAlignment="Center"/>
                             </Grid>
@@ -1223,7 +1215,7 @@
 
                     <!-- Result -->
                     <Border Grid.Column="2" Background="{StaticResource ResultGradient}"
-                            BorderBrush="#2E6558" BorderThickness="1" CornerRadius="14" Padding="18" MinHeight="390">
+                            BorderBrush="#3E4148" BorderThickness="1" CornerRadius="8" Padding="18" MinHeight="390">
                         <Grid>
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="Auto"/>
@@ -1234,10 +1226,10 @@
                             <StackPanel>
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="目标灵敏度" Style="{StaticResource CardTitle}"/>
-                                    <Border Background="#1E4A3F" CornerRadius="5" Padding="6,2" Margin="8,0,0,0"
+                                    <Border Background="#2E3036" CornerRadius="5" Padding="6,2" Margin="8,0,0,0"
                                             VerticalAlignment="Center">
-                                        <TextBlock x:Name="ResultModeText" Text="HIP" FontFamily="Consolas"
-                                                   FontSize="9.5" FontWeight="Bold" Foreground="#B9F8E4"/>
+                                        <TextBlock x:Name="ResultModeText" Text="HIP" FontFamily="Cascadia Mono, Consolas"
+                                                   FontSize="9.5" FontWeight="Bold" Foreground="#C4C9FF"/>
                                     </Border>
                                 </StackPanel>
                                 <TextBlock Text="把目标游戏灵敏度设成这个数" Style="{StaticResource Caption}"
@@ -1248,13 +1240,13 @@
                                            FontSize="50" FontWeight="SemiBold" LineHeight="54"
                                            Foreground="{StaticResource Text}"/>
                                 <TextBlock x:Name="TargetSensRounded" Text="取整到 0.001 → 1.273"
-                                           FontSize="11.5" Foreground="#A8C8BD" Margin="1,4,0,0"/>
+                                           FontSize="11.5" Foreground="#C9CED6" Margin="1,4,0,0"/>
                             </StackPanel>
                             <StackPanel Grid.Row="2" VerticalAlignment="Center" Margin="0,16,0,0">
-                                <Border x:Name="CmMatchChip" Background="#173A32" BorderBrush="#2B6453"
+                                <Border x:Name="CmMatchChip" Background="#23252A" BorderBrush="#3E4148"
                                         BorderThickness="1" CornerRadius="7" Padding="9,7" HorizontalAlignment="Left">
                                     <TextBlock x:Name="CmMatchText" Text="cm/360° 一致" FontSize="11"
-                                               Foreground="#B9F8E4"/>
+                                               Foreground="#C4C9FF"/>
                                 </Border>
                                 <Grid Margin="0,14,0,0">
                                     <Grid.ColumnDefinitions>
@@ -1263,12 +1255,12 @@
                                     </Grid.ColumnDefinitions>
                                     <StackPanel>
                                         <TextBlock Text="源 cm/360°" Style="{StaticResource Label}"/>
-                                        <TextBlock x:Name="ResultSourceCm" Text="40.82" FontFamily="Consolas"
+                                        <TextBlock x:Name="ResultSourceCm" Text="40.82" FontFamily="Cascadia Mono, Consolas"
                                                    FontSize="13" Margin="0,3,0,0"/>
                                     </StackPanel>
                                     <StackPanel Grid.Column="1">
                                         <TextBlock Text="目标 cm/360°" Style="{StaticResource Label}"/>
-                                        <TextBlock x:Name="ResultTargetCm" Text="40.82" FontFamily="Consolas"
+                                        <TextBlock x:Name="ResultTargetCm" Text="40.82" FontFamily="Cascadia Mono, Consolas"
                                                    FontSize="13" Margin="0,3,0,0"/>
                                     </StackPanel>
                                 </Grid>
@@ -1276,11 +1268,11 @@
                                            Margin="0,8,0,0"/>
                             </StackPanel>
                             <StackPanel Grid.Row="3">
-                                <Border Background="#0E1B1B" BorderBrush="#27433D" BorderThickness="1"
+                                <Border Background="#0F1011" BorderBrush="#2E3036" BorderThickness="1"
                                         CornerRadius="8" Padding="9,7">
                                     <TextBlock Text="目标 = 源灵敏度 × (源yaw × 源DPI) ÷ (目标yaw × 目标DPI)"
                                                Style="{StaticResource Mono}" FontSize="9.5"
-                                               Foreground="#86B9A9" TextWrapping="Wrap"/>
+                                               Foreground="#C9CED6" TextWrapping="Wrap"/>
                                 </Border>
                                 <Button x:Name="CopyResultButton" Style="{StaticResource GhostButton}"
                                         Content="复制结果" HorizontalAlignment="Left" FontSize="11"
@@ -1294,7 +1286,7 @@
                         <StackPanel>
                             <Grid>
                                 <TextBlock Text="目标游戏" Style="{StaticResource CardTitle}"/>
-                                <TextBlock Text="TARGET" FontFamily="Consolas" FontSize="9.5"
+                                <TextBlock Text="TARGET" FontFamily="Cascadia Mono, Consolas" FontSize="9.5"
                                            Foreground="{StaticResource Dim}" HorizontalAlignment="Right"
                                            VerticalAlignment="Center"/>
                             </Grid>
@@ -1336,7 +1328,7 @@
                             </Grid>
                             <TextBlock x:Name="TargetModeText" Text="当前使用：腰射 yaw" Style="{StaticResource Caption}"
                                        Margin="0,12,0,0"/>
-                            <Border Background="#101A18" BorderBrush="#203B34" BorderThickness="1"
+                            <Border Background="#0F1011" BorderBrush="#23252A" BorderThickness="1"
                                     CornerRadius="8" Padding="9,7" Margin="0,12,0,0">
                                 <TextBlock Text="目标游戏若把 ADS 灵敏度作为独立倍率，请把上方“开镜倍率”改成游戏内实际值，再切换 ADS 模式复核。"
                                            Style="{StaticResource Caption}" TextWrapping="Wrap"/>
@@ -1355,10 +1347,10 @@
                                            Margin="0,0,6,0"/>
                                 <TextBox x:Name="PrecisionBox" Text="3" Width="44" Height="27" Padding="6,2"
                                          FontSize="12" TextAlignment="Center"/>
-                                <Border Background="#15271F" CornerRadius="5" Padding="7,2" Margin="10,0,0,0"
+                                <Border Background="#1A1B1E" CornerRadius="5" Padding="7,2" Margin="10,0,0,0"
                                         VerticalAlignment="Center">
-                                    <TextBlock Text="LOCAL MATH" FontFamily="Consolas" FontSize="9.5"
-                                               Foreground="#84D8BE"/>
+                                    <TextBlock Text="LOCAL MATH" FontFamily="Cascadia Mono, Consolas" FontSize="9.5"
+                                               Foreground="#8B95F0"/>
                                 </Border>
                             </StackPanel>
                         </Grid>
@@ -1417,9 +1409,9 @@
                             <StackPanel>
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="内置 yaw 数据库" Style="{StaticResource CardTitle}"/>
-                                    <Border Background="#172435" BorderBrush="{StaticResource Line}" BorderThickness="1"
+                                    <Border Background="#23252A" BorderBrush="{StaticResource Line}" BorderThickness="1"
                                             CornerRadius="5" Padding="6,2" Margin="8,0,0,0" VerticalAlignment="Center">
-                                        <TextBlock x:Name="GameCountText" Text="10 款" FontFamily="Consolas"
+                                        <TextBlock x:Name="GameCountText" Text="10 款" FontFamily="Cascadia Mono, Consolas"
                                                    FontSize="9.5" Foreground="{StaticResource Muted}"/>
                                     </Border>
                                 </StackPanel>
@@ -1464,7 +1456,7 @@
                                             <StackPanel Orientation="Horizontal">
                                                 <TextBlock Text="{Binding ShortName}" FontSize="12"
                                                            FontWeight="SemiBold" VerticalAlignment="Center"/>
-                                                <Border Background="#1A2A3A" CornerRadius="4" Padding="4,1"
+                                                <Border Background="#23252A" CornerRadius="4" Padding="4,1"
                                                         Margin="6,0,0,0" VerticalAlignment="Center"
                                                         Visibility="{Binding CustomBadgeVisibility}">
                                                     <TextBlock Text="自定义" FontSize="8.5"
@@ -1474,9 +1466,9 @@
                                             <TextBlock Text="{Binding Name}" FontSize="9.5"
                                                        Foreground="{StaticResource Dim}" Margin="0,1,0,0"/>
                                         </StackPanel>
-                                        <TextBlock Grid.Column="1" Text="{Binding HipYaw}" FontFamily="Consolas"
+                                        <TextBlock Grid.Column="1" Text="{Binding HipYaw}" FontFamily="Cascadia Mono, Consolas"
                                                    FontSize="11.5" VerticalAlignment="Center"/>
-                                        <TextBlock Grid.Column="2" Text="{Binding AdsYaw}" FontFamily="Consolas"
+                                        <TextBlock Grid.Column="2" Text="{Binding AdsYaw}" FontFamily="Cascadia Mono, Consolas"
                                                    FontSize="11.5" VerticalAlignment="Center"
                                                    Foreground="{StaticResource Muted}"/>
                                         <TextBlock Grid.Column="3" Text="{Binding SourceLabel}" FontSize="10.5"
@@ -1511,15 +1503,15 @@
                            VerticalAlignment="Center"/>
                 <Button x:Name="OpenDataButton" Style="{StaticResource GhostButton}" Content="打开数据目录"
                         FontSize="10" Padding="6,2" Margin="6,0,0,0"/>
-                <TextBlock Text="v1.1" FontFamily="Consolas" FontSize="10" Foreground="{StaticResource Dim}"
+                <TextBlock Text="v1.1" FontFamily="Cascadia Mono, Consolas" FontSize="10" Foreground="{StaticResource Dim}"
                            Margin="10,0,0,0" VerticalAlignment="Center"/>
             </StackPanel>
         </Grid>
     </Border>
 
     <!-- Toast -->
-    <Border x:Name="Toast" Grid.Row="2" Background="#1A2735" BorderBrush="#36516B" BorderThickness="1"
-            CornerRadius="9" Padding="14,9" HorizontalAlignment="Center" VerticalAlignment="Bottom"
+    <Border x:Name="Toast" Grid.Row="2" Background="#23252A" BorderBrush="#3E4148" BorderThickness="1"
+            CornerRadius="6" Padding="14,9" HorizontalAlignment="Center" VerticalAlignment="Bottom"
             Margin="0,0,0,18" Visibility="Collapsed" Panel.ZIndex="40">
         <StackPanel Orientation="Horizontal">
             <TextBlock Text="●" Foreground="{StaticResource Accent}" FontSize="9" VerticalAlignment="Center"
@@ -1529,9 +1521,9 @@
     </Border>
 
     <!-- Modal overlay -->
-    <Grid x:Name="Overlay" Grid.Row="0" Grid.RowSpan="4" Background="#CC05080D" Visibility="Collapsed"
+    <Grid x:Name="Overlay" Grid.Row="0" Grid.RowSpan="4" Background="#B3000000" Visibility="Collapsed"
           Panel.ZIndex="100">
-        <Border Width="520" Background="#111A26" BorderBrush="#34465D" BorderThickness="1" CornerRadius="16"
+        <Border Width="520" Background="#141517" BorderBrush="#3E4148" BorderThickness="1" CornerRadius="8"
                 Padding="24" VerticalAlignment="Center" HorizontalAlignment="Center">
             <StackPanel>
                 <Grid>

@@ -112,26 +112,26 @@ namespace YawLab.UI
             string label;
             if (_busy)
             {
-                background = "#16283C";
-                foreground = "#7FC7FF";
+                background = "#23252A";
+                foreground = "#A6D1FF";
                 label = "正在试转";
             }
             else if (_recording)
             {
-                background = "#341C22";
-                foreground = "#FF9FA9";
+                background = "#23252A";
+                foreground = "#F5A3A3";
                 label = "手动录制中";
             }
             else if (_state.CountsPerTurn <= 0)
             {
-                background = "#2C2517";
-                foreground = "#F2B45C";
+                background = "#1A1B1E";
+                foreground = "#F2C94C";
                 label = "待初始估计";
             }
             else
             {
-                background = "#142A25";
-                foreground = "#72E0A6";
+                background = "#1A1B1E";
+                foreground = "#4CB782";
                 label = "待试转";
             }
             _stateChip.Background = Brush(background);
@@ -154,20 +154,20 @@ namespace YawLab.UI
                     ? "Raw Input 未就绪"
                     : _recorder.LiveCounts.ToString("N0", CultureInfo.InvariantCulture) + " counts · " +
                       _recorder.LiveDuration.TotalSeconds.ToString("0.0", CultureInfo.InvariantCulture) + " s";
-                _manualCountsText.Foreground = Brush("#FF9FA9");
+                _manualCountsText.Foreground = Brush("#F5A3A3");
             }
             else if (_manual != null)
             {
                 _recordStateText.Text = "录制完成：确认无误后回填为初始 count。";
                 _manualCountsText.Text = _manual.Counts.ToString("N0", CultureInfo.InvariantCulture) +
                     " counts · " + _manual.Duration.TotalSeconds.ToString("0.0", CultureInfo.InvariantCulture) + " s";
-                _manualCountsText.Foreground = Brush("#72E0A6");
+                _manualCountsText.Foreground = Brush("#4CB782");
             }
             else
             {
                 _recordStateText.Text = "手动兜底：按 F4 开始，转一圈回正，再按 F4 停止。";
                 _manualCountsText.Text = "Raw Input 未开始";
-                _manualCountsText.Foreground = Brush("#5F7189");
+                _manualCountsText.Foreground = Brush("#62666D");
             }
             _applyManualButton.IsEnabled = !_busy && !_recording && _manual != null && _manual.Counts > 0;
         }

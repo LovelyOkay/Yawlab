@@ -228,9 +228,9 @@ namespace YawLab.UI
             MinHeight = 700;
             WindowStartupLocation = WindowStartupLocation.CenterScreen;
             ResizeMode = ResizeMode.CanResize;
-            Background = Brush("#0A0D13");
-            Foreground = Brush("#E8F0FA");
-            FontFamily = new FontFamily("Segoe UI, Microsoft YaHei UI");
+            Background = Brush("#08090A");
+            Foreground = Brush("#F7F8F8");
+            FontFamily = new FontFamily("Segoe UI Variable Text, Segoe UI, Microsoft YaHei UI");
             UseLayoutRounding = true;
             SnapsToDevicePixels = true;
             TextOptions.SetTextFormattingMode(this, TextFormattingMode.Display);
@@ -603,7 +603,7 @@ namespace YawLab.UI
         {
             if (_hudButton == null) return;
             _hudButton.Content = _hudEnabled ? "悬浮窗 开  F3" : "悬浮窗 关  F3";
-            _hudButton.Foreground = Brush(_hudEnabled ? "#72E0A6" : "#8FA3B8");
+            _hudButton.Foreground = Brush(_hudEnabled ? "#4CB782" : "#8A8F98");
             _hudButton.ToolTip = _hudEnabled
                 ? "游戏内右上角置顶小窗已开启：切到游戏后自动显示，F3 关闭。"
                 : "游戏内右上角置顶小窗已关闭：F3 开启。";

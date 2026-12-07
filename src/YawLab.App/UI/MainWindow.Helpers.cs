@@ -33,9 +33,9 @@ namespace YawLab.UI
             try { enabled = SystemChecks.IsMouseAccelerationEnabled(); }
             catch { enabled = false; }
             _accelText.Text = enabled ? "鼠标加速：开 · 建议关闭" : "鼠标加速：已关闭";
-            _accelChip.Background = Brush(enabled ? "#332619" : "#15271F");
-            _accelChip.BorderBrush = Brush(enabled ? "#73512C" : "#24443A");
-            _accelDot.Fill = Brush(enabled ? "#F2B45C" : "#72E0A6");
+            _accelChip.Background = Brush(enabled ? "#23252A" : "#1A1B1E");
+            _accelChip.BorderBrush = Brush(enabled ? "#3E4148" : "#2E3036");
+            _accelDot.Fill = Brush(enabled ? "#F2C94C" : "#4CB782");
         }
 
         private void CaptureSettings()

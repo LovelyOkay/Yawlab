@@ -20,10 +20,10 @@ namespace YawLab.UI
     {
         private const string XamlResource = "YawLab.UI.HudWindow.xaml";
 
-        private static readonly Brush Good = Brush("#72E0A6");
-        private static readonly Brush Blue = Brush("#7FC7FF");
-        private static readonly Brush Pink = Brush("#FF9FA9");
-        private static readonly Brush Amber = Brush("#F2B45C");
+        private static readonly Brush Good = Brush("#4CB782");
+        private static readonly Brush Blue = Brush("#A6D1FF");
+        private static readonly Brush Pink = Brush("#F5A3A3");
+        private static readonly Brush Amber = Brush("#F2C94C");
 
         private Grid _root;
         private Border _stateBorder;
@@ -130,22 +130,22 @@ namespace YawLab.UI
 
             if (recording)
             {
-                SetState("录制中", Pink, "#341C22", "#7A3040");
+                SetState("录制中", Pink, "#23252A", "#3E4148");
                 _hintText.Text = "录制中：慢慢转一圈，回正后按 F4 停止并回填。";
             }
             else if (busy)
             {
-                SetState("正在发送", Blue, "#16283C", "#2B4D70");
+                SetState("正在发送", Blue, "#23252A", "#3E4148");
                 _hintText.Text = "正在发送横向 count，别动鼠标，只盯准星。";
             }
             else if (safeCounts <= 0)
             {
-                SetState("待初始 count", Amber, "#2C2517", "#66502A");
+                SetState("待初始 count", Amber, "#1A1B1E", "#3E4148");
                 _hintText.Text = "先按 F4 手动录一圈作估计，或直接按 F6 试转。";
             }
             else
             {
-                SetState("调整中", Good, "#142A25", "#2F6B56");
+                SetState("调整中", Good, "#1A1B1E", "#3E4148");
                 _hintText.Text = "没回正 F7 加量；转过头 F8 减量。回正后按“回正了”。";
             }
 
