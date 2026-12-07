@@ -1,0 +1,27 @@
+{
+  "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
+  "release-type": "simple",
+  "include-component-in-tag": false,
+  "include-v-in-tag": true,
+  "pull-request-title-pattern": "chore: 发布 v${version}",
+  "pull-request-header": "此 PR 由 release-please 自动维护。合并后会自动打标签、创建 GitHub Release，并构建上传免安装包。",
+  "packages": {
+    ".": {
+      "package-name": "YawLab",
+      "changelog-path": "CHANGELOG.md",
+      "changelog-sections": [
+        { "type": "feat", "section": "新功能" },
+        { "type": "fix", "section": "问题修复" },
+        { "type": "perf", "section": "性能优化" },
+        { "type": "revert", "section": "回退" },
+        { "type": "docs", "section": "文档", "hidden": true },
+        { "type": "refactor", "section": "重构", "hidden": true },
+        { "type": "style", "section": "样式", "hidden": true },
+        { "type": "test", "section": "测试", "hidden": true },
+        { "type": "build", "section": "构建", "hidden": true },
+        { "type": "ci", "section": "持续集成", "hidden": true },
+        { "type": "chore", "section": "杂项", "hidden": true }
+      ]
+    }
+  }
+}
