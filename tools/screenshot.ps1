@@ -18,6 +18,8 @@ public static class Win {
     [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr h, out RECT r);
     [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);
     [DllImport("user32.dll")] public static extern bool SetProcessDPIAware();
+    [DllImport("user32.dll")] public static extern bool MoveWindow(IntPtr h, int x, int y, int w, int hh, bool repaint);
+    [DllImport("user32.dll")] public static extern int GetSystemMetrics(int index);
 }
 '@
 [Win]::SetProcessDPIAware() | Out-Null
@@ -37,6 +39,13 @@ try {
     }
     if ($proc.MainWindowHandle -eq 0) { throw 'YawLab main window did not appear' }
     [Win]::SetForegroundWindow($proc.MainWindowHandle) | Out-Null
+    # The runner's screen can be smaller than the default window; fit the window to the screen
+    # so the capture is not cropped.
+    $screenW = [Win]::GetSystemMetrics(0); $screenH = [Win]::GetSystemMetrics(1)
+    $r0 = New-Object Win+RECT
+    [Win]::GetWindowRect($proc.MainWindowHandle, [ref]$r0) | Out-Null
+    $fitW = [Math]::Min($r0.Right - $r0.Left, $screenW); $fitH = [Math]::Min($r0.Bottom - $r0.Top, $screenH)
+    [Win]::MoveWindow($proc.MainWindowHandle, 0, 0, $fitW, $fitH, $true) | Out-Null
     Start-Sleep -Seconds $WaitSeconds
 
     $r = New-Object Win+RECT
