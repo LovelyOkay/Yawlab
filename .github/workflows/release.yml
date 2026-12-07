@@ -70,5 +70,5 @@ jobs:
           TAG: ${{ needs.release-please.outputs.tag_name }}
         run: |
           $zips = @(Get-ChildItem release -Filter 'YawLab-*.zip' | ForEach-Object { $_.FullName })
-          if ($zips.Count -ne 2) { throw "expected 2 zips, found $($zips.Count)" }
+          if ($zips.Count -ne 1) { throw "expected 1 zip, found $($zips.Count)" }
           gh release upload $env:TAG @zips release/SHA256SUMS.txt --clobber

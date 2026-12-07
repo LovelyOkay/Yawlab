@@ -7,11 +7,11 @@ param(
 <#
   YawLab build (.NET 10 SDK).
 
-  ./build.ps1              Build the app (Release) into release\YawLab.exe (framework-dependent single file)
+  ./build.ps1              Build the app (Release) into release\YawLab.exe
+                             (framework-dependent single file, for quick local runs; needs the .NET 10 Desktop Runtime)
   ./build.ps1 -Test        Also run the unit tests (dotnet test)
-  ./build.ps1 -Package     Also produce the portable zips + SHA256SUMS.txt:
-                             YawLab-<ver>-win-x64.zip               needs the .NET 10 Desktop Runtime
-                             YawLab-<ver>-win-x64-selfcontained.zip runs without any runtime installed
+  ./build.ps1 -Package     Also produce the release zip + SHA256SUMS.txt:
+                             YawLab-<ver>-win-x64.zip  self-contained single-file exe, no runtime needed
   ./build.ps1 -InputTest   Run the SendInput/Raw Input smoke test (needs an interactive desktop)
 
   The version comes from version.txt (maintained by release-please; see AGENTS.md).
@@ -66,8 +66,7 @@ if ($Package) {
 
     $sums = New-Object System.Collections.Generic.List[string]
     $variants = @(
-        @{ Name = "YawLab-$version-win-x64"; Exe = (Join-Path $fdOut 'YawLab.exe') },
-        @{ Name = "YawLab-$version-win-x64-selfcontained"; Exe = (Join-Path $scOut 'YawLab.exe') }
+        @{ Name = "YawLab-$version-win-x64"; Exe = (Join-Path $scOut 'YawLab.exe') }
     )
     foreach ($variant in $variants) {
         $stage = Join-Path $build ("package\" + $variant.Name + "\YawLab")
