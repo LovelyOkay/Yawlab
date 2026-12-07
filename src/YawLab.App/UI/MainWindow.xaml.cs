@@ -37,6 +37,14 @@ namespace YawLab.UI
             ConfirmDeletePreset
         }
 
+        private enum PageKind
+        {
+            Measure,
+            Convert,
+            Library,
+            Settings
+        }
+
         private readonly LocalDataStore _store;
         private readonly GameCatalog _catalog = new GameCatalog();
         private readonly ObservableCollection<MeasurementSample> _samples;
@@ -70,8 +78,19 @@ namespace YawLab.UI
         private Grid _root;
         private RadioButton _navMeasure;
         private RadioButton _navConvert;
+        private RadioButton _navLibrary;
+        private RadioButton _navSettings;
         private Grid _measurePage;
         private Grid _convertPage;
+        private Grid _libraryPage;
+        private Grid _settingsPage;
+        private TextBox _searchBox;
+        private TextBox _gameSearchBox;
+        private TextBlock _gameSearchPlaceholder;
+        private TextBlock _searchPlaceholder;
+        private TextBlock _calibrationStepText;
+        private ProgressBar _calibrationProgress;
+        private TextBlock _versionText;
         private Border _accelChip;
         private System.Windows.Shapes.Ellipse _accelDot;
         private TextBlock _accelText;
@@ -197,7 +216,7 @@ namespace YawLab.UI
             ApplySettingsToUi();
             RebuildSamples();
             RebuildGameChoices();
-            ShowPage(true);
+            ShowPage(PageKind.Measure);
             _initializing = false;
             UpdateAll();
 
@@ -222,15 +241,15 @@ namespace YawLab.UI
         private void BuildWindow()
         {
             Title = "YawLab · FPS 腰射 yaw 实测与灵敏度换算";
-            Width = 1380;
-            Height = 980;
-            MinWidth = 1120;
-            MinHeight = 700;
+            Width = 1440;
+            Height = 940;
+            MinWidth = 1320;
+            MinHeight = 760;
             WindowStartupLocation = WindowStartupLocation.CenterScreen;
             ResizeMode = ResizeMode.CanResize;
-            Background = Brush("#0A0D13");
-            Foreground = Brush("#E8F0FA");
-            FontFamily = new FontFamily("Segoe UI, Microsoft YaHei UI");
+            Background = Brush("#0A0A0A");
+            Foreground = Brush("#FFFFFF");
+            FontFamily = new FontFamily("Segoe UI Variable Text, Segoe UI, Microsoft YaHei UI");
             UseLayoutRounding = true;
             SnapsToDevicePixels = true;
             TextOptions.SetTextFormattingMode(this, TextFormattingMode.Display);
@@ -279,8 +298,19 @@ namespace YawLab.UI
         {
             _navMeasure = N<RadioButton>("NavMeasure");
             _navConvert = N<RadioButton>("NavConvert");
+            _navLibrary = N<RadioButton>("NavLibrary");
+            _navSettings = N<RadioButton>("NavSettings");
             _measurePage = N<Grid>("MeasurePage");
             _convertPage = N<Grid>("ConvertPage");
+            _libraryPage = N<Grid>("LibraryPage");
+            _settingsPage = N<Grid>("SettingsPage");
+            _searchBox = N<TextBox>("SearchBox");
+            _gameSearchBox = N<TextBox>("GameSearchBox");
+            _gameSearchPlaceholder = N<TextBlock>("GameSearchPlaceholder");
+            _searchPlaceholder = N<TextBlock>("SearchPlaceholder");
+            _calibrationStepText = N<TextBlock>("CalibrationStepText");
+            _calibrationProgress = N<ProgressBar>("CalibrationProgress");
+            _versionText = N<TextBlock>("VersionText");
             _accelChip = N<Border>("AccelChip");
             _accelDot = N<System.Windows.Shapes.Ellipse>("AccelDot");
             _accelText = N<TextBlock>("AccelText");
@@ -391,6 +421,14 @@ namespace YawLab.UI
             _overlayPrimaryButton = N<Button>("OverlayPrimaryButton");
             _overlayCloseButton = N<Button>("OverlayCloseButton");
 
+            try
+            {
+                var version = Assembly.GetExecutingAssembly().GetName().Version;
+                if (version != null)
+                    _versionText.Text = "YawLab " + version.ToString(3);
+            }
+            catch { }
+
             _recordTimer = new DispatcherTimer(DispatcherPriority.Background) { Interval = TimeSpan.FromMilliseconds(100) };
             _recordTimer.Tick += OnRecordTimerTick;
             _toastTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(3.0) };
@@ -403,8 +441,12 @@ namespace YawLab.UI
             _testProgress.Minimum = 0;
             _testProgress.Maximum = 100;
 
-            _navMeasure.Checked += delegate { ShowPage(true); };
-            _navConvert.Checked += delegate { ShowPage(false); };
+            _navMeasure.Checked += delegate { ShowPage(PageKind.Measure); };
+            _navConvert.Checked += delegate { ShowPage(PageKind.Convert); };
+            _navLibrary.Checked += delegate { ShowPage(PageKind.Library); };
+            _navSettings.Checked += delegate { ShowPage(PageKind.Settings); };
+            _searchBox.TextChanged += delegate { OnSearchTextChanged(); };
+            _gameSearchBox.TextChanged += delegate { RebuildGamesList(); };
             _testTurnButton.Click += OnTestTurnClicked;
             _addButton.Click += delegate { AdjustCount(1); };
             _subtractButton.Click += delegate { AdjustCount(-1); };
@@ -518,16 +560,15 @@ namespace YawLab.UI
             else if (_recorder.IsRegistered) parts.Add("Raw Input 就绪");
             else if (_lowRecorder.IsInstalled) parts.Add("Raw Input 不可用 · 钩子兜底");
             else parts.Add("手动录制不可用");
-            if (failed.Count == 0) parts.Add("F3–F10 热键就绪");
-            else parts.Add("热键冲突：" + string.Join("、", failed.Select(b => b.KeyText)));
-            _rawStatusText.Text = string.Join(" · ", parts);
-            _rawStatusText.ToolTip = _recorder.IsRegistered
-                ? "手动录制优先用 WM_INPUT 读取物理鼠标相对位移；后台独占到游戏时自动改用全局低级鼠标钩子。试转通过 SendInput 发送相对移动。"
-                : "Raw Input 未就绪，手动录制将使用全局低级鼠标钩子；试转仍可尝试。";
+            _rawStatusText.Text = parts[0];
+            string hotkeyStatus = failed.Count == 0
+                ? "F3–F10 热键就绪"
+                : "热键冲突：" + string.Join("、", failed.Select(b => b.KeyText));
+            _rawStatusText.ToolTip = (_recorder.IsRegistered
+                ? "手动录制优先用 WM_INPUT 读取物理鼠标相对位移；后台独占到游戏时自动改用全局低级鼠标钩子。试转通过 SendInput 发送相对移动。\n"
+                : "Raw Input 未就绪，手动录制将使用全局低级鼠标钩子；试转仍可尝试。\n") + hotkeyStatus;
 
-            _dataPathText.Text = AppPaths.IsPortable
-                ? "数据：exe 同目录\\YawLabData（便携模式）"
-                : "数据：%LocalAppData%\\YawLab";
+            _dataPathText.Text = "数据：" + AppPaths.Root + (AppPaths.IsPortable ? "（便携模式）" : string.Empty);
             _dataPathText.ToolTip = AppPaths.Root;
 
             if (!string.IsNullOrEmpty(_startupWarning)) ShowToast(_startupWarning);
@@ -602,8 +643,8 @@ namespace YawLab.UI
         private void UpdateHudButton()
         {
             if (_hudButton == null) return;
-            _hudButton.Content = _hudEnabled ? "悬浮窗 开  F3" : "悬浮窗 关  F3";
-            _hudButton.Foreground = Brush(_hudEnabled ? "#72E0A6" : "#8FA3B8");
+            _hudButton.Content = _hudEnabled ? "悬浮窗：开  F3" : "悬浮窗：关  F3";
+            _hudButton.Foreground = Brush(_hudEnabled ? "#60CDFF" : "#8A8A8A");
             _hudButton.ToolTip = _hudEnabled
                 ? "游戏内右上角置顶小窗已开启：切到游戏后自动显示，F3 关闭。"
                 : "游戏内右上角置顶小窗已关闭：F3 开启。";
@@ -621,6 +662,12 @@ namespace YawLab.UI
             if (e.Key == Key.Escape && _overlay.Visibility == Visibility.Visible)
             {
                 HideOverlay();
+                e.Handled = true;
+            }
+            else if (e.Key == Key.K && Keyboard.Modifiers == ModifierKeys.Control && _searchBox != null)
+            {
+                _searchBox.Focus();
+                _searchBox.SelectAll();
                 e.Handled = true;
             }
         }
@@ -665,19 +712,67 @@ namespace YawLab.UI
             UpdateManualUi();
         }
 
-        private void ShowPage(bool measure)
+        private void ShowPage(PageKind page)
         {
             if (_measurePage == null) return;
-            _measurePage.Visibility = measure ? Visibility.Visible : Visibility.Collapsed;
-            _convertPage.Visibility = measure ? Visibility.Collapsed : Visibility.Visible;
-            _navMeasure.IsChecked = measure;
-            _navConvert.IsChecked = !measure;
-            if (!measure) UpdateConversion();
-            var target = measure ? _measurePage : _convertPage;
-            if (!_initializing)
+
+            _measurePage.Visibility = page == PageKind.Measure ? Visibility.Visible : Visibility.Collapsed;
+            _convertPage.Visibility = page == PageKind.Convert ? Visibility.Visible : Visibility.Collapsed;
+            _libraryPage.Visibility = page == PageKind.Library ? Visibility.Visible : Visibility.Collapsed;
+            _settingsPage.Visibility = page == PageKind.Settings ? Visibility.Visible : Visibility.Collapsed;
+
+            _navMeasure.IsChecked = page == PageKind.Measure;
+            _navConvert.IsChecked = page == PageKind.Convert;
+            _navLibrary.IsChecked = page == PageKind.Library;
+            _navSettings.IsChecked = page == PageKind.Settings;
+
+            if (page == PageKind.Convert) UpdateConversion();
+            if (page == PageKind.Library) RebuildGamesList();
+
+            var target = page == PageKind.Measure ? _measurePage
+                : page == PageKind.Convert ? _convertPage
+                : page == PageKind.Library ? _libraryPage
+                : (FrameworkElement)_settingsPage;
+            if (!_initializing && target != null)
             {
                 target.Opacity = 0;
                 target.BeginAnimation(UIElement.OpacityProperty, new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(140)));
+            }
+        }
+
+        private void OnSearchTextChanged()
+        {
+            if (_searchPlaceholder != null)
+                _searchPlaceholder.Visibility = string.IsNullOrWhiteSpace(_searchBox.Text)
+                    ? Visibility.Visible : Visibility.Collapsed;
+
+            string query = (_searchBox.Text ?? "").Trim();
+            if (query.Length == 0) return;
+
+            if (query.Contains("标定") || query.Contains("测量") || query.Contains("yaw"))
+            {
+                ShowPage(PageKind.Measure);
+            }
+            else if (query.Contains("换算") || query.Contains("灵敏"))
+            {
+                ShowPage(PageKind.Convert);
+            }
+            else if (query.Contains("设置") || query.Contains("悬浮") || query.Contains("HUD", StringComparison.OrdinalIgnoreCase))
+            {
+                ShowPage(PageKind.Settings);
+            }
+            else if (query.Contains("游戏") || query.Contains("库"))
+            {
+                ShowPage(PageKind.Library);
+            }
+            else
+            {
+                ShowPage(PageKind.Library);
+                if (_gameSearchBox != null)
+                {
+                    _gameSearchBox.Text = query;
+                    RebuildGamesList();
+                }
             }
         }
 
@@ -755,6 +850,19 @@ namespace YawLab.UI
             _savePresetButton.IsEnabled = !_busy && (counts > 0 || _samples.Count > 0);
             _clearSamplesButton.IsEnabled = !_busy && _samples.Count > 0;
             _deleteSampleButton.IsEnabled = !_busy && _samplesList.SelectedItem is SampleRow;
+
+            if (_calibrationStepText != null)
+            {
+                int step = counts <= 0 ? 1 : (_samples.Count >= 2 ? 4 : (_samples.Count > 0 ? 3 : 2));
+                string label = step == 1 ? "对准固定地标"
+                    : step == 2 ? "试转微调"
+                    : step == 3 ? "多轮取样"
+                    : "保存预设";
+                _calibrationStepText.Text = "第 " + step + " 步，共 4 步 · " + label;
+                if (_calibrationProgress != null)
+                    _calibrationProgress.Value = step * 25;
+            }
+
             UpdateManualUi();
             UpdateStateChip();
             UpdateHud(counts, yaw, cm);
@@ -768,26 +876,26 @@ namespace YawLab.UI
             string label;
             if (_busy)
             {
-                background = "#16283C";
-                foreground = "#7FC7FF";
+                background = "#0E2A3A";
+                foreground = "#60CDFF";
                 label = "正在试转";
             }
             else if (_recording)
             {
-                background = "#341C22";
-                foreground = "#FF9FA9";
+                background = "#3A1E24";
+                foreground = "#FF99A4";
                 label = "手动录制中";
             }
             else if (_state.CountsPerTurn <= 0)
             {
-                background = "#2C2517";
-                foreground = "#F2B45C";
+                background = "#332A0E";
+                foreground = "#FCE100";
                 label = "待初始估计";
             }
             else
             {
-                background = "#142A25";
-                foreground = "#72E0A6";
+                background = "#173A2A";
+                foreground = "#6CCB5F";
                 label = "待试转";
             }
             _stateChip.Background = Brush(background);
@@ -1577,9 +1685,41 @@ namespace YawLab.UI
         private void RebuildGamesList()
         {
             _gameRows.Clear();
-            foreach (var preset in _catalog.All) _gameRows.Add(new GameRow(preset));
+            string filter = (_gameSearchBox != null ? _gameSearchBox.Text : null) ?? "";
+            filter = filter.Trim();
+
+            if (_gameSearchPlaceholder != null)
+                _gameSearchPlaceholder.Visibility = filter.Length == 0 ? Visibility.Visible : Visibility.Collapsed;
+
+            foreach (var preset in _catalog.All)
+            {
+                if (filter.Length == 0 || MatchesGame(preset, filter))
+                    _gameRows.Add(new GameRow(preset));
+            }
+
             if (_gameCountText != null)
-                _gameCountText.Text = _catalog.All.Count + " 款 · 自定义 " + _catalog.Custom.Count;
+            {
+                _gameCountText.Text = filter.Length == 0
+                    ? _catalog.All.Count + " 款 · 自定义 " + _catalog.Custom.Count
+                    : _gameRows.Count + " / " + _catalog.All.Count + " 款";
+            }
+        }
+
+        private static bool MatchesGame(GamePreset preset, string filter)
+        {
+            if (preset == null) return false;
+            if ((preset.Name ?? "").IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0) return true;
+            if ((preset.NameZh ?? "").IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0) return true;
+            if ((preset.Id ?? "").IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0) return true;
+            if (preset.Aliases != null)
+            {
+                foreach (string alias in preset.Aliases)
+                {
+                    if (!string.IsNullOrWhiteSpace(alias) &&
+                        alias.IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0) return true;
+                }
+            }
+            return false;
         }
 
         private void OnGameSelectionChanged(object sender, SelectionChangedEventArgs e)
