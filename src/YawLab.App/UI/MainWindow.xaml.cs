@@ -1424,27 +1424,27 @@ namespace YawLab.UI
             bool ads = _adsModeCheck.IsChecked == true;
             int precision = ReadPrecision();
             double sourceSens = ReadDouble(ads ? _sourceAdsBox : _sourceHipBox, ads ? 0.4 : 0.4);
-            double targetDpi = ReadDouble(_targetDpiBox, 800);
-            double sourceDpi = ReadDouble(_sourceDpiBox, 800);
-            double sourceMultiplier = ReadDouble(_sourceAdsMultBox, 1.0);
-            double targetMultiplier = ReadDouble(_targetAdsMultBox, 1.0);
-            if (sourceDpi <= 0) sourceDpi = 800;
-            if (targetDpi <= 0) targetDpi = 800;
-            if (sourceMultiplier <= 0) sourceMultiplier = 1.0;
-            if (targetMultiplier <= 0) targetMultiplier = 1.0;
-
-            double sourceYaw = ads ? source.HipYaw * sourceMultiplier : source.HipYaw;
-            double targetYaw = ads ? target.HipYaw * targetMultiplier : target.HipYaw;
-            double targetSens = 0;
-            double sourceCm = 0;
-            double targetCm = 0;
-            if (sourceSens > 0 && sourceYaw > 0 && targetYaw > 0)
+            var conversion = SensitivityConversion.Compute(new ConversionInput
             {
-                targetSens = SensitivityMath.ConvertSensitivity(sourceSens, sourceYaw, sourceDpi, targetYaw, targetDpi);
-                sourceCm = SensitivityMath.Cm360(sourceYaw, sourceSens, sourceDpi);
-                if (targetSens > 0) targetCm = SensitivityMath.Cm360(targetYaw, targetSens, targetDpi);
-            }
-            double delta = targetCm - sourceCm;
+                Source = source,
+                Target = target,
+                Ads = ads,
+                SourceSensitivity = sourceSens,
+                SourceDpi = ReadDouble(_sourceDpiBox, 800),
+                TargetDpi = ReadDouble(_targetDpiBox, 800),
+                SourceAdsMultiplier = ReadDouble(_sourceAdsMultBox, 1.0),
+                TargetAdsMultiplier = ReadDouble(_targetAdsMultBox, 1.0)
+            });
+            double sourceDpi = conversion.SourceDpi;
+            double targetDpi = conversion.TargetDpi;
+            double sourceMultiplier = conversion.SourceAdsMultiplier;
+            double targetMultiplier = conversion.TargetAdsMultiplier;
+            double sourceYaw = conversion.SourceYaw;
+            double targetYaw = conversion.TargetYaw;
+            double targetSens = conversion.TargetSensitivity;
+            double sourceCm = conversion.SourceCm360;
+            double targetCm = conversion.TargetCm360;
+            double delta = conversion.DeltaCm;
 
             _resultModeText.Text = ads ? "ADS 开镜 · 当前结果" : "腰射 · 当前结果";
             _targetSensBig.Text = targetSens > 0 ? Format(targetSens, precision) : "—";
@@ -1467,7 +1467,7 @@ namespace YawLab.UI
                 ? "目标开镜 yaw = 腰射 yaw × " + Format(targetMultiplier, 4) + "×"
                 : "目标腰射 yaw";
 
-            bool consistent = targetSens > 0 && Math.Abs(delta) < 0.02;
+            bool consistent = conversion.CmMatches;
             _cmMatchChip.Background = Brush(targetSens <= 0 ? "#1A2230" : (consistent ? "#142A25" : "#341F1A"));
             _cmMatchChip.BorderBrush = Brush(targetSens <= 0 ? "#2A3A50" : (consistent ? "#2B6A58" : "#77452F"));
             _cmMatchText.Text = targetSens <= 0 ? "无法计算" : (consistent ? "cm/360 一致" : "cm/360 不一致");
