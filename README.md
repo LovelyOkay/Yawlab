@@ -5,7 +5,7 @@
 [![license](https://img.shields.io/github/license/LovelyOkay/YawLab)](LICENSE)
 [![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%20x64-2ea44f)](#运行要求)
 
-> **下载免安装版**：[GitHub Releases](https://github.com/LovelyOkay/YawLab/releases/latest) → `YawLab-<版本>-portable.zip`。解压即用，不需要安装 .NET 8。
+> **下载免安装版**：[GitHub Releases](https://github.com/LovelyOkay/YawLab/releases/latest) → 已装 [.NET 10 桌面运行时](https://dotnet.microsoft.com/download/dotnet/10.0) 选 `YawLab-<版本>-win-x64.zip`（约 0.5 MB）；不想装运行时选 `YawLab-<版本>-win-x64-selfcontained.zip`（约 60 MB）。解压即用。
 
 YawLab 是一个 Windows 本地小工具：用 **SendInput 相对鼠标位移** 替你在游戏训练场里转一整圈，你只需要盯着准星、按 F7/F8 加减，直到准星回到起点；工具据此算出这个游戏的 **yaw（°/count）** 和 **cm/360**，再换算到另一个游戏。
 
@@ -46,14 +46,14 @@ YawLab 是一个 Windows 本地小工具：用 **SendInput 相对鼠标位移** 
 ## 运行要求
 
 - Windows 10 / 11 x64。
-- .NET Framework 4.8（Windows 10 1903+ 和 Windows 11 默认自带）。
-- 不需要安装 .NET 8、不需要管理员权限、不需要联网。
+- 普通包需要 [.NET 10 桌面运行时](https://dotnet.microsoft.com/download/dotnet/10.0)（Desktop Runtime x64）；自包含包（`-selfcontained`）不需要任何运行时。
+- 不需要管理员权限、不需要联网。
 - 建议使用**无边框窗口 / 窗口化全屏**模式运行游戏，方便切回工具按热键，也能让悬浮窗可靠置顶。
 - 建议在 Windows 鼠标设置里**关闭“提高指针精确度”**（鼠标加速）。工具启动时会检测并在顶栏提示。
 
 ## 直接运行
 
-1. 从 [Releases](https://github.com/LovelyOkay/YawLab/releases/latest) 下载并解压 `YawLab-<版本>-portable.zip`。
+1. 从 [Releases](https://github.com/LovelyOkay/YawLab/releases/latest) 下载并解压 `YawLab-<版本>-win-x64.zip`（需 .NET 10 桌面运行时）或 `YawLab-<版本>-win-x64-selfcontained.zip`（无需运行时）。
 2. 双击 `YawLab.exe`。
 3. 想便携保存数据，就在 exe 同目录放一个空文件 `portable.txt`（压缩包已带）。否则数据写到 `%LocalAppData%\YawLab`。
 4. 首次运行 Windows 可能弹 SmartScreen；这是未签名单文件 exe 的正常提示。确认来源后选择“更多信息 → 仍要运行”，或自行用源码构建。
@@ -210,27 +210,30 @@ cm/360 = 2.54 × 5143 ÷ 800 = 16.33 cm
 
 ## 从源码构建（可选）
 
-仓库已带一个**离线、无 NuGet、无 Visual Studio** 的构建脚本。开发机只需要：
+项目是标准的 .NET 10 SDK 解决方案（`YawLab.slnx`），可以用 Visual Studio / Rider / VS Code 打开，也可以只用命令行。需要：
 
-- Windows 10/11 x64
-- .NET SDK 8 或更新版本（提供 Roslyn `csc.dll`）
-- .NET Framework 4.8 运行时 + WPF（Windows 自带）
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)（版本由 `global.json` 约束）
+- PowerShell 7（运行 `build.ps1`）
 
 ```powershell
 .\build.ps1
 ```
 
-产物输出到本地 `release\YawLab.exe`（该目录被 .gitignore 排除，成品走 GitHub Releases，不进 Git）。
+产物输出到本地 `release\YawLab.exe`（框架依赖单文件；该目录被 .gitignore 排除，成品走 GitHub Releases，不进 Git）。
 
+项目结构：
 
-构建脚本用 SDK 里的 `csc.dll` 直接编译，引用 GAC 里的 WPF 程序集；XAML 以 loose XAML 资源嵌入，运行时 `XamlReader.Load`，因此不需要 MSBuild/BAML。
+- `src/YawLab.Core`：纯计算与数据模型（`net10.0`，不依赖 Windows，可在 Linux/macOS 上测试）
+- `src/YawLab.App`：WPF 界面与 Win32 服务（`net10.0-windows`）。界面 XAML 目前仍以嵌入资源形式在运行时加载
+- `tests/YawLab.Core.Tests`：xUnit 单元测试
+- `tests/InputSmoke`：SendInput → Raw Input 往返冒烟测试
 
-脚本会依次从 `PATH`、`ProgramFiles`、`ProgramFiles(x86)`、`%LOCALAPPDATA%\Microsoft\dotnet` 查找 `dotnet`，再找 `sdk\*\Roslyn\bincore\csc.dll`；也可以通过 `DOTNET_ROOT` 指定 SDK 根目录。框架程序集从 `%WINDIR%\Microsoft.NET` 定位，不再写死盘符。
+设置、样本和自定义预设文件格式与 v1.x 完全兼容（包括 `\/Date(ms)\/` 日期格式），升级或回退都不会丢数据。
 
 ### 测试
 
 ```powershell
-# 35 项核心公式/状态/数据库测试
+# 核心公式/状态/数据库/JSON 兼容性单元测试（也可以直接 dotnet test）
 .\build.ps1 -Test
 
 # SendInput -> Raw Input 往返测试（会短暂弹出一个隐藏测试窗口，需要可交互桌面）
@@ -248,15 +251,16 @@ cm/360 = 2.54 × 5143 ÷ 800 = 16.33 cm
 产物：
 
 ```text
-release\YawLab-1.1.0-portable.zip
+release\YawLab-<版本>-win-x64.zip                 # 框架依赖，需 .NET 10 桌面运行时
+release\YawLab-<版本>-win-x64-selfcontained.zip   # 自包含，无需运行时
 release\SHA256SUMS.txt
 ```
 
-zip 内包含 exe、`portable.txt`、README、LICENSE、`docs/` 和 `screenshots/`；每次构建都会重新计算 SHA256。
+每个 zip 内包含 exe、`portable.txt`、README、LICENSE、CHANGELOG、`docs/` 和 `screenshots/`；每次构建都会重新计算 SHA256。
 
 ### CI
 
-- `.github/workflows/build.yml`：每次 push/PR 在 `windows-latest` 上构建并跑 35 项核心测试，上传 zip artifact。
+- `.github/workflows/build.yml`：每次 push/PR 在 Linux 上跑单元测试，并在 `windows-latest` 上构建、测试、打包，上传 zip artifact。
 - `.github/workflows/release.yml`：release-please 根据 Conventional Commits 自动维护发布 PR；合并后自动打标签、创建 GitHub Release，并在 Windows 上构建、测试、打包、上传 zip 和 SHA256SUMS。
 - `.github/workflows/pr-title.yml`：检查 PR 标题是否为 Conventional Commits 格式且描述为中文。
 
@@ -266,12 +270,16 @@ zip 内包含 exe、`portable.txt`、README、LICENSE、`docs/` 和 `screenshots
 
 ```text
 yawlab/
-  src/                 # 应用源码（WPF + Win32 服务）
+  src/YawLab.Core/     # 计算与数据模型（跨平台）
+  src/YawLab.App/      # WPF 界面 + Win32 服务
   assets/              # games.json、图标、portable.txt 模板
-  tests/               # 核心自测 + SendInput 往返自测
+  tests/               # xUnit 单元测试 + SendInput 往返冒烟测试
   docs/                # 标定细节、数据来源、发布说明
-  .github/workflows/   # 构建 CI / 标签发布
+  .github/workflows/   # CI / release-please 自动发版 / PR 标题检查
   screenshots/         # 文档截图
+  YawLab.slnx
+  Directory.Build.props  # 版本号读取 version.txt
+  version.txt          # 唯一版本来源（release-please 维护）
   build.ps1
   LICENSE
 ```

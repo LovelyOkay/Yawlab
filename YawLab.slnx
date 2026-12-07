@@ -1,0 +1,13 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+  </Configurations>
+  <Folder Name="/src/">
+    <Project Path="src/YawLab.App/YawLab.App.csproj" />
+    <Project Path="src/YawLab.Core/YawLab.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/InputSmoke/InputSmoke.csproj" />
+    <Project Path="tests/YawLab.Core.Tests/YawLab.Core.Tests.csproj" />
+  </Folder>
+</Solution>

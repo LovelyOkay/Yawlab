@@ -45,18 +45,14 @@ jobs:
         with:
           ref: ${{ needs.release-please.outputs.tag_name }}
 
-      - name: Set up .NET SDK (Roslyn csc)
+      - name: Set up .NET 10 SDK
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: 8.0.x
+          global-json-file: global.json
 
-      - name: Build app and run core tests
+      - name: Build, test and package
         shell: pwsh
-        run: ./build.ps1 -Test
-
-      - name: Package portable zip
-        shell: pwsh
-        run: ./build.ps1 -Package
+        run: ./build.ps1 -Test -Package
 
       - name: Check version matches tag
         shell: pwsh
@@ -73,6 +69,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ needs.release-please.outputs.tag_name }}
         run: |
-          $zip = Get-ChildItem release -Filter 'YawLab-*-portable.zip' | Select-Object -First 1
-          if (-not $zip) { throw 'portable zip not found' }
-          gh release upload $env:TAG $zip.FullName release/SHA256SUMS.txt --clobber
+          $zips = @(Get-ChildItem release -Filter 'YawLab-*.zip' | ForEach-Object { $_.FullName })
+          if ($zips.Count -ne 2) { throw "expected 2 zips, found $($zips.Count)" }
+          gh release upload $env:TAG @zips release/SHA256SUMS.txt --clobber

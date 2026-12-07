@@ -13,10 +13,8 @@ namespace YawLab.Services
         {
             get
             {
-                string location = System.Reflection.Assembly.GetEntryAssembly() != null
-                    ? System.Reflection.Assembly.GetEntryAssembly().Location
-                    : Process.GetCurrentProcess().MainModule.FileName;
-                return Path.GetDirectoryName(location);
+                // Single-file publish leaves Assembly.Location empty; AppContext.BaseDirectory is the exe folder.
+                return AppContext.BaseDirectory.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
             }
         }
 

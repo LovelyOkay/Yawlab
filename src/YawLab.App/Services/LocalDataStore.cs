@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
-using System.Web.Script.Serialization;
 using YawLab.Core;
 
 namespace YawLab.Services
@@ -10,12 +9,8 @@ namespace YawLab.Services
     /// <summary>All persistence is plain local files. Nothing leaves the machine.</summary>
     public sealed class LocalDataStore
     {
-        private readonly JavaScriptSerializer _serializer;
-
         public LocalDataStore()
         {
-            _serializer = new JavaScriptSerializer();
-            _serializer.MaxJsonLength = 16 * 1024 * 1024;
             Warnings = new List<string>();
         }
 
@@ -27,7 +22,7 @@ namespace YawLab.Services
             try
             {
                 string json = File.ReadAllText(AppPaths.SettingsFile, Encoding.UTF8);
-                var settings = _serializer.Deserialize<AppSettings>(json) ?? new AppSettings();
+                var settings = JsonCompat.Deserialize<AppSettings>(json) ?? new AppSettings();
                 Normalize(settings);
                 return settings;
             }
@@ -42,7 +37,7 @@ namespace YawLab.Services
         public void SaveSettings(AppSettings settings)
         {
             if (settings == null) return;
-            WriteAtomic(AppPaths.SettingsFile, _serializer.Serialize(settings));
+            WriteAtomic(AppPaths.SettingsFile, JsonCompat.Serialize(settings));
         }
 
         public List<MeasurementSample> LoadSamples()
@@ -52,7 +47,7 @@ namespace YawLab.Services
             try
             {
                 string json = File.ReadAllText(AppPaths.SamplesFile, Encoding.UTF8);
-                var loaded = _serializer.Deserialize<List<MeasurementSample>>(json);
+                var loaded = JsonCompat.Deserialize<List<MeasurementSample>>(json);
                 if (loaded == null) return list;
                 foreach (var sample in loaded)
                 {
@@ -73,7 +68,7 @@ namespace YawLab.Services
         public void SaveSamples(IEnumerable<MeasurementSample> samples)
         {
             var list = new List<MeasurementSample>(samples ?? new MeasurementSample[0]);
-            WriteAtomic(AppPaths.SamplesFile, _serializer.Serialize(list));
+            WriteAtomic(AppPaths.SamplesFile, JsonCompat.Serialize(list));
         }
 
         public void LoadCustomInto(GameCatalog catalog)

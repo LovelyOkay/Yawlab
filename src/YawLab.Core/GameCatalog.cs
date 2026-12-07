@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Web.Script.Serialization;
 
 namespace YawLab.Core
 {
@@ -31,12 +30,10 @@ namespace YawLab.Core
             if (string.IsNullOrWhiteSpace(json))
                 throw new InvalidOperationException("内置 yaw 数据库为空。");
 
-            var serializer = new JavaScriptSerializer();
-            serializer.MaxJsonLength = 8 * 1024 * 1024;
             GameCatalogFile file;
             try
             {
-                file = serializer.Deserialize<GameCatalogFile>(json);
+                file = JsonCompat.Deserialize<GameCatalogFile>(json);
             }
             catch (Exception ex)
             {
@@ -64,12 +61,10 @@ namespace YawLab.Core
             _custom.Clear();
             if (string.IsNullOrWhiteSpace(json)) return;
 
-            var serializer = new JavaScriptSerializer();
-            serializer.MaxJsonLength = 8 * 1024 * 1024;
             CustomPresetFile file;
             try
             {
-                file = serializer.Deserialize<CustomPresetFile>(json);
+                file = JsonCompat.Deserialize<CustomPresetFile>(json);
             }
             catch (Exception ex)
             {
@@ -91,9 +86,7 @@ namespace YawLab.Core
         public string SerializeCustom()
         {
             var file = new CustomPresetFile { Version = 1, Presets = _custom };
-            var serializer = new JavaScriptSerializer();
-            serializer.MaxJsonLength = 8 * 1024 * 1024;
-            return serializer.Serialize(file);
+            return JsonCompat.Serialize(file);
         }
 
         public GamePreset FindById(string id)
