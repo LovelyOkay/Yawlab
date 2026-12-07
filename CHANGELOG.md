@@ -2,6 +2,13 @@
 
 本文件由 [release-please](https://github.com/googleapis/release-please) 根据 Conventional Commits 自动生成，请勿手动编辑。版本号遵循 [语义化版本 2.0.0](https://semver.org/lang/zh-CN/)。
 
+## [2.2.0](https://github.com/LovelyOkay/Yawlab/compare/v2.1.0...v2.2.0) (2026-12-07)
+
+
+### 新功能
+
+* **measure:** 改为固定帧节拍并增加标定前提示 ([8950b42](https://github.com/LovelyOkay/Yawlab/commit/8950b42e0c778ab2dfd5127ef590da5902ac9c7e))
+
 ## [2.1.0](https://github.com/LovelyOkay/Yawlab/compare/v2.0.0...v2.1.0) (2026-12-07)
 
 
