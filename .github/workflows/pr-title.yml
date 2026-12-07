@@ -1,0 +1,37 @@
+name: pr-title
+
+# PR 采用 squash 合并，PR 标题即最终提交信息，必须符合 Conventional Commits，
+# 且描述部分须为中文，例如：feat(hud): 支持选择显示器
+on:
+  pull_request_target:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  pull-requests: read
+
+jobs:
+  conventional-title:
+    name: 检查 PR 标题
+    runs-on: ubuntu-latest
+    steps:
+      - uses: amannn/action-semantic-pull-request@v5
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          types: |
+            feat
+            fix
+            perf
+            refactor
+            docs
+            style
+            test
+            build
+            ci
+            chore
+            revert
+          requireScope: false
+          subjectPattern: ^.*[一-鿿].*$
+          subjectPatternError: |
+            PR 标题的描述部分必须包含中文，例如 "feat(hud): 支持选择显示器"。
+            当前描述："{subject}"

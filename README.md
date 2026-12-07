@@ -5,7 +5,7 @@
 [![license](https://img.shields.io/github/license/LovelyOkay/YawLab)](LICENSE)
 [![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%20x64-2ea44f)](#运行要求)
 
-> **下载免安装版**：[GitHub Releases](https://github.com/LovelyOkay/YawLab/releases/latest) → `YawLab-1.1.0-portable.zip`。解压即用，不需要安装 .NET 8。
+> **下载免安装版**：[GitHub Releases](https://github.com/LovelyOkay/YawLab/releases/latest) → `YawLab-<版本>-portable.zip`。解压即用，不需要安装 .NET 8。
 
 YawLab 是一个 Windows 本地小工具：用 **SendInput 相对鼠标位移** 替你在游戏训练场里转一整圈，你只需要盯着准星、按 F7/F8 加减，直到准星回到起点；工具据此算出这个游戏的 **yaw（°/count）** 和 **cm/360**，再换算到另一个游戏。
 
@@ -53,7 +53,7 @@ YawLab 是一个 Windows 本地小工具：用 **SendInput 相对鼠标位移** 
 
 ## 直接运行
 
-1. 从 [Releases](https://github.com/LovelyOkay/YawLab/releases/latest) 下载并解压 `YawLab-1.1.0-portable.zip`。
+1. 从 [Releases](https://github.com/LovelyOkay/YawLab/releases/latest) 下载并解压 `YawLab-<版本>-portable.zip`。
 2. 双击 `YawLab.exe`。
 3. 想便携保存数据，就在 exe 同目录放一个空文件 `portable.txt`（压缩包已带）。否则数据写到 `%LocalAppData%\YawLab`。
 4. 首次运行 Windows 可能弹 SmartScreen；这是未签名单文件 exe 的正常提示。确认来源后选择“更多信息 → 仍要运行”，或自行用源码构建。
@@ -257,7 +257,8 @@ zip 内包含 exe、`portable.txt`、README、LICENSE、`docs/` 和 `screenshots
 ### CI
 
 - `.github/workflows/build.yml`：每次 push/PR 在 `windows-latest` 上构建并跑 35 项核心测试，上传 zip artifact。
-- `.github/workflows/release.yml`：推送 `v*` 标签时构建、测试、打包并创建 GitHub Release。
+- `.github/workflows/release.yml`：release-please 根据 Conventional Commits 自动维护发布 PR；合并后自动打标签、创建 GitHub Release，并在 Windows 上构建、测试、打包、上传 zip 和 SHA256SUMS。
+- `.github/workflows/pr-title.yml`：检查 PR 标题是否为 Conventional Commits 格式且描述为中文。
 
 `-InputTest` 需要可交互桌面，CI 里不运行；它保留给本地验证。
 
@@ -327,4 +328,4 @@ YawLab is a portable Windows x64 tool for measuring a game's hip-fire yaw with s
 
 ## 版本
 
-`1.1.0` · 2026-12-07 · 本地单文件版；新增游戏内悬浮窗（F3）。
+版本号遵循 [语义化版本 2.0.0](https://semver.org/lang/zh-CN/)，由 release-please 根据提交信息自动计算，唯一来源是 [`version.txt`](version.txt)。发版只走自动化流程，不手动打标签。变更记录见 [CHANGELOG.md](CHANGELOG.md)，贡献规范见 [AGENTS.md](AGENTS.md)。
