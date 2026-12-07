@@ -4,6 +4,8 @@ using System.Runtime.InteropServices;
 using System.Threading;
 using System.Threading.Tasks;
 
+using YawLab.Localization;
+
 namespace YawLab.Services
 {
     public sealed class InjectionResult
@@ -49,13 +51,13 @@ namespace YawLab.Services
             int direction = signedCounts > 0 ? 1 : -1;
             long total = Math.Abs(signedCounts);
             if (total > MeasurementLimits.MaxCounts)
-                throw new ArgumentOutOfRangeException("signedCounts", "单次发送的 count 超出上限。");
+                throw new ArgumentOutOfRangeException("signedCounts", L.Get("Inject_TooMany"));
             if (chunkCounts < 1) chunkCounts = 1;
             if (chunkCounts > 1024) chunkCounts = 1024;
             if (interChunkDelayMs < 0) interChunkDelayMs = 0;
 
             if (NativeMethods.InputSize != 40)
-                throw new InvalidOperationException("SendInput 结构大小异常，请使用 x64 版本。");
+                throw new InvalidOperationException(L.Get("Inject_StructSize"));
 
             var stopwatch = Stopwatch.StartNew();
             long sentTotal = 0;
@@ -82,7 +84,7 @@ namespace YawLab.Services
                     {
                         int error = Marshal.GetLastWin32Error();
                         throw new InjectionException(
-                            "SendInput 没有接受这段相对移动。请检查是否被安全软件/反作弊拦截，或尝试以管理员身份运行。", error);
+                            L.Get("Inject_Rejected"), error);
                     }
 
                     remaining -= thisChunk;

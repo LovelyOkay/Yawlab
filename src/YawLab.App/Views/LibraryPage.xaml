@@ -1,0 +1,41 @@
+<Page x:Class="YawLab.Views.LibraryPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+      xmlns:l="clr-namespace:YawLab.Localization"
+      Title="{l:Tr Nav_Library}">
+    <DockPanel Margin="40,20,40,24">
+        <StackPanel DockPanel.Dock="Top" Margin="0,0,0,16">
+            <ui:TextBlock FontTypography="Title" Text="{l:Tr Nav_Library}" />
+            <ui:TextBlock FontTypography="Caption" Margin="0,6,0,0" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding CountText}" />
+        </StackPanel>
+        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,12" LastChildFill="False">
+            <ui:TextBox DockPanel.Dock="Left" Width="300" PlaceholderText="{l:Tr Library_Search}"
+                        Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" ClearButtonEnabled="True">
+                <ui:TextBox.Icon>
+                    <ui:SymbolIcon Symbol="Search24" />
+                </ui:TextBox.Icon>
+            </ui:TextBox>
+            <ComboBox DockPanel.Dock="Left" Width="160" Margin="8,0,0,0" ItemsSource="{Binding FilterOptions}"
+                      SelectedIndex="{Binding FilterIndex}" />
+            <ui:Button DockPanel.Dock="Right" Margin="8,0,0,0" Content="{l:Tr Common_Delete}" Command="{Binding DeleteCommand}" />
+            <ui:Button DockPanel.Dock="Right" Margin="8,0,0,0" Content="{l:Tr Library_UseAsTarget}" Command="{Binding UseAsTargetCommand}" />
+            <ui:Button DockPanel.Dock="Right" Margin="8,0,0,0" Content="{l:Tr Library_UseAsSource}" Command="{Binding UseAsSourceCommand}" />
+            <ui:Button DockPanel.Dock="Right" Content="{l:Tr Library_Add}" Command="{Binding AddCommand}">
+                <ui:Button.Icon>
+                    <ui:SymbolIcon Symbol="Add24" />
+                </ui:Button.Icon>
+            </ui:Button>
+        </DockPanel>
+        <DataGrid ItemsSource="{Binding Items}" SelectedItem="{Binding SelectedItem}" AutoGenerateColumns="False"
+                  IsReadOnly="True" HeadersVisibility="Column" CanUserResizeRows="False" SelectionMode="Single">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="{l:Tr Col_Game}" Binding="{Binding Name}" Width="2*" />
+                <DataGridTextColumn Header="{l:Tr Col_HipYaw}" Binding="{Binding HipYawText}" Width="*" />
+                <DataGridTextColumn Header="{l:Tr Col_AdsYaw}" Binding="{Binding AdsYawText}" Width="*" />
+                <DataGridTextColumn Header="{l:Tr Col_Source}" Binding="{Binding SourceText}" Width="*" />
+                <DataGridTextColumn Header="{l:Tr Col_Added}" Binding="{Binding AddedText}" Width="*" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</Page>

@@ -13,5 +13,6 @@
     <Compile Include="..\..\src\YawLab.App\Services\NativeMethods.cs" Link="Linked\NativeMethods.cs" />
     <Compile Include="..\..\src\YawLab.App\Services\MouseInjector.cs" Link="Linked\MouseInjector.cs" />
     <Compile Include="..\..\src\YawLab.App\Services\RawMouseRecorder.cs" Link="Linked\RawMouseRecorder.cs" />
+    <Compile Include="..\..\src\YawLab.App\Localization\L.cs" Link="Linked\L.cs" />
   </ItemGroup>
 </Project>

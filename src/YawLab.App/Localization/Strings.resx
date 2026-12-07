@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Cal_ApplyManual" xml:space="preserve"><value>Use as initial value</value></data>
+  <data name="Cal_AutoStep" xml:space="preserve"><value>Halve the step size when the direction reverses</value></data>
+  <data name="Cal_Cancelled" xml:space="preserve"><value>Sending was cancelled.</value></data>
+  <data name="Cal_CountsPer360" xml:space="preserve"><value>Counts per 360°</value></data>
+  <data name="Cal_Decrease" xml:space="preserve"><value>Decrease −{0} (F8)</value></data>
+  <data name="Cal_DefaultGameName" xml:space="preserve"><value>Custom game</value></data>
+  <data name="Cal_Direction" xml:space="preserve"><value>Direction</value></data>
+  <data name="Cal_DirectionLeft" xml:space="preserve"><value>Left</value></data>
+  <data name="Cal_DirectionRight" xml:space="preserve"><value>Right</value></data>
+  <data name="Cal_Dpi" xml:space="preserve"><value>Mouse DPI</value></data>
+  <data name="Cal_EquivalentsTitle" xml:space="preserve"><value>Hip-fire, {0} DPI, {1} cm/360</value></data>
+  <data name="Cal_Game" xml:space="preserve"><value>Game</value></data>
+  <data name="Cal_GameHint" xml:space="preserve"><value>Select a game from the library or enter a new name.</value></data>
+  <data name="Cal_Increase" xml:space="preserve"><value>Increase +{0} (F7)</value></data>
+  <data name="Cal_JudgeMessage" xml:space="preserve"><value>Press F7 if short or F8 if over. Each adjustment retries automatically; the step size halves when the direction reverses.</value></data>
+  <data name="Cal_JudgeTitle" xml:space="preserve"><value>Confirm whether the crosshair returned to the reference point</value></data>
+  <data name="Cal_ManualApplied" xml:space="preserve"><value>Initial value set to {0} counts. Press F6 to start a trial.</value></data>
+  <data name="Cal_ManualEmpty" xml:space="preserve"><value>No mouse movement was recorded. Try again.</value></data>
+  <data name="Cal_ManualRecord" xml:space="preserve"><value>Record initial value manually (F4)</value></data>
+  <data name="Cal_ManualResult" xml:space="preserve"><value>{0} counts recorded in {1} s.</value></data>
+  <data name="Cal_ManualResultTitle" xml:space="preserve"><value>Recording complete</value></data>
+  <data name="Cal_NoGame" xml:space="preserve"><value>No game window was detected. Sending was cancelled.</value></data>
+  <data name="Cal_NoGameMessage" xml:space="preserve"><value>Switch to the game window first; otherwise the movement goes to the desktop or to YawLab.</value></data>
+  <data name="Cal_OldSamples" xml:space="preserve"><value>{0} samples from an earlier calibration are stored. Clear them before calibrating another game.</value></data>
+  <data name="Cal_OldSamplesTitle" xml:space="preserve"><value>Earlier samples</value></data>
+  <data name="Cal_OverLimit" xml:space="preserve"><value>The total exceeds the safety limit of {0} counts.</value></data>
+  <data name="Cal_Parameters" xml:space="preserve"><value>Measurement parameters</value></data>
+  <data name="Cal_ParametersSummary" xml:space="preserve"><value>{0} DPI · sensitivity {1} · {2}</value></data>
+  <data name="Cal_Preparing" xml:space="preserve"><value>Preparing to send</value></data>
+  <data name="Cal_PresetNameFormat" xml:space="preserve"><value>{0} · hip-fire</value></data>
+  <data name="Cal_PresetNote" xml:space="preserve"><value>{0} samples · σ {1} · {2} DPI</value></data>
+  <data name="Cal_ReadyMessage" xml:space="preserve"><value>Press F6 to start a trial rotation. Do not move the mouse during the trial, and check whether the crosshair returns to the reference point.</value></data>
+  <data name="Cal_ReadyTitle" xml:space="preserve"><value>Switch to the game when ready</value></data>
+  <data name="Cal_RecordSample" xml:space="preserve"><value>Record sample</value></data>
+  <data name="Cal_Recording" xml:space="preserve"><value>{0} counts · {1} s. Rotate once, return to the reference point, then press F4.</value></data>
+  <data name="Cal_RecordingTitle" xml:space="preserve"><value>Recording</value></data>
+  <data name="Cal_Reset" xml:space="preserve"><value>Reset (F10)</value></data>
+  <data name="Cal_ResetDone" xml:space="preserve"><value>Reset to {0} counts with a step size of 50. Samples are kept.</value></data>
+  <data name="Cal_Retry" xml:space="preserve"><value>Retry (F6)</value></data>
+  <data name="Cal_SampleRecorded" xml:space="preserve"><value>Sample recorded: yaw {0}, cm/360 {1}</value></data>
+  <data name="Cal_SendFailed" xml:space="preserve"><value>Sending failed: {0}</value></data>
+  <data name="Cal_Sending" xml:space="preserve"><value>Sending {0} counts</value></data>
+  <data name="Cal_Sensitivity" xml:space="preserve"><value>In-game hip-fire sensitivity</value></data>
+  <data name="Cal_SensitivityHint" xml:space="preserve"><value>A value of 1.00 is recommended.</value></data>
+  <data name="Cal_Sent" xml:space="preserve"><value>Sent {0} counts in {1} s</value></data>
+  <data name="Cal_StartTest" xml:space="preserve"><value>Start trial (F6)</value></data>
+  <data name="Cal_Step1" xml:space="preserve"><value>Preparation</value></data>
+  <data name="Cal_Step2" xml:space="preserve"><value>Adjustment</value></data>
+  <data name="Cal_Step3" xml:space="preserve"><value>Samples</value></data>
+  <data name="Cal_Step4" xml:space="preserve"><value>Save and convert</value></data>
+  <data name="Cal_StepFormat" xml:space="preserve"><value>Step {0} of 4 · {1}</value></data>
+  <data name="Cal_StepGame" xml:space="preserve"><value> ({0})</value></data>
+  <data name="Cal_StepSize" xml:space="preserve"><value>Step size</value></data>
+  <data name="Cal_StopRecording" xml:space="preserve"><value>Stop recording (F4)</value></data>
+  <data name="Cal_Trials" xml:space="preserve"><value>Trial history</value></data>
+  <data name="Cal_Verify" xml:space="preserve"><value>Verify rotations (F9)</value></data>
+  <data name="Cal_VerifyTurns" xml:space="preserve"><value>Verification rotations</value></data>
+  <data name="Cal_WaitGame" xml:space="preserve"><value>Switch to the game window. Sending starts in {0} s.</value></data>
+  <data name="Check_AccelOff" xml:space="preserve"><value>Mouse acceleration is disabled</value></data>
+  <data name="Check_AccelOffMessage" xml:space="preserve"><value>"Enhance pointer precision" is off.</value></data>
+  <data name="Check_AccelOn" xml:space="preserve"><value>Mouse acceleration is enabled</value></data>
+  <data name="Check_AccelOnMessage" xml:space="preserve"><value>Disable "Enhance pointer precision" in Windows mouse settings.</value></data>
+  <data name="Check_HotkeysFailed" xml:space="preserve"><value>Already used by another application: {0}. Use the buttons instead.</value></data>
+  <data name="Check_HotkeysTitle" xml:space="preserve"><value>Some hotkeys are unavailable</value></data>
+  <data name="Check_InputPending" xml:space="preserve"><value>Checking Raw Input</value></data>
+  <data name="Check_OpenMouseSettings" xml:space="preserve"><value>Mouse settings</value></data>
+  <data name="Check_RangeMessage" xml:space="preserve"><value>Aim at a fixed reference point. Synthetic input may be detected by anti-cheat systems.</value></data>
+  <data name="Check_RangeTitle" xml:space="preserve"><value>Use a practice range</value></data>
+  <data name="Check_RawFallback" xml:space="preserve"><value>Raw Input is unavailable</value></data>
+  <data name="Check_RawFallbackMessage" xml:space="preserve"><value>Manual recording uses the low-level mouse hook, which may be less accurate.</value></data>
+  <data name="Check_RawReady" xml:space="preserve"><value>Raw Input is ready</value></data>
+  <data name="Check_RawReadyHook" xml:space="preserve"><value>Manual recording (F4) is available, with the mouse hook as a fallback.</value></data>
+  <data name="Check_RawReadyMessage" xml:space="preserve"><value>Manual recording (F4) is available.</value></data>
+  <data name="Check_RawUnavailable" xml:space="preserve"><value>Manual recording is unavailable</value></data>
+  <data name="Check_RawUnavailableMessage" xml:space="preserve"><value>Neither Raw Input nor the mouse hook could be initialized.</value></data>
+  <data name="Check_Title" xml:space="preserve"><value>Environment check</value></data>
+  <data name="Check_WindowMessage" xml:space="preserve"><value>In exclusive full-screen mode the overlay may be hidden.</value></data>
+  <data name="Check_WindowTitle" xml:space="preserve"><value>Use borderless windowed mode</value></data>
+  <data name="Col_Added" xml:space="preserve"><value>Added</value></data>
+  <data name="Col_Adjustment" xml:space="preserve"><value>Adjustment</value></data>
+  <data name="Col_AdsYaw" xml:space="preserve"><value>ADS yaw</value></data>
+  <data name="Col_Counts" xml:space="preserve"><value>Counts</value></data>
+  <data name="Col_Game" xml:space="preserve"><value>Game</value></data>
+  <data name="Col_HipYaw" xml:space="preserve"><value>Hip-fire yaw</value></data>
+  <data name="Col_Result" xml:space="preserve"><value>Result</value></data>
+  <data name="Col_Source" xml:space="preserve"><value>Source</value></data>
+  <data name="Col_Time" xml:space="preserve"><value>Time</value></data>
+  <data name="Command_Test" xml:space="preserve"><value>Start trial (F6)</value></data>
+  <data name="Command_ToggleHud" xml:space="preserve"><value>Show or hide overlay (F3)</value></data>
+  <data name="Command_Verify" xml:space="preserve"><value>Verify rotations (F9)</value></data>
+  <data name="Common_Back" xml:space="preserve"><value>Back</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Common_Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="Common_Save" xml:space="preserve"><value>Save</value></data>
+  <data name="Convert_Ads" xml:space="preserve"><value>ADS</value></data>
+  <data name="Convert_AdsMultiplier" xml:space="preserve"><value>ADS multiplier</value></data>
+  <data name="Convert_AdsSens" xml:space="preserve"><value>ADS sensitivity</value></data>
+  <data name="Convert_Copied" xml:space="preserve"><value>Copied to the clipboard.</value></data>
+  <data name="Convert_Copy" xml:space="preserve"><value>Copy</value></data>
+  <data name="Convert_Formula" xml:space="preserve"><value>Target sensitivity = source sensitivity × source yaw × source DPI ÷ (target yaw × target DPI)</value></data>
+  <data name="Convert_FullValue" xml:space="preserve"><value>Full value {0}</value></data>
+  <data name="Convert_Hip" xml:space="preserve"><value>Hip-fire</value></data>
+  <data name="Convert_HipSens" xml:space="preserve"><value>Hip-fire sensitivity</value></data>
+  <data name="Convert_Invalid" xml:space="preserve"><value>Enter a valid sensitivity and DPI.</value></data>
+  <data name="Convert_Match" xml:space="preserve"><value>cm/360 matches ({0} cm)</value></data>
+  <data name="Convert_Mismatch" xml:space="preserve"><value>cm/360 differs by {0} cm</value></data>
+  <data name="Convert_ResultAds" xml:space="preserve"><value>{0} ADS sensitivity</value></data>
+  <data name="Convert_ResultHip" xml:space="preserve"><value>{0} hip-fire sensitivity</value></data>
+  <data name="Convert_Source" xml:space="preserve"><value>Source game</value></data>
+  <data name="Convert_Swap" xml:space="preserve"><value>Swap source and target</value></data>
+  <data name="Convert_Target" xml:space="preserve"><value>Target game</value></data>
+  <data name="Error_Copy" xml:space="preserve"><value>Unable to copy: {0}</value></data>
+  <data name="Error_OpenData" xml:space="preserve"><value>Unable to open the data folder: {0}</value></data>
+  <data name="Error_OpenMouseSettings" xml:space="preserve"><value>Unable to open Windows mouse settings: {0}</value></data>
+  <data name="Error_Restart" xml:space="preserve"><value>Unable to restart: {0}</value></data>
+  <data name="Error_SaveSamples" xml:space="preserve"><value>Unable to save samples: {0}</value></data>
+  <data name="Error_Unhandled" xml:space="preserve"><value>YawLab encountered an error:
+
+{0}
+
+Details were written to:
+{1}
+
+You can continue. Restart the app if the interface does not respond correctly.</value></data>
+  <data name="Hud_Converged" xml:space="preserve"><value>Converged</value></data>
+  <data name="Hud_ConvergedHint" xml:space="preserve"><value>Record a sample in YawLab.</value></data>
+  <data name="Hud_Keys" xml:space="preserve"><value>F6 Trial · F7 Increase · F8 Decrease · F9 Verify</value></data>
+  <data name="Hud_NoCount" xml:space="preserve"><value>No initial value</value></data>
+  <data name="Hud_NoCountHint" xml:space="preserve"><value>Press F6 to start a trial or F4 to record manually.</value></data>
+  <data name="Hud_Recording" xml:space="preserve"><value>Recording</value></data>
+  <data name="Hud_RecordingHint" xml:space="preserve"><value>Rotate once, then press F4.</value></data>
+  <data name="Hud_Sending" xml:space="preserve"><value>Trial in progress</value></data>
+  <data name="Hud_SendingHint" xml:space="preserve"><value>Do not move the mouse.</value></data>
+  <data name="Hud_Step" xml:space="preserve"><value>Step size {0}</value></data>
+  <data name="Hud_Waiting" xml:space="preserve"><value>Awaiting confirmation</value></data>
+  <data name="Hud_WaitingHint" xml:space="preserve"><value>Confirm the crosshair position.</value></data>
+  <data name="Inject_Rejected" xml:space="preserve"><value>SendInput rejected the movement. It may be blocked by security or anti-cheat software; try running as administrator.</value></data>
+  <data name="Inject_StructSize" xml:space="preserve"><value>Unexpected SendInput structure size. Use the x64 build.</value></data>
+  <data name="Inject_TooMany" xml:space="preserve"><value>The count for a single send exceeds the limit.</value></data>
+  <data name="Library_Add" xml:space="preserve"><value>Add</value></data>
+  <data name="Library_AddAds" xml:space="preserve"><value>ADS multiplier</value></data>
+  <data name="Library_AddName" xml:space="preserve"><value>Name</value></data>
+  <data name="Library_AddTitle" xml:space="preserve"><value>Add custom game</value></data>
+  <data name="Library_AddYaw" xml:space="preserve"><value>Hip-fire yaw (°/count)</value></data>
+  <data name="Library_BuiltIn" xml:space="preserve"><value>Built-in</value></data>
+  <data name="Library_Count" xml:space="preserve"><value>{0} games · {1} custom</value></data>
+  <data name="Library_Custom" xml:space="preserve"><value>Custom</value></data>
+  <data name="Library_Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="Library_DeleteMessage" xml:space="preserve"><value>"{0}" will be removed from the library. Built-in games and samples are not affected.</value></data>
+  <data name="Library_DeleteTitle" xml:space="preserve"><value>Delete custom preset?</value></data>
+  <data name="Library_Deleted" xml:space="preserve"><value>Deleted "{0}".</value></data>
+  <data name="Library_FilterAll" xml:space="preserve"><value>All sources</value></data>
+  <data name="Library_Search" xml:space="preserve"><value>Search games</value></data>
+  <data name="Library_UseAsSource" xml:space="preserve"><value>Set as source</value></data>
+  <data name="Library_UseAsTarget" xml:space="preserve"><value>Set as target</value></data>
+  <data name="Nav_Calibrate" xml:space="preserve"><value>Calibrate</value></data>
+  <data name="Nav_Convert" xml:space="preserve"><value>Convert</value></data>
+  <data name="Nav_Library" xml:space="preserve"><value>Library</value></data>
+  <data name="Nav_Settings" xml:space="preserve"><value>Settings</value></data>
+  <data name="Raw_RegisterFailed" xml:space="preserve"><value>Raw Input registration failed (error {0}). Manual recording is unavailable.</value></data>
+  <data name="Sample_Note" xml:space="preserve"><value>Round {0} · measurement sensitivity {1}</value></data>
+  <data name="Samples_Clear" xml:space="preserve"><value>Clear samples</value></data>
+  <data name="Samples_ClearMessage" xml:space="preserve"><value>{0} samples will be deleted. The current count and saved presets are not affected.</value></data>
+  <data name="Samples_ClearTitle" xml:space="preserve"><value>Clear all samples?</value></data>
+  <data name="Samples_MeanCm" xml:space="preserve"><value>Mean cm/360</value></data>
+  <data name="Samples_MeanYaw" xml:space="preserve"><value>Mean yaw (°/count)</value></data>
+  <data name="Samples_NewRound" xml:space="preserve"><value>New round (F10)</value></data>
+  <data name="Samples_Next" xml:space="preserve"><value>Next: save</value></data>
+  <data name="Samples_Sigma" xml:space="preserve"><value>σ counts</value></data>
+  <data name="Save_Ads" xml:space="preserve"><value>ADS multiplier (optional)</value></data>
+  <data name="Save_AdsRange" xml:space="preserve"><value>The ADS multiplier must be greater than 0 and at most 100.</value></data>
+  <data name="Save_AndConvert" xml:space="preserve"><value>Save and convert</value></data>
+  <data name="Save_Done" xml:space="preserve"><value>Saved "{0}".</value></data>
+  <data name="Save_Equivalents" xml:space="preserve"><value>Equivalent sensitivity in other games</value></data>
+  <data name="Save_Failed" xml:space="preserve"><value>Saving failed: {0}</value></data>
+  <data name="Save_Name" xml:space="preserve"><value>Preset name</value></data>
+  <data name="Save_NameRequired" xml:space="preserve"><value>Enter a name.</value></data>
+  <data name="Save_NameTaken" xml:space="preserve"><value>A game with this name already exists.</value></data>
+  <data name="Save_NameTooLong" xml:space="preserve"><value>The name can contain up to 40 characters.</value></data>
+  <data name="Save_Note" xml:space="preserve"><value>Note</value></data>
+  <data name="Save_Only" xml:space="preserve"><value>Save</value></data>
+  <data name="Save_OpenInConvert" xml:space="preserve"><value>Save and open in Convert</value></data>
+  <data name="Save_Yaw" xml:space="preserve"><value>yaw (°/count)</value></data>
+  <data name="Save_YawRange" xml:space="preserve"><value>yaw must be greater than 0 and at most 10 °/count.</value></data>
+  <data name="Search_Placeholder" xml:space="preserve"><value>Search games, pages or commands</value></data>
+  <data name="Settings_Advanced" xml:space="preserve"><value>Advanced</value></data>
+  <data name="Settings_Appearance" xml:space="preserve"><value>Appearance</value></data>
+  <data name="Settings_Chunk" xml:space="preserve"><value>Chunk size (counts)</value></data>
+  <data name="Settings_ChunkDelay" xml:space="preserve"><value>Interval between chunks (ms)</value></data>
+  <data name="Settings_CornerBottomLeft" xml:space="preserve"><value>Bottom left</value></data>
+  <data name="Settings_CornerBottomRight" xml:space="preserve"><value>Bottom right</value></data>
+  <data name="Settings_CornerTopLeft" xml:space="preserve"><value>Top left</value></data>
+  <data name="Settings_CornerTopRight" xml:space="preserve"><value>Top right</value></data>
+  <data name="Settings_Data" xml:space="preserve"><value>Data folder</value></data>
+  <data name="Settings_Hud" xml:space="preserve"><value>Overlay</value></data>
+  <data name="Settings_HudAuto" xml:space="preserve"><value>Show when the main window loses focus</value></data>
+  <data name="Settings_HudAutoHint" xml:space="preserve"><value>Hidden automatically when you return to YawLab. F3 toggles it.</value></data>
+  <data name="Settings_HudPosition" xml:space="preserve"><value>Position</value></data>
+  <data name="Settings_HudPositionHint" xml:space="preserve"><value>Corner of the primary display</value></data>
+  <data name="Settings_Language" xml:space="preserve"><value>Language</value></data>
+  <data name="Settings_LanguageHint" xml:space="preserve"><value>Matches the Windows display language by default.</value></data>
+  <data name="Settings_LanguageSystem" xml:space="preserve"><value>Use system setting</value></data>
+  <data name="Settings_NotPortable" xml:space="preserve"><value></value></data>
+  <data name="Settings_Open" xml:space="preserve"><value>Open</value></data>
+  <data name="Settings_Portable" xml:space="preserve"><value>(portable mode)</value></data>
+  <data name="Settings_PostDelay" xml:space="preserve"><value>Delay after sending (ms)</value></data>
+  <data name="Settings_PreDelay" xml:space="preserve"><value>Delay before sending (ms)</value></data>
+  <data name="Settings_Precision" xml:space="preserve"><value>Result precision</value></data>
+  <data name="Settings_PrecisionHint" xml:space="preserve"><value>Decimal places shown for converted sensitivity.</value></data>
+  <data name="Settings_Restart" xml:space="preserve"><value>Restart now</value></data>
+  <data name="Settings_RestartMessage" xml:space="preserve"><value>The new language takes effect after YawLab restarts.</value></data>
+  <data name="Settings_RestartTitle" xml:space="preserve"><value>Restart required</value></data>
+  <data name="Settings_Send" xml:space="preserve"><value>Input parameters</value></data>
+  <data name="Settings_SendSummary" xml:space="preserve"><value>Chunk {0} counts · interval {1} ms · before {2} ms / after {3} ms</value></data>
+  <data name="Settings_Theme" xml:space="preserve"><value>App theme</value></data>
+  <data name="Settings_ThemeDark" xml:space="preserve"><value>Dark</value></data>
+  <data name="Settings_ThemeHint" xml:space="preserve"><value>Select the color mode of the app.</value></data>
+  <data name="Settings_ThemeLight" xml:space="preserve"><value>Light</value></data>
+  <data name="Settings_ThemeSystem" xml:space="preserve"><value>Use system setting</value></data>
+  <data name="Source_Community" xml:space="preserve"><value>Community verified</value></data>
+  <data name="Source_Measured" xml:space="preserve"><value>Measured</value></data>
+  <data name="Source_Pending" xml:space="preserve"><value>Not yet measured</value></data>
+  <data name="Source_Unknown" xml:space="preserve"><value>Unspecified</value></data>
+  <data name="Source_Verified" xml:space="preserve"><value>Verified</value></data>
+  <data name="Stability_FairMessage" xml:space="preserve"><value>σ is between 2 and 10 counts. Another round is recommended.</value></data>
+  <data name="Stability_FairTitle" xml:space="preserve"><value>{0} samples recorded. The result is moderately stable.</value></data>
+  <data name="Stability_FewMessage" xml:space="preserve"><value>Record at least 3 samples to evaluate stability.</value></data>
+  <data name="Stability_FewTitle" xml:space="preserve"><value>{0} sample recorded</value></data>
+  <data name="Stability_StableMessage" xml:space="preserve"><value>σ is below 2 counts. Save the result, or continue measuring to improve precision.</value></data>
+  <data name="Stability_StableTitle" xml:space="preserve"><value>{0} samples recorded. The result is stable.</value></data>
+  <data name="Stability_UnstableMessage" xml:space="preserve"><value>σ exceeds 10 counts. Check mouse acceleration and the reference point, then measure again.</value></data>
+  <data name="Stability_UnstableTitle" xml:space="preserve"><value>{0} samples recorded. The result is unstable.</value></data>
+  <data name="Store_PresetsCorrupt" xml:space="preserve"><value>The custom presets file is damaged and was ignored: {0}</value></data>
+  <data name="Store_SamplesCorrupt" xml:space="preserve"><value>The samples file is damaged and was ignored: {0}</value></data>
+  <data name="Store_SettingsCorrupt" xml:space="preserve"><value>The settings file is damaged; defaults are used: {0}</value></data>
+  <data name="Trial_Current" xml:space="preserve"><value>Current</value></data>
+  <data name="Trial_Over" xml:space="preserve"><value>Over</value></data>
+  <data name="Trial_Recorded" xml:space="preserve"><value>Recorded</value></data>
+  <data name="Trial_Start" xml:space="preserve"><value>Start</value></data>
+  <data name="Trial_StepHalved" xml:space="preserve"><value>, step halved</value></data>
+  <data name="Trial_Under" xml:space="preserve"><value>Under</value></data>
+  <data name="Trial_Verify" xml:space="preserve"><value>Verification ×{0}</value></data>
+</root>

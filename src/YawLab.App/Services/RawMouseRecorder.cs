@@ -4,6 +4,8 @@ using System.Runtime.InteropServices;
 using System.Threading;
 using System.Windows.Interop;
 
+using YawLab.Localization;
+
 namespace YawLab.Services
 {
     public sealed class ManualCaptureResult
@@ -77,7 +79,7 @@ namespace YawLab.Services
         public void Start()
         {
             if (!_registered)
-                throw new InvalidOperationException("Raw Input 注册失败，无法使用手动录制（错误码 " + RegistrationError + "）。");
+                throw new InvalidOperationException(L.F("Raw_RegisterFailed", RegistrationError));
             Interlocked.Exchange(ref _accumulated, 0);
             Interlocked.Exchange(ref _rawEventCount, 0);
             _startedAt = DateTime.Now;

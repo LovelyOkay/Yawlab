@@ -5,21 +5,22 @@
     <UseWPF>true</UseWPF>
     <AssemblyName>YawLab</AssemblyName>
     <RootNamespace>YawLab</RootNamespace>
-    <StartupObject>YawLab.App</StartupObject>
     <Platforms>x64</Platforms>
     <PlatformTarget>x64</PlatformTarget>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>..\..\assets\yawlab.ico</ApplicationIcon>
-    <!-- 界面 XAML 目前仍在运行时从嵌入资源加载（与 v1.x 行为一致），不参与 BAML 编译。 -->
-    <EnableDefaultPageItems>false</EnableDefaultPageItems>
-    <EnableDefaultApplicationDefinition>false</EnableDefaultApplicationDefinition>
+    <!-- 界面文字的中性资源是英文，简体中文放在 Localization\Strings.zh-Hans.resx。 -->
+    <NeutralLanguage>en</NeutralLanguage>
   </PropertyGroup>
 
   <ItemGroup>
-    <EmbeddedResource Include="UI\MainWindow.xaml" LogicalName="YawLab.UI.MainWindow.xaml" />
-    <EmbeddedResource Include="UI\HudWindow.xaml" LogicalName="YawLab.UI.HudWindow.xaml" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageReference Include="WPF-UI" Version="4.3.0" />
+  </ItemGroup>
+
+  <ItemGroup>
     <EmbeddedResource Include="..\..\assets\games.json" LogicalName="YawLab.assets.games.json" Link="assets\games.json" />
-    <EmbeddedResource Include="..\..\assets\yawlab.ico" LogicalName="YawLab.assets.yawlab.ico" Link="assets\yawlab.ico" />
+    <Resource Include="..\..\assets\yawlab.ico" Link="Assets\yawlab.ico" />
   </ItemGroup>
 
   <ItemGroup>
