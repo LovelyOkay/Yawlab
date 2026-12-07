@@ -5,7 +5,7 @@
 [![license](https://img.shields.io/github/license/LovelyOkay/YawLab)](LICENSE)
 [![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%20x64-2ea44f)](#运行要求)
 
-> **下载免安装版**：[GitHub Releases](https://github.com/LovelyOkay/YawLab/releases/latest) → 已装 [.NET 10 桌面运行时](https://dotnet.microsoft.com/download/dotnet/10.0) 选 `YawLab-<版本>-win-x64.zip`（约 0.5 MB）；不想装运行时选 `YawLab-<版本>-win-x64-selfcontained.zip`（约 60 MB）。解压即用。
+> **下载免安装版**：[GitHub Releases](https://github.com/LovelyOkay/YawLab/releases/latest) → `YawLab-<版本>-win-x64.zip`（约 60 MB，自带 .NET 运行时）。解压即用，不需要安装任何运行时。
 
 YawLab 是一个 Windows 本地小工具：用 **SendInput 相对鼠标位移** 替你在游戏训练场里转一整圈，你只需要盯着准星、按 F7/F8 加减，直到准星回到起点；工具据此算出这个游戏的 **yaw（°/count）** 和 **cm/360**，再换算到另一个游戏。
 
@@ -46,14 +46,14 @@ YawLab 是一个 Windows 本地小工具：用 **SendInput 相对鼠标位移** 
 ## 运行要求
 
 - Windows 10 / 11 x64。
-- 普通包需要 [.NET 10 桌面运行时](https://dotnet.microsoft.com/download/dotnet/10.0)（Desktop Runtime x64）；自包含包（`-selfcontained`）不需要任何运行时。
+- 发布包是自包含单文件 exe，不需要安装 .NET 运行时。
 - 不需要管理员权限、不需要联网。
 - 建议使用**无边框窗口 / 窗口化全屏**模式运行游戏，方便切回工具按热键，也能让悬浮窗可靠置顶。
 - 建议在 Windows 鼠标设置里**关闭“提高指针精确度”**（鼠标加速）。工具启动时会检测并在顶栏提示。
 
 ## 直接运行
 
-1. 从 [Releases](https://github.com/LovelyOkay/YawLab/releases/latest) 下载并解压 `YawLab-<版本>-win-x64.zip`（需 .NET 10 桌面运行时）或 `YawLab-<版本>-win-x64-selfcontained.zip`（无需运行时）。
+1. 从 [Releases](https://github.com/LovelyOkay/YawLab/releases/latest) 下载并解压 `YawLab-<版本>-win-x64.zip`。
 2. 双击 `YawLab.exe`。
 3. 想便携保存数据，就在 exe 同目录放一个空文件 `portable.txt`（压缩包已带）。否则数据写到 `%LocalAppData%\YawLab`。
 4. 首次运行 Windows 可能弹 SmartScreen；这是未签名单文件 exe 的正常提示。确认来源后选择“更多信息 → 仍要运行”，或自行用源码构建。
@@ -219,7 +219,7 @@ cm/360 = 2.54 × 5143 ÷ 800 = 16.33 cm
 .\build.ps1
 ```
 
-产物输出到本地 `release\YawLab.exe`（框架依赖单文件；该目录被 .gitignore 排除，成品走 GitHub Releases，不进 Git）。
+产物输出到本地 `release\YawLab.exe`（框架依赖单文件，本机需装 [.NET 10 桌面运行时](https://dotnet.microsoft.com/download/dotnet/10.0)，仅供开发调试；该目录被 .gitignore 排除，成品走 GitHub Releases，不进 Git）。
 
 项目结构：
 
@@ -251,12 +251,11 @@ cm/360 = 2.54 × 5143 ÷ 800 = 16.33 cm
 产物：
 
 ```text
-release\YawLab-<版本>-win-x64.zip                 # 框架依赖，需 .NET 10 桌面运行时
-release\YawLab-<版本>-win-x64-selfcontained.zip   # 自包含，无需运行时
+release\YawLab-<版本>-win-x64.zip   # 自包含单文件 exe，无需运行时
 release\SHA256SUMS.txt
 ```
 
-每个 zip 内包含 exe、`portable.txt`、README、LICENSE、CHANGELOG、`docs/` 和 `screenshots/`；每次构建都会重新计算 SHA256。
+zip 内包含 exe、`portable.txt`、README、LICENSE、CHANGELOG、`docs/` 和 `screenshots/`；每次构建都会重新计算 SHA256。
 
 ### CI
 

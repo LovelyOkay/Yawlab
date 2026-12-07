@@ -38,7 +38,7 @@ jobs:
         shell: pwsh
         run: ./build.ps1 -Test -Package
 
-      - name: Upload portable zips
+      - name: Upload portable zip
         uses: actions/upload-artifact@v4
         with:
           name: YawLab-portable
