@@ -34,17 +34,21 @@ namespace YawLab.Services
     /// <summary>
     /// Relative mouse movement only: MOUSEEVENTF_MOVE with no absolute coordinates.
     /// SendInput feeds the same raw-input path as a physical mouse for normal Windows games.
+    /// Every frame sends the same small count. The cadence is a QPC absolute-time grid, and
+    /// the sender runs on a dedicated highest-priority thread so scheduler jitter cannot turn
+    /// the turn into visible step-jumps.
     /// </summary>
     public static class MouseInjector
     {
-        public static async Task<InjectionResult> SendAsync(
+        public static Task<InjectionResult> SendAsync(
             long signedCounts,
             int chunkCounts,
             int interChunkDelayMs,
             IProgress<InjectionProgress> progress,
             CancellationToken token)
         {
-            if (signedCounts == 0) return new InjectionResult();
+            if (signedCounts == 0)
+                return Task.FromResult(new InjectionResult());
 
             int direction = signedCounts > 0 ? 1 : -1;
             long total = Math.Abs(signedCounts);
@@ -57,17 +61,83 @@ namespace YawLab.Services
             if (NativeMethods.InputSize != 40)
                 throw new InvalidOperationException("SendInput 结构大小异常，请使用 x64 版本。");
 
+            token.ThrowIfCancellationRequested();
+
+            // Dedicated thread instead of the thread pool: the send loop must not compete with
+            // WPF/timer work, and its priority has to stay high for the whole turn.
+            var completion = new TaskCompletionSource<InjectionResult>(TaskCreationOptions.RunContinuationsAsynchronously);
+            var thread = new Thread(() =>
+            {
+                try
+                {
+                    try
+                    {
+                        Thread.CurrentThread.Priority = ThreadPriority.Highest;
+                    }
+                    catch (Exception)
+                    {
+                        // Some platforms do not allow changing priority; pacing still works.
+                    }
+
+                    var result = SendCore(total, direction, chunkCounts, interChunkDelayMs, progress, token);
+                    completion.TrySetResult(result);
+                }
+                catch (OperationCanceledException ex)
+                {
+                    completion.TrySetCanceled(ex.CancellationToken);
+                }
+                catch (Exception ex)
+                {
+                    completion.TrySetException(ex);
+                }
+            })
+            {
+                IsBackground = true,
+                Name = "YawLab.SendInput"
+            };
+
+            thread.Start();
+            return completion.Task;
+        }
+
+        private static InjectionResult SendCore(
+            long total,
+            int direction,
+            int chunkCounts,
+            int interChunkDelayMs,
+            IProgress<InjectionProgress> progress,
+            CancellationToken token)
+        {
+            long frequency;
+            if (!NativeMethods.QueryPerformanceFrequency(out frequency) || frequency <= 0)
+                throw new InvalidOperationException("系统不支持高精度计时器，无法精确控制发送间隔。");
+
+            long intervalTicks = interChunkDelayMs <= 0
+                ? 0
+                : Math.Max(1L, (long)Math.Round(interChunkDelayMs / 1000.0 * frequency));
+
             var stopwatch = Stopwatch.StartNew();
             long sentTotal = 0;
             int chunks = 0;
             NativeMethods.timeBeginPeriod(1);
             try
             {
-                long remaining = total;
-                while (remaining > 0)
+                long start;
+                NativeMethods.QueryPerformanceCounter(out start);
+                long nextDeadline = start;
+
+                // Constant payload per full frame. Only the very last frame is allowed to be
+                // smaller, so the game never sees a large tail burst. Example: 200 @ 16 ->
+                // twelve 16-count frames plus one 8-count frame.
+                long fullFrames = total / chunkCounts;
+                int tail = (int)(total % chunkCounts);
+                long frameCount = fullFrames + (tail > 0 ? 1L : 0L);
+
+                for (long frame = 0; frame < frameCount; frame++)
                 {
                     token.ThrowIfCancellationRequested();
-                    int thisChunk = (int)Math.Min(remaining, chunkCounts);
+
+                    int thisChunk = frame < fullFrames ? chunkCounts : tail;
                     var inputs = new NativeMethods.INPUT[1];
                     inputs[0].type = NativeMethods.INPUT_MOUSE;
                     inputs[0].mi.dx = direction * thisChunk;
@@ -85,7 +155,6 @@ namespace YawLab.Services
                             "SendInput 没有接受这段相对移动。请检查是否被安全软件/反作弊拦截，或尝试以管理员身份运行。", error);
                     }
 
-                    remaining -= thisChunk;
                     sentTotal += thisChunk;
                     chunks++;
                     if (progress != null)
@@ -93,11 +162,17 @@ namespace YawLab.Services
                         progress.Report(new InjectionProgress { Sent = sentTotal, Total = total });
                     }
 
-                    if (remaining > 0 && interChunkDelayMs > 0)
+                    if (frame + 1 < frameCount && intervalTicks > 0)
                     {
-                        await Task.Delay(interChunkDelayMs, token).ConfigureAwait(false);
+                        // Absolute deadline: if a SendInput call is late, the next frame runs
+                        // immediately and the following deadline keeps the original cadence.
+                        nextDeadline += intervalTicks;
+                        WaitUntil(nextDeadline, token);
                     }
                 }
+
+                if (sentTotal != total)
+                    throw new InvalidOperationException("发送计数不一致：期望 " + total + "，实际 " + sentTotal + "。");
             }
             finally
             {
@@ -107,11 +182,36 @@ namespace YawLab.Services
             stopwatch.Stop();
             return new InjectionResult
             {
-                Counts = total,
+                Counts = sentTotal,
                 Direction = direction,
                 Chunks = chunks,
                 Elapsed = stopwatch.Elapsed
             };
+        }
+
+        /// <summary>
+        /// QPC busy-wait. No Thread.Sleep: sleeping rounds up to the scheduler tick and
+        /// reintroduces exactly the frame-boundary jitter this loop is meant to avoid.
+        /// </summary>
+        private static void WaitUntil(long deadline, CancellationToken token)
+        {
+            while (true)
+            {
+                token.ThrowIfCancellationRequested();
+
+                long now;
+                if (!NativeMethods.QueryPerformanceCounter(out now))
+                    throw new InvalidOperationException("读取高精度计时器失败。");
+
+                long remaining = deadline - now;
+                if (remaining <= 0) return;
+
+                // Do not yield the CPU here. Thread.Yield hands control to another runnable
+                // thread, which is exactly the random preemption that turns a smooth turn into
+                // an occasional stall. Busy-spin the whole frame interval instead; the send
+                // thread is short-lived and this is a calibration tool, not a background app.
+                Thread.SpinWait(64);
+            }
         }
     }
 

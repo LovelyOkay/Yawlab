@@ -148,10 +148,12 @@ namespace YawLab.Services
             if (settings.SourceDpi <= 0) settings.SourceDpi = 800;
             if (settings.TargetDpi <= 0) settings.TargetDpi = 800;
             if (settings.ResultPrecision < 0 || settings.ResultPrecision > 6) settings.ResultPrecision = 3;
-            if (settings.ChunkCounts < 1) settings.ChunkCounts = 64;
-            if (settings.ChunkCounts > 1024) settings.ChunkCounts = 1024;
-            if (settings.InterChunkDelayMs < 0) settings.InterChunkDelayMs = 0;
-            if (settings.InterChunkDelayMs > 20) settings.InterChunkDelayMs = 20;
+
+            // Fixed frame cadence: one small constant batch per game frame. The old 64/1
+            // defaults sent faster than the game could consume and built up a tail burst.
+            if (settings.GameFps < 30 || settings.GameFps > 360) settings.GameFps = AppSettings.DefaultGameFps;
+            settings.ChunkCounts = AppSettings.FrameChunkCounts;
+            settings.InterChunkDelayMs = AppSettings.FrameIntervalMs(settings.GameFps);
             if (settings.PreDelayMs < 0) settings.PreDelayMs = 0;
             if (settings.PreDelayMs > 5000) settings.PreDelayMs = 5000;
             if (settings.PostDelayMs < 0) settings.PostDelayMs = 0;

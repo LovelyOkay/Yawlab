@@ -129,6 +129,8 @@ namespace YawLab.UI
         private ProgressBar _testProgress;
         private TextBox _stepBox;
         private TextBox _verifyTurnsBox;
+        private ComboBox _gameFpsBox;
+        private TextBlock _framePacingText;
         private TextBox _dpiBox;
         private TextBox _measureSensBox;
         private CheckBox _autoStepCheck;
@@ -350,6 +352,8 @@ namespace YawLab.UI
             _testProgress = N<ProgressBar>("TestProgress");
             _stepBox = N<TextBox>("StepBox");
             _verifyTurnsBox = N<TextBox>("VerifyTurnsBox");
+            _gameFpsBox = N<ComboBox>("GameFpsBox");
+            _framePacingText = N<TextBlock>("FramePacingText");
             _dpiBox = N<TextBox>("DpiBox");
             _measureSensBox = N<TextBox>("MeasureSensBox");
             _autoStepCheck = N<CheckBox>("AutoStepCheck");
@@ -466,6 +470,7 @@ namespace YawLab.UI
             _dpiBox.TextChanged += delegate { OnDpiTextChanged(); };
             _measureSensBox.TextChanged += delegate { OnMeasureSensChanged(); };
             _verifyTurnsBox.TextChanged += delegate { OnVerifyTurnsChanged(); };
+            _gameFpsBox.SelectionChanged += delegate { OnGameFpsChanged(); };
             _precisionBox.TextChanged += delegate { OnPrecisionChanged(); };
             _autoStepCheck.Checked += delegate { OnAutoStepChanged(); };
             _autoStepCheck.Unchecked += delegate { OnAutoStepChanged(); };
@@ -682,6 +687,8 @@ namespace YawLab.UI
                 _dpiBox.Text = FormatSetting(_settings.Dpi);
                 _measureSensBox.Text = FormatSetting(_settings.MeasureSensitivity);
                 _verifyTurnsBox.Text = _settings.VerifyTurns.ToString(CultureInfo.InvariantCulture);
+                InitializeGameFpsBox();
+                UpdateFramePacingText();
                 _precisionBox.Text = _settings.ResultPrecision.ToString(CultureInfo.InvariantCulture);
                 _dirRight.IsChecked = _settings.DirectionRight;
                 _dirLeft.IsChecked = !_settings.DirectionRight;
@@ -832,8 +839,9 @@ namespace YawLab.UI
             {
                 int chunk = Math.Max(1, _settings.ChunkCounts);
                 int delay = Math.Max(0, _settings.InterChunkDelayMs);
-                double chunks = Math.Ceiling((double)counts / chunk);
-                duration = (_settings.PreDelayMs + _settings.PostDelayMs + chunks * delay) / 1000.0 + 0.15;
+                long frames = (counts + chunk - 1) / chunk;
+                int settle = Math.Max(Math.Max(0, _settings.PostDelayMs), Math.Max(3, 3 * delay));
+                duration = (_settings.PreDelayMs + frames * delay + settle) / 1000.0 + 0.15;
             }
             _testHint.Text = counts > 0
                 ? "发送 " + counts.ToString("N0", CultureInfo.InvariantCulture) + " counts · 约 " +
@@ -982,6 +990,66 @@ namespace YawLab.UI
                 _settings.VerifyTurns = Math.Max(2, Math.Min(20, turns));
                 ScheduleSave();
             }
+        }
+
+        // One small constant payload per rendered frame. Choosing the game's actual refresh
+        // rate keeps the cadence aligned instead of piling two batches into one frame.
+        private static readonly int[] GameFpsChoices = { 30, 60, 90, 120, 144, 165, 240 };
+
+        private void InitializeGameFpsBox()
+        {
+            if (_gameFpsBox == null || _settings == null) return;
+
+            _gameFpsBox.Items.Clear();
+            int selectedIndex = -1;
+            for (int i = 0; i < GameFpsChoices.Length; i++)
+            {
+                int fps = GameFpsChoices[i];
+                _gameFpsBox.Items.Add(fps.ToString(CultureInfo.InvariantCulture) + " fps");
+                if (fps == _settings.GameFps) selectedIndex = i;
+            }
+
+            if (selectedIndex < 0)
+            {
+                _settings.GameFps = AppSettings.DefaultGameFps;
+                _settings.ChunkCounts = AppSettings.FrameChunkCounts;
+                _settings.InterChunkDelayMs = AppSettings.FrameIntervalMs(_settings.GameFps);
+                selectedIndex = Array.IndexOf(GameFpsChoices, _settings.GameFps);
+            }
+
+            _gameFpsBox.SelectedIndex = selectedIndex;
+        }
+
+        private void OnGameFpsChanged()
+        {
+            if (_initializing || _settings == null || _gameFpsBox == null || _gameFpsBox.SelectedItem == null) return;
+
+            string text = _gameFpsBox.SelectedItem.ToString();
+            int space = text.IndexOf(' ');
+            int fps;
+            if (space <= 0 || !int.TryParse(text.Substring(0, space), NumberStyles.Integer,
+                    CultureInfo.InvariantCulture, out fps))
+                return;
+
+            _settings.GameFps = fps;
+            _settings.ChunkCounts = AppSettings.FrameChunkCounts;
+            _settings.InterChunkDelayMs = AppSettings.FrameIntervalMs(fps);
+            UpdateFramePacingText();
+            UpdateMeasureUi();
+            ScheduleSave();
+        }
+
+        private void UpdateFramePacingText()
+        {
+            if (_framePacingText == null || _settings == null) return;
+
+            int fps = _settings.GameFps;
+            int delay = _settings.InterChunkDelayMs;
+            int hz = delay > 0 ? (int)Math.Round(1000.0 / delay) : 0;
+            _framePacingText.Text = "当前：" + fps.ToString(CultureInfo.InvariantCulture) + " fps · 每帧 " +
+                _settings.ChunkCounts.ToString("N0", CultureInfo.InvariantCulture) + " counts · 帧间隔 " +
+                delay.ToString(CultureInfo.InvariantCulture) + " ms（≈" +
+                hz.ToString(CultureInfo.InvariantCulture) + " Hz）";
         }
 
         private void OnAutoStepChanged()
@@ -1284,10 +1352,19 @@ namespace YawLab.UI
                 var result = await MouseInjector.SendAsync(signedCounts, _settings.ChunkCounts,
                     _settings.InterChunkDelayMs, progress, token);
 
-                await Task.Delay(Math.Max(0, _settings.PostDelayMs), token);
+                // The last SendInput may still be sitting in the game's input queue. Wait for
+                // several frame intervals (never less than the configured settle time) so the
+                // view is stationary before the run is declared finished.
+                int settleMs = Math.Max(Math.Max(0, _settings.PostDelayMs),
+                    Math.Max(3, 3 * Math.Max(0, _settings.InterChunkDelayMs)));
+                _testProgress.Value = 99;
+                _testProgressText.Text = "发送完成 · 等待视角静止…";
+                await Task.Delay(settleMs, token);
+
                 _testProgress.Value = 100;
-                _testProgressText.Text = "发送完成 · " + result.Counts.ToString("N0", CultureInfo.InvariantCulture) +
-                    " counts · " + result.Elapsed.TotalSeconds.ToString("0.00", CultureInfo.InvariantCulture) + " s";
+                double totalSeconds = result.Elapsed.TotalSeconds + settleMs / 1000.0;
+                _testProgressText.Text = "已静止 · " + result.Counts.ToString("N0", CultureInfo.InvariantCulture) +
+                    " counts · " + totalSeconds.ToString("0.00", CultureInfo.InvariantCulture) + " s";
                 completed = true;
                 ShowToast("试转完成：准星回到原点了吗？没回到按 F7，转过头按 F8。");
             }

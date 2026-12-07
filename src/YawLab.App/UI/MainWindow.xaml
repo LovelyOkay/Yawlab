@@ -664,6 +664,9 @@
                                     <ProgressBar x:Name="TestProgress" Height="3" Margin="0,10,0,0" Value="0"/>
                                     <TextBlock x:Name="TestProgressText" Text="就绪 · 合成输入只在游戏窗口内生效"
                                                Style="{StaticResource Caption}" Margin="0,6,0,0"/>
+                                    <TextBlock Text="标定前：关闭浏览器、录屏、下载、杀毒扫描等后台高负载程序。偶发卡顿无法完全消除，建议至少记录 3 次样本取平均。"
+                                               Style="{StaticResource Caption}" Foreground="#D8B96A"
+                                               Margin="0,8,0,0" TextWrapping="Wrap"/>
 
                                     <Grid Margin="0,16,0,0">
                                         <Grid.ColumnDefinitions>
@@ -1312,6 +1315,29 @@
                                     <TextBlock Text="只在训练场使用合成输入。" Style="{StaticResource Caption}"
                                                VerticalAlignment="Center" Margin="12,0,0,0" Foreground="#D8B96A"/>
                                 </StackPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CardStyle}" Margin="0,14,0,0" Padding="22">
+                            <StackPanel>
+                                <TextBlock Text="发送节拍（帧对齐）" Style="{StaticResource CardTitle}"/>
+                                <TextBlock Text="F6 按游戏帧率发送：每帧固定一小段 count，QPC 绝对节拍，发送线程最高优先级。每帧只发一帧能消费的量，发完再等视角静止。"
+                                           Style="{StaticResource Caption}" Margin="0,5,0,0" TextWrapping="Wrap"/>
+                                <Grid Margin="0,14,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="180"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="游戏帧率" Style="{StaticResource Caption}" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                                    <ComboBox x:Name="GameFpsBox" Grid.Column="1" Height="34"/>
+                                    <TextBlock Text="每帧固定 16 counts" Style="{StaticResource Caption}" Grid.Column="2"
+                                               VerticalAlignment="Center" Margin="16,0,0,0" Foreground="{StaticResource Accent}"/>
+                                </Grid>
+                                <TextBlock x:Name="FramePacingText" Style="{StaticResource Caption}" Margin="0,8,0,0"
+                                           Foreground="{StaticResource Accent}"/>
+                                <TextBlock Text="默认 60 fps：约 17 ms/帧、每帧 16 counts。帧率越高，节拍越快；不要选高于游戏实际帧率，否则会重新积压。"
+                                           Style="{StaticResource Caption}" Margin="0,4,0,0" TextWrapping="Wrap"/>
                             </StackPanel>
                         </Border>
 
