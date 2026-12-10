@@ -20,14 +20,34 @@ namespace YawLab
             TaskScheduler.UnobservedTaskException += OnUnobservedTaskException;
             base.OnStartup(e);
 
+            // --screenshots <dir> [--lang zh-Hans|en] [--theme light|dark]: render documentation
+            // screenshots and exit. Overrides apply to this run only and are not saved.
+            string shotDir = Arg(e.Args, "--screenshots");
+            string lang = Arg(e.Args, "--lang");
+            string theme = Arg(e.Args, "--theme");
+
             var host = AppHost.Create();
-            L.Apply(host.Settings.Language);
+            L.Apply(lang ?? host.Settings.Language);
             host.Initialize();
-            ThemeHelper.Apply(host.Settings.Theme);
+            ThemeHelper.Apply(theme ?? host.Settings.Theme);
 
             var window = new MainWindow(host);
             MainWindow = window;
+            if (shotDir != null)
+            {
+                string suffix = (lang != null ? "-" + lang : string.Empty) + (theme != null ? "-" + theme : string.Empty);
+                window.Loaded += async delegate { await ScreenshotRunner.RunAsync(window, host, shotDir, suffix); };
+            }
             window.Show();
+        }
+
+        private static string Arg(string[] args, string name)
+        {
+            for (int i = 0; i + 1 < args.Length; i++)
+            {
+                if (string.Equals(args[i], name, StringComparison.OrdinalIgnoreCase)) return args[i + 1];
+            }
+            return null;
         }
 
         internal static void Log(string context, Exception ex)
