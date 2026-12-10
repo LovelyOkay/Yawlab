@@ -40,6 +40,7 @@
   <data name="Cal_ReadyTitle" xml:space="preserve"><value>Switch to the game when ready</value></data>
   <data name="Cal_RecordSample" xml:space="preserve"><value>Record sample</value></data>
   <data name="Cal_Recording" xml:space="preserve"><value>{0} counts · {1} s. Rotate once, return to the reference point, then press F4.</value></data>
+  <data name="Cal_RecordingCancelled" xml:space="preserve"><value>Recording cancelled.</value></data>
   <data name="Cal_RecordingTitle" xml:space="preserve"><value>Recording</value></data>
   <data name="Cal_Reset" xml:space="preserve"><value>Reset (F10)</value></data>
   <data name="Cal_ResetDone" xml:space="preserve"><value>Reset to {0} counts with a step size of 50. Samples are kept.</value></data>
@@ -90,6 +91,7 @@
   <data name="Col_Counts" xml:space="preserve"><value>Counts</value></data>
   <data name="Col_Game" xml:space="preserve"><value>Game</value></data>
   <data name="Col_HipYaw" xml:space="preserve"><value>Hip-fire yaw</value></data>
+  <data name="Col_Notes" xml:space="preserve"><value>Notes</value></data>
   <data name="Col_Result" xml:space="preserve"><value>Result</value></data>
   <data name="Col_Source" xml:space="preserve"><value>Source</value></data>
   <data name="Col_Time" xml:space="preserve"><value>Time</value></data>
@@ -105,7 +107,15 @@
   <data name="Convert_AdsSens" xml:space="preserve"><value>ADS sensitivity</value></data>
   <data name="Convert_Copied" xml:space="preserve"><value>Copied to the clipboard.</value></data>
   <data name="Convert_Copy" xml:space="preserve"><value>Copy</value></data>
+  <data name="Convert_EffectiveYaw" xml:space="preserve"><value>Effective yaw</value></data>
   <data name="Convert_Formula" xml:space="preserve"><value>Target sensitivity = source sensitivity × source yaw × source DPI ÷ (target yaw × target DPI)</value></data>
+  <data name="Convert_FormulaCheck" xml:space="preserve"><value>Consistency check</value></data>
+  <data name="Convert_FormulaCheckLine" xml:space="preserve"><value>Source {0} cm · target {1} cm · difference {2} cm</value></data>
+  <data name="Convert_FormulaCm" xml:space="preserve"><value>Source cm/360</value></data>
+  <data name="Convert_FormulaConvert" xml:space="preserve"><value>Conversion</value></data>
+  <data name="Convert_FormulaTitle" xml:space="preserve"><value>Formula and check</value></data>
+  <data name="Convert_FormulaYaw" xml:space="preserve"><value>Yaw</value></data>
+  <data name="Convert_FormulaYawLine" xml:space="preserve"><value>Source {0} °/count · target {1} °/count</value></data>
   <data name="Convert_FullValue" xml:space="preserve"><value>Full value {0}</value></data>
   <data name="Convert_Hip" xml:space="preserve"><value>Hip-fire</value></data>
   <data name="Convert_HipSens" xml:space="preserve"><value>Hip-fire sensitivity</value></data>
@@ -132,6 +142,14 @@ Details were written to:
 You can continue. Restart the app if the interface does not respond correctly.</value></data>
   <data name="Hud_Converged" xml:space="preserve"><value>Converged</value></data>
   <data name="Hud_ConvergedHint" xml:space="preserve"><value>Record a sample in YawLab.</value></data>
+  <data name="Hud_EffectiveYaw" xml:space="preserve"><value>Effective yaw</value></data>
+  <data name="Hud_Footer" xml:space="preserve"><value>Trial {0} · step {1} · {2} · {3} samples</value></data>
+  <data name="Hud_KeyDecrease" xml:space="preserve"><value>Decrease</value></data>
+  <data name="Hud_KeyIncrease" xml:space="preserve"><value>Increase</value></data>
+  <data name="Hud_KeyRecord" xml:space="preserve"><value>Record</value></data>
+  <data name="Hud_KeyReset" xml:space="preserve"><value>Reset</value></data>
+  <data name="Hud_KeyTest" xml:space="preserve"><value>Trial</value></data>
+  <data name="Hud_KeyVerify" xml:space="preserve"><value>Verify</value></data>
   <data name="Hud_Keys" xml:space="preserve"><value>F6 Trial · F7 Increase · F8 Decrease · F9 Verify</value></data>
   <data name="Hud_NoCount" xml:space="preserve"><value>No initial value</value></data>
   <data name="Hud_NoCountHint" xml:space="preserve"><value>Press F6 to start a trial or F4 to record manually.</value></data>
@@ -140,6 +158,7 @@ You can continue. Restart the app if the interface does not respond correctly.</
   <data name="Hud_Sending" xml:space="preserve"><value>Trial in progress</value></data>
   <data name="Hud_SendingHint" xml:space="preserve"><value>Do not move the mouse.</value></data>
   <data name="Hud_Step" xml:space="preserve"><value>Step size {0}</value></data>
+  <data name="Hud_ToggleHint" xml:space="preserve"><value>F3 shows or hides · practice ranges only</value></data>
   <data name="Hud_Waiting" xml:space="preserve"><value>Awaiting confirmation</value></data>
   <data name="Hud_WaitingHint" xml:space="preserve"><value>Confirm the crosshair position.</value></data>
   <data name="Inject_CountMismatch" xml:space="preserve"><value>Sent count mismatch: expected {0}, actual {1}.</value></data>
@@ -148,6 +167,13 @@ You can continue. Restart the app if the interface does not respond correctly.</
   <data name="Inject_Rejected" xml:space="preserve"><value>SendInput rejected the movement. It may be blocked by security or anti-cheat software; try running as administrator.</value></data>
   <data name="Inject_StructSize" xml:space="preserve"><value>Unexpected SendInput structure size. Use the x64 build.</value></data>
   <data name="Inject_TooMany" xml:space="preserve"><value>The count for a single send exceeds the limit.</value></data>
+  <data name="Key_F10" xml:space="preserve"><value>Reset this round (keeps the count, step size back to 50)</value></data>
+  <data name="Key_F3" xml:space="preserve"><value>Show or hide the overlay</value></data>
+  <data name="Key_F4" xml:space="preserve"><value>Start or stop manual recording</value></data>
+  <data name="Key_F6" xml:space="preserve"><value>Trial rotation with the current count</value></data>
+  <data name="Key_F7" xml:space="preserve"><value>Increase (crosshair fell short)</value></data>
+  <data name="Key_F8" xml:space="preserve"><value>Decrease (crosshair went past)</value></data>
+  <data name="Key_F9" xml:space="preserve"><value>Verify with multiple rotations</value></data>
   <data name="Library_Add" xml:space="preserve"><value>Add</value></data>
   <data name="Library_AddAds" xml:space="preserve"><value>ADS multiplier</value></data>
   <data name="Library_AddName" xml:space="preserve"><value>Name</value></data>
@@ -203,6 +229,8 @@ You can continue. Restart the app if the interface does not respond correctly.</
   <data name="Settings_Data" xml:space="preserve"><value>Data folder</value></data>
   <data name="Settings_GameFps" xml:space="preserve"><value>Game frame rate</value></data>
   <data name="Settings_GameFpsHint" xml:space="preserve"><value>Trial rotations send a fixed {0} counts per game frame on an absolute QPC schedule. Do not select a rate higher than the actual in-game frame rate.</value></data>
+  <data name="Settings_Hotkeys" xml:space="preserve"><value>Hotkeys</value></data>
+  <data name="Settings_HotkeysHint" xml:space="preserve"><value>Global hotkeys; they also work while the game is in the foreground.</value></data>
   <data name="Settings_Hud" xml:space="preserve"><value>Overlay</value></data>
   <data name="Settings_HudAuto" xml:space="preserve"><value>Show when the main window loses focus</value></data>
   <data name="Settings_HudAutoHint" xml:space="preserve"><value>Hidden automatically when you return to YawLab. F3 toggles it.</value></data>
@@ -211,8 +239,11 @@ You can continue. Restart the app if the interface does not respond correctly.</
   <data name="Settings_Language" xml:space="preserve"><value>Language</value></data>
   <data name="Settings_LanguageHint" xml:space="preserve"><value>Matches the Windows display language by default.</value></data>
   <data name="Settings_LanguageSystem" xml:space="preserve"><value>Use system setting</value></data>
+  <data name="Settings_Mouse" xml:space="preserve"><value>Mouse and input</value></data>
+  <data name="Settings_MouseHint" xml:space="preserve"><value>Synthetic input uses relative SendInput movement. Disable "Enhance pointer precision" and run games in borderless windowed mode.</value></data>
   <data name="Settings_NotPortable" xml:space="preserve"><value></value></data>
   <data name="Settings_Open" xml:space="preserve"><value>Open</value></data>
+  <data name="Settings_OpenMouseSettings" xml:space="preserve"><value>Open Windows mouse settings</value></data>
   <data name="Settings_Portable" xml:space="preserve"><value>(portable mode)</value></data>
   <data name="Settings_PostDelay" xml:space="preserve"><value>Delay after sending (ms)</value></data>
   <data name="Settings_PreDelay" xml:space="preserve"><value>Delay before sending (ms)</value></data>

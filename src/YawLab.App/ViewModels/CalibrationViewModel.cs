@@ -210,6 +210,10 @@ namespace YawLab.ViewModels
             get { return L.Get(AccelerationEnabled ? "Check_AccelOnMessage" : "Check_AccelOffMessage"); }
         }
 
+        public bool InputOk { get { return InputSeverity == InfoBarSeverity.Success; } }
+
+        partial void OnInputSeverityChanged(InfoBarSeverity value) { OnPropertyChanged(nameof(InputOk)); }
+
         public InfoBarSeverity AccelerationSeverity
         {
             get { return AccelerationEnabled ? InfoBarSeverity.Warning : InfoBarSeverity.Success; }
@@ -289,6 +293,17 @@ namespace YawLab.ViewModels
         [ObservableProperty] private string _yawText;
         [ObservableProperty] private string _cmText;
         [ObservableProperty] private string _stepSizeText;
+        [ObservableProperty] private double? _stepSizeValue;
+        private bool _syncingStep;
+
+        partial void OnStepSizeValueChanged(double? value)
+        {
+            if (_syncingStep || !value.HasValue || value.Value < 1) return;
+            _state.SetStep((int)Math.Round(value.Value));
+            _settings.Step = _state.Step;
+            _host.ScheduleSave();
+            RefreshMeasurement();
+        }
         [ObservableProperty] private string _increaseText;
         [ObservableProperty] private string _decreaseText;
         [ObservableProperty] private string _formulaText;
@@ -326,6 +341,9 @@ namespace YawLab.ViewModels
             YawText = counts > 0 ? Num.F(yaw, 6) : "—";
             CmText = counts > 0 ? Num.F(cm, 2) : "—";
             StepSizeText = Num.Counts(_state.Step);
+            _syncingStep = true;
+            StepSizeValue = _state.Step;
+            _syncingStep = false;
             IncreaseText = L.F("Cal_Increase", Num.Counts(_state.Step));
             DecreaseText = L.F("Cal_Decrease", Num.Counts(_state.Step));
             FormulaText = counts > 0
@@ -652,6 +670,20 @@ namespace YawLab.ViewModels
                 _host.Store.AppendError("StartManualRecord", ex);
                 _host.Notify(ex.Message, ControlAppearance.Danger);
             }
+        }
+
+        [RelayCommand]
+        private void CancelRecording()
+        {
+            if (!IsRecording) return;
+            IsRecording = false;
+            _recordTimer.Stop();
+            try { if (_raw != null && _raw.IsRegistered) _raw.Stop(); } catch { }
+            try { if (_hook != null) _hook.Stop(); } catch { }
+            _manual = null;
+            HasManualResult = false;
+            RecordingText = L.Get("Cal_RecordingCancelled");
+            UpdateHud();
         }
 
         private void StopRecording()
@@ -983,7 +1015,9 @@ namespace YawLab.ViewModels
             else state = HudState.Waiting;
             _hud.Update(state, string.IsNullOrWhiteSpace(GameName) ? "YawLab" : GameName.Trim(),
                 _state.CountsPerTurn, _state.Step, Calibration.Yaw(_state.CountsPerTurn, SensValue),
-                Calibration.Cm360(_state.CountsPerTurn, DpiValue));
+                Calibration.Cm360(_state.CountsPerTurn, DpiValue),
+                L.F("Hud_Footer", Trials.Count, Num.Counts(_state.Step),
+                    L.Get(_settings.DirectionRight ? "Cal_DirectionRight" : "Cal_DirectionLeft"), Samples.Count));
         }
 
         public void Shutdown()

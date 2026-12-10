@@ -27,6 +27,7 @@ namespace YawLab.ViewModels
             _sourceAds = _settings.SourceAdsSens;
             _sourceAdsMultiplier = _settings.SourceAdsMultiplier;
             _targetAdsMultiplier = _settings.TargetAdsMultiplier;
+            _precision = _settings.ResultPrecision;
             _source = host.FindGame(_settings.SourceGameId) ?? (host.Games.Count > 0 ? host.Games[0] : null);
             _target = host.FindGame(_settings.TargetGameId) ?? (host.Games.Count > 1 ? host.Games[1] : _source);
             _suppress = false;
@@ -62,6 +63,21 @@ namespace YawLab.ViewModels
         [ObservableProperty] private string _matchText;
         [ObservableProperty] private InfoBarSeverity _matchSeverity;
         [ObservableProperty] private string _formulaText;
+        [ObservableProperty] private string _sourceYawText;
+        [ObservableProperty] private string _targetYawText;
+        [ObservableProperty] private string _formulaYaw;
+        [ObservableProperty] private string _formulaCm;
+        [ObservableProperty] private string _formulaConvert;
+        [ObservableProperty] private string _formulaCheck;
+        [ObservableProperty] private double? _precision;
+
+        partial void OnPrecisionChanged(double? value)
+        {
+            if (!value.HasValue) return;
+            _settings.ResultPrecision = (int)Math.Max(0, Math.Min(6, Math.Round(value.Value)));
+            _host.ScheduleSave();
+            Recalculate();
+        }
         private ConversionResult _last;
 
         partial void OnSourceChanged(GameItem value)
@@ -125,14 +141,17 @@ namespace YawLab.ViewModels
             });
             _last = result;
             ResultLabel = L.F(IsAds ? "Convert_ResultAds" : "Convert_ResultHip", Target.Name);
-            SourceInfo = Source.Summary;
-            TargetInfo = Target.Summary;
+            SourceInfo = Source.Detail;
+            TargetInfo = Target.Detail;
             if (result == null || !result.IsValid)
             {
                 ResultText = "—";
                 RoundedText = L.Get("Convert_Invalid");
                 SourceCmText = "—";
                 TargetCmText = "—";
+                SourceYawText = "—";
+                TargetYawText = "—";
+                FormulaYaw = FormulaCm = FormulaConvert = FormulaCheck = string.Empty;
                 MatchSeverity = InfoBarSeverity.Warning;
                 MatchText = L.Get("Convert_Invalid");
                 FormulaText = L.Get("Convert_Formula");
@@ -147,6 +166,15 @@ namespace YawLab.ViewModels
             MatchText = result.CmMatches
                 ? L.F("Convert_Match", Num.F(result.SourceCm360, 2))
                 : L.F("Convert_Mismatch", Num.F(result.DeltaCm, 3));
+            double delta = Math.Abs(result.DeltaCm) < 0.0005 ? 0.0 : result.DeltaCm;
+            SourceYawText = Num.F(result.SourceYaw, 6);
+            TargetYawText = Num.F(result.TargetYaw, 6);
+            FormulaYaw = L.F("Convert_FormulaYawLine", Num.F(result.SourceYaw, 6), Num.F(result.TargetYaw, 6));
+            FormulaCm = "2.54 × 360 ÷ (" + Num.F(result.SourceSensitivity, 4) + " × " + Num.F(result.SourceYaw, 6) + " × " +
+                Num.F(result.SourceDpi, 0) + ") = " + Num.F(result.SourceCm360, 3);
+            FormulaConvert = Num.F(result.SourceSensitivity, 4) + " × (" + Num.F(result.SourceYaw, 6) + " × " + Num.F(result.SourceDpi, 0) +
+                ") ÷ (" + Num.F(result.TargetYaw, 6) + " × " + Num.F(result.TargetDpi, 0) + ") = " + Num.F(result.TargetSensitivity, 8);
+            FormulaCheck = L.F("Convert_FormulaCheckLine", Num.F(result.SourceCm360, 3), Num.F(result.TargetCm360, 3), Num.F(delta, 3));
             FormulaText = L.Get("Convert_Formula") + "\n= " +
                 Num.F(result.SourceSensitivity, 4) + " × " + Num.F(result.SourceYaw, 6) + " × " + Num.F(result.SourceDpi, 0) +
                 " ÷ (" + Num.F(result.TargetYaw, 6) + " × " + Num.F(result.TargetDpi, 0) + ")\n= " +

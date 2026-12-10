@@ -55,6 +55,25 @@
                     </ui:NavigationViewItem.Icon>
                 </ui:NavigationViewItem>
             </ui:NavigationView.MenuItems>
+            <ui:NavigationView.PaneFooter>
+                <StackPanel x:Name="StatusPanel" Margin="16,8,8,8">
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,6" ToolTip="{Binding AccelerationTitle}">
+                        <ui:SymbolIcon Symbol="CheckmarkCircle16" Foreground="{DynamicResource SystemFillColorSuccessBrush}" Margin="0,0,8,0"
+                                       Visibility="{Binding AccelerationEnabled, Converter={StaticResource InverseBoolToVisibility}}" />
+                        <ui:SymbolIcon Symbol="Warning16" Foreground="{DynamicResource SystemFillColorCautionBrush}" Margin="0,0,8,0"
+                                       Visibility="{Binding AccelerationEnabled, Converter={StaticResource BoolToVisibility}}" />
+                        <ui:TextBlock FontTypography="Caption" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding AccelerationTitle}" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,6" ToolTip="{Binding InputTitle}">
+                        <ui:SymbolIcon Symbol="CheckmarkCircle16" Foreground="{DynamicResource SystemFillColorSuccessBrush}" Margin="0,0,8,0"
+                                       Visibility="{Binding InputOk, Converter={StaticResource BoolToVisibility}}" />
+                        <ui:SymbolIcon Symbol="Warning16" Foreground="{DynamicResource SystemFillColorCautionBrush}" Margin="0,0,8,0"
+                                       Visibility="{Binding InputOk, Converter={StaticResource InverseBoolToVisibility}}" />
+                        <ui:TextBlock FontTypography="Caption" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding InputTitle}" />
+                    </StackPanel>
+                    <ui:TextBlock x:Name="VersionText" FontTypography="Caption" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                </StackPanel>
+            </ui:NavigationView.PaneFooter>
             <ui:NavigationView.FooterMenuItems>
                 <ui:NavigationViewItem Content="{l:Tr Nav_Settings}" TargetPageType="{x:Type views:SettingsPage}">
                     <ui:NavigationViewItem.Icon>

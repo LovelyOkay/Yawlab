@@ -35,6 +35,8 @@
                                Content="{l:Tr Cal_StartTest}" />
                     <ui:Button Margin="8,0,0,0" Padding="16,8" Command="{Binding ToggleRecordingCommand}"
                                Content="{Binding RecordButtonText}" />
+                    <ui:Button Margin="8,0,0,0" Padding="16,8" Appearance="Transparent" Command="{Binding CancelRecordingCommand}"
+                               Content="{l:Tr Common_Cancel}" Visibility="{Binding IsRecording, Converter={StaticResource BoolToVisibility}}" />
                 </StackPanel>
                 <StackPanel>
                     <TextBlock Text="{l:Tr Cal_Game}" Margin="0,0,0,8" />
@@ -120,9 +122,11 @@
                             <TextBlock Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,0,32,0">
                                 <Run Text="cm/360" /> <Run FontFamily="{StaticResource MonoFont}" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{Binding CmText, Mode=OneWay}" />
                             </TextBlock>
-                            <TextBlock Foreground="{DynamicResource TextFillColorSecondaryBrush}">
-                                <Run Text="{l:Tr Cal_StepSize}" /> <Run FontFamily="{StaticResource MonoFont}" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{Binding StepSizeText, Mode=OneWay}" />
-                            </TextBlock>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock VerticalAlignment="Center" Margin="0,0,8,0" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{l:Tr Cal_StepSize}" />
+                                <ui:NumberBox Width="120" Value="{Binding StepSizeValue, UpdateSourceTrigger=PropertyChanged}"
+                                              Minimum="1" Maximum="100000" MaxDecimalPlaces="0" SpinButtonPlacementMode="Inline" />
+                            </StackPanel>
                         </WrapPanel>
                     </StackPanel>
                 </ui:Card>
@@ -152,6 +156,8 @@
                     <ui:Button Margin="0,0,8,0" Content="{l:Tr Cal_Verify}" Command="{Binding VerifyCommand}" />
                     <ui:Button Margin="0,0,8,0" Content="{l:Tr Cal_Reset}" Command="{Binding ResetCommand}" />
                     <ui:Button Margin="0,0,8,0" Content="{Binding RecordButtonText}" Command="{Binding ToggleRecordingCommand}" />
+                    <ui:Button Margin="0,0,8,0" Appearance="Transparent" Content="{l:Tr Common_Cancel}" Command="{Binding CancelRecordingCommand}"
+                               Visibility="{Binding IsRecording, Converter={StaticResource BoolToVisibility}}" />
                     <ui:Button Appearance="Transparent" Content="{l:Tr Common_Back}" Command="{Binding BackCommand}" />
                 </WrapPanel>
                 <ui:InfoBar Margin="0,16,0,0" IsOpen="True" IsClosable="False" Severity="Warning"

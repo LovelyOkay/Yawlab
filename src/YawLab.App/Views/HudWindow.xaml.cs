@@ -58,12 +58,13 @@ namespace YawLab.Views
             if (IsVisible) Hide();
         }
 
-        public void Update(HudState state, string game, long counts, int step, double yaw, double cm)
+        public void Update(HudState state, string game, long counts, int step, double yaw, double cm, string footer)
         {
             GameText.Text = game;
             CountText.Text = counts > 0 ? counts.ToString("N0", System.Globalization.CultureInfo.InvariantCulture) : "—";
-            StepText.Text = L.F("Hud_Step", Math.Max(1, step));
-            ValuesText.Text = counts > 0 ? "yaw " + NumberText.Format(yaw, 6) + "   cm/360 " + NumberText.Format(cm, 2) : string.Empty;
+            YawRun.Text = counts > 0 ? NumberText.Format(yaw, 6) : "—";
+            CmRun.Text = counts > 0 ? NumberText.Format(cm, 2) : "—";
+            FooterText.Text = footer;
             switch (state)
             {
                 case HudState.Recording:

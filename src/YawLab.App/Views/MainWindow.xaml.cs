@@ -30,6 +30,8 @@ namespace YawLab.Views
             _pages[typeof(LibraryPage)] = new LibraryPage(host.Library);
             _pages[typeof(SettingsPage)] = new SettingsPage(host.SettingsPage);
             RootNavigation.SetPageProviderService(new PageProvider(_pages));
+            StatusPanel.DataContext = host.Calibration;
+            VersionText.Text = host.SettingsPage.VersionText;
             host.Navigate = type => RootNavigation.Navigate(type);
             host.Snackbar.SetSnackbarPresenter(Snackbar);
             host.Dialogs.SetDialogHost(DialogHost);

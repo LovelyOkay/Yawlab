@@ -51,6 +51,22 @@ namespace YawLab.ViewModels
             get { return SourceText + " · yaw " + HipYawText; }
         }
 
+        /// <summary>Source remark from the yaw database (data, shown as written).</summary>
+        public string NoteText { get { return Preset.SourceNote ?? string.Empty; } }
+
+        /// <summary>Full description for pickers: source, yaw, engine, remarks and ADS note.</summary>
+        public string Detail
+        {
+            get
+            {
+                string line = Summary;
+                if (!string.IsNullOrWhiteSpace(Preset.Engine)) line += " · " + Preset.Engine;
+                if (!string.IsNullOrWhiteSpace(Preset.SourceNote)) line += "\n" + Preset.SourceNote;
+                if (!string.IsNullOrWhiteSpace(Preset.AdsNote)) line += "\nADS: " + Preset.AdsNote;
+                return line;
+            }
+        }
+
         public static string SourceLabel(GamePreset preset)
         {
             switch ((preset.Source ?? string.Empty).ToLowerInvariant())

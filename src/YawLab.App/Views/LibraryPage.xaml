@@ -30,11 +30,12 @@
         <DataGrid ItemsSource="{Binding Items}" SelectedItem="{Binding SelectedItem}" AutoGenerateColumns="False"
                   IsReadOnly="True" HeadersVisibility="Column" CanUserResizeRows="False" SelectionMode="Single">
             <DataGrid.Columns>
-                <DataGridTextColumn Header="{l:Tr Col_Game}" Binding="{Binding Name}" Width="2*" />
+                <DataGridTextColumn Header="{l:Tr Col_Game}" Binding="{Binding Name}" Width="2.5*" />
                 <DataGridTextColumn Header="{l:Tr Col_HipYaw}" Binding="{Binding HipYawText}" Width="*" />
                 <DataGridTextColumn Header="{l:Tr Col_AdsYaw}" Binding="{Binding AdsYawText}" Width="*" />
                 <DataGridTextColumn Header="{l:Tr Col_Source}" Binding="{Binding SourceText}" Width="*" />
                 <DataGridTextColumn Header="{l:Tr Col_Added}" Binding="{Binding AddedText}" Width="*" />
+                <DataGridTextColumn Header="{l:Tr Col_Notes}" Binding="{Binding NoteText}" Width="3*" />
             </DataGrid.Columns>
         </DataGrid>
     </DockPanel>
