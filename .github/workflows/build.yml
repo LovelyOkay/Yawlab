@@ -38,9 +38,9 @@ jobs:
         shell: pwsh
         run: ./build.ps1 -Test -Package
 
-      - name: Screenshot main window
+      - name: Render screenshots
         shell: pwsh
-        run: ./tools/screenshot.ps1 -Exe .build/publish-sc/YawLab.exe -Out screenshots-ci/main.png
+        run: ./tools/screenshot.ps1 -Exe .build/publish-sc/YawLab.exe -OutDir screenshots-ci
 
       - name: Upload screenshot
         if: always()
