@@ -1,0 +1,90 @@
+<ui:FluentWindow x:Class="YawLab.Views.MainWindow"
+                 xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+                 xmlns:l="clr-namespace:YawLab.Localization"
+                 xmlns:views="clr-namespace:YawLab.Views"
+                 Title="YawLab"
+                 Width="1280" Height="860" MinWidth="1000" MinHeight="660"
+                 WindowStartupLocation="CenterScreen"
+                 ExtendsContentIntoTitleBar="True"
+                 WindowBackdropType="Mica"
+                 WindowCornerPreference="Round"
+                 Icon="pack://application:,,,/Assets/yawlab.ico"
+                 Typography.StandardLigatures="False" Typography.ContextualAlternates="False">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <ui:TitleBar x:Name="AppTitleBar" Grid.Row="0" Title="YawLab" CloseWindowByDoubleClickOnIcon="True">
+            <ui:TitleBar.Icon>
+                <ui:ImageIcon Source="pack://application:,,,/Assets/yawlab.ico" />
+            </ui:TitleBar.Icon>
+            <ui:TitleBar.CenterContent>
+                <ui:AutoSuggestBox x:Name="SearchBox" Width="400"
+                                   PlaceholderText="{l:Tr Search_Placeholder}"
+                                   ToolTip="Ctrl+K">
+                    <ui:AutoSuggestBox.Icon>
+                        <ui:SymbolIcon Symbol="Search24" />
+                    </ui:AutoSuggestBox.Icon>
+                </ui:AutoSuggestBox>
+            </ui:TitleBar.CenterContent>
+        </ui:TitleBar>
+
+        <ui:NavigationView x:Name="RootNavigation" Grid.Row="1"
+                           PaneDisplayMode="Left"
+                           OpenPaneLength="240"
+                           IsBackButtonVisible="Collapsed"
+                           IsPaneToggleVisible="True"
+                           TitleBar="{Binding ElementName=AppTitleBar}">
+            <ui:NavigationView.MenuItems>
+                <ui:NavigationViewItem Content="{l:Tr Nav_Calibrate}" TargetPageType="{x:Type views:CalibratePage}">
+                    <ui:NavigationViewItem.Icon>
+                        <ui:SymbolIcon Symbol="Target24" />
+                    </ui:NavigationViewItem.Icon>
+                </ui:NavigationViewItem>
+                <ui:NavigationViewItem Content="{l:Tr Nav_Convert}" TargetPageType="{x:Type views:ConvertPage}">
+                    <ui:NavigationViewItem.Icon>
+                        <ui:SymbolIcon Symbol="ArrowSwap24" />
+                    </ui:NavigationViewItem.Icon>
+                </ui:NavigationViewItem>
+                <ui:NavigationViewItem Content="{l:Tr Nav_Library}" TargetPageType="{x:Type views:LibraryPage}">
+                    <ui:NavigationViewItem.Icon>
+                        <ui:SymbolIcon Symbol="Games24" />
+                    </ui:NavigationViewItem.Icon>
+                </ui:NavigationViewItem>
+            </ui:NavigationView.MenuItems>
+            <ui:NavigationView.PaneFooter>
+                <StackPanel x:Name="StatusPanel" Margin="16,8,8,8">
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,6" ToolTip="{Binding AccelerationTitle}">
+                        <ui:SymbolIcon Symbol="CheckmarkCircle16" Foreground="{DynamicResource SystemFillColorSuccessBrush}" Margin="0,0,8,0"
+                                       Visibility="{Binding AccelerationEnabled, Converter={StaticResource InverseBoolToVisibility}}" />
+                        <ui:SymbolIcon Symbol="Warning16" Foreground="{DynamicResource SystemFillColorCautionBrush}" Margin="0,0,8,0"
+                                       Visibility="{Binding AccelerationEnabled, Converter={StaticResource BoolToVisibility}}" />
+                        <ui:TextBlock FontTypography="Caption" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding AccelerationTitle}" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,6" ToolTip="{Binding InputTitle}">
+                        <ui:SymbolIcon Symbol="CheckmarkCircle16" Foreground="{DynamicResource SystemFillColorSuccessBrush}" Margin="0,0,8,0"
+                                       Visibility="{Binding InputOk, Converter={StaticResource BoolToVisibility}}" />
+                        <ui:SymbolIcon Symbol="Warning16" Foreground="{DynamicResource SystemFillColorCautionBrush}" Margin="0,0,8,0"
+                                       Visibility="{Binding InputOk, Converter={StaticResource InverseBoolToVisibility}}" />
+                        <ui:TextBlock FontTypography="Caption" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding InputTitle}" />
+                    </StackPanel>
+                    <ui:TextBlock x:Name="VersionText" FontTypography="Caption" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                </StackPanel>
+            </ui:NavigationView.PaneFooter>
+            <ui:NavigationView.FooterMenuItems>
+                <ui:NavigationViewItem Content="{l:Tr Nav_Settings}" TargetPageType="{x:Type views:SettingsPage}">
+                    <ui:NavigationViewItem.Icon>
+                        <ui:SymbolIcon Symbol="Settings24" />
+                    </ui:NavigationViewItem.Icon>
+                </ui:NavigationViewItem>
+            </ui:NavigationView.FooterMenuItems>
+        </ui:NavigationView>
+
+        <ui:ContentDialogHost x:Name="DialogHost" Grid.Row="0" Grid.RowSpan="2" />
+        <ui:SnackbarPresenter x:Name="Snackbar" Grid.Row="1" VerticalAlignment="Bottom" Margin="24" />
+    </Grid>
+</ui:FluentWindow>

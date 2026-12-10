@@ -1,0 +1,303 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Cal_ApplyManual" xml:space="preserve"><value>设为初始值</value></data>
+  <data name="Cal_AutoStep" xml:space="preserve"><value>方向反转时步长减半</value></data>
+  <data name="Cal_AutoStepOff" xml:space="preserve"><value>固定步长</value></data>
+  <data name="Cal_AutoStepOn" xml:space="preserve"><value>方向反转时步长减半</value></data>
+  <data name="Cal_Cancelled" xml:space="preserve"><value>已取消发送。</value></data>
+  <data name="Cal_CountsPer360" xml:space="preserve"><value>count / 360°</value></data>
+  <data name="Cal_Decrease" xml:space="preserve"><value>▼ 减少 −{0} (F8)</value></data>
+  <data name="Cal_DefaultGameName" xml:space="preserve"><value>自定义游戏</value></data>
+  <data name="Cal_Direction" xml:space="preserve"><value>方向</value></data>
+  <data name="Cal_DirectionLeft" xml:space="preserve"><value>向左</value></data>
+  <data name="Cal_DirectionRight" xml:space="preserve"><value>向右</value></data>
+  <data name="Cal_Dpi" xml:space="preserve"><value>鼠标 DPI</value></data>
+  <data name="Cal_EquivalentsTitle" xml:space="preserve"><value>腰射，{0} DPI，{1} cm/360</value></data>
+  <data name="Cal_FormulaCaption" xml:space="preserve"><value>公式：yaw = 360 ÷ (count × 灵敏度)；cm/360 = 2.54 × count ÷ DPI</value></data>
+  <data name="Cal_Game" xml:space="preserve"><value>游戏</value></data>
+  <data name="Cal_GameHint" xml:space="preserve"><value>从游戏库中选择，或输入新游戏名称。</value></data>
+  <data name="Cal_Increase" xml:space="preserve"><value>▲ 增加 +{0} (F7)</value></data>
+  <data name="Cal_InitialStep" xml:space="preserve"><value>初始步长</value></data>
+  <data name="Cal_JudgeMessage" xml:space="preserve"><value>未到达按 F7，超过按 F8。调整后自动重新试转，方向反转时步长减半。</value></data>
+  <data name="Cal_JudgeTitle" xml:space="preserve"><value>请确认准星是否回到参照点</value></data>
+  <data name="Cal_LoadHint" xml:space="preserve"><value>标定前请关闭浏览器、录屏、下载、杀毒扫描等程序。偶发卡顿无法完全消除，建议至少记录 3 个样本。</value></data>
+  <data name="Cal_LoadHintTitle" xml:space="preserve"><value>关闭高负载后台程序</value></data>
+  <data name="Cal_ManualApplied" xml:space="preserve"><value>初始值已设为 {0} count。按 F6 开始试转。</value></data>
+  <data name="Cal_ManualEmpty" xml:space="preserve"><value>未录制到鼠标位移，请重试。</value></data>
+  <data name="Cal_ManualRecord" xml:space="preserve"><value>手动录制初始值 (F4)</value></data>
+  <data name="Cal_ManualRecordShort" xml:space="preserve"><value>手动录制 (F4)</value></data>
+  <data name="Cal_ManualResult" xml:space="preserve"><value>已录制 {0} count，用时 {1} 秒。</value></data>
+  <data name="Cal_ManualResultTitle" xml:space="preserve"><value>录制完成</value></data>
+  <data name="Cal_NoGame" xml:space="preserve"><value>未检测到游戏窗口，已取消发送。</value></data>
+  <data name="Cal_NoGameMessage" xml:space="preserve"><value>请先切换到游戏窗口，否则鼠标移动将作用于桌面或本程序。</value></data>
+  <data name="Cal_OldSamples" xml:space="preserve"><value>存有 {0} 个早前标定的样本。标定其他游戏前请先清除。</value></data>
+  <data name="Cal_OldSamplesTitle" xml:space="preserve"><value>已有样本</value></data>
+  <data name="Cal_OverLimit" xml:space="preserve"><value>总量超过安全上限 {0} count。</value></data>
+  <data name="Cal_Parameters" xml:space="preserve"><value>方向与步长</value></data>
+  <data name="Cal_ParametersSummary" xml:space="preserve"><value>{0} · 初始步长 {1} · {2} · 发送节拍 {3} fps（设置中修改）</value></data>
+  <data name="Cal_Preparing" xml:space="preserve"><value>正在准备发送</value></data>
+  <data name="Cal_PresetNameFormat" xml:space="preserve"><value>{0} · 腰射</value></data>
+  <data name="Cal_PresetNote" xml:space="preserve"><value>{0} 个样本 · σ {1} · {2} DPI</value></data>
+  <data name="Cal_ReadyMessage" xml:space="preserve"><value>按 F6 开始试转。试转期间请勿移动鼠标，并观察准星是否回到参照点。</value></data>
+  <data name="Cal_ReadyTitle" xml:space="preserve"><value>准备就绪后切换到游戏</value></data>
+  <data name="Cal_RecordSample" xml:space="preserve"><value>已回到参照点，记录样本</value></data>
+  <data name="Cal_Recording" xml:space="preserve"><value>{0} count · {1} 秒。转动一整圈并回到参照点后按 F4。</value></data>
+  <data name="Cal_RecordingCancelled" xml:space="preserve"><value>已取消录制。</value></data>
+  <data name="Cal_RecordingTitle" xml:space="preserve"><value>正在录制</value></data>
+  <data name="Cal_Reset" xml:space="preserve"><value>重置 (F10)</value></data>
+  <data name="Cal_ResetDone" xml:space="preserve"><value>已重置为 {0} count，步长 50。样本已保留。</value></data>
+  <data name="Cal_Retry" xml:space="preserve"><value>重新试转 (F6)</value></data>
+  <data name="Cal_SampleRecorded" xml:space="preserve"><value>已记录样本：yaw {0}，cm/360 {1}</value></data>
+  <data name="Cal_SendFailed" xml:space="preserve"><value>发送失败：{0}</value></data>
+  <data name="Cal_SendRateHint" xml:space="preserve"><value>发送节拍沿用“设置 &gt; 鼠标与输入”中的值。</value></data>
+  <data name="Cal_Sending" xml:space="preserve"><value>正在发送 {0} count</value></data>
+  <data name="Cal_Sensitivity" xml:space="preserve"><value>游戏内腰射灵敏度</value></data>
+  <data name="Cal_SensitivityHint" xml:space="preserve"><value>建议设为 1.00。</value></data>
+  <data name="Cal_Sent" xml:space="preserve"><value>已发送 {0} count，用时 {1} 秒</value></data>
+  <data name="Cal_Settling" xml:space="preserve"><value>发送完成，正在等待视角静止。</value></data>
+  <data name="Cal_StartTest" xml:space="preserve"><value>开始试转 (F6)</value></data>
+  <data name="Cal_Step1" xml:space="preserve"><value>准备</value></data>
+  <data name="Cal_Step2" xml:space="preserve"><value>试转微调</value></data>
+  <data name="Cal_Step3" xml:space="preserve"><value>记录样本</value></data>
+  <data name="Cal_Step4" xml:space="preserve"><value>保存与换算</value></data>
+  <data name="Cal_StepFormat" xml:space="preserve"><value>第 {0} 步，共 4 步 · {1}</value></data>
+  <data name="Cal_StepGame" xml:space="preserve"><value>（{0}）</value></data>
+  <data name="Cal_StepSize" xml:space="preserve"><value>步长</value></data>
+  <data name="Cal_StopRecording" xml:space="preserve"><value>停止录制 (F4)</value></data>
+  <data name="Cal_Trials" xml:space="preserve"><value>试转记录</value></data>
+  <data name="Cal_Verify" xml:space="preserve"><value>连续验证 (F9)</value></data>
+  <data name="Cal_VerifyN" xml:space="preserve"><value>连续 {0} 圈验证 (F9)</value></data>
+  <data name="Cal_VerifyTurns" xml:space="preserve"><value>验证圈数</value></data>
+  <data name="Cal_WaitGame" xml:space="preserve"><value>请切换到游戏窗口，{0} 秒后开始发送。</value></data>
+  <data name="Check_AccelOff" xml:space="preserve"><value>鼠标加速已关闭</value></data>
+  <data name="Check_AccelOffMessage" xml:space="preserve"><value>「提高指针精确度」已禁用。</value></data>
+  <data name="Check_AccelOn" xml:space="preserve"><value>鼠标加速已开启</value></data>
+  <data name="Check_AccelOnMessage" xml:space="preserve"><value>请在 Windows 鼠标设置中禁用「提高指针精确度」。</value></data>
+  <data name="Check_HotkeysFailed" xml:space="preserve"><value>已被其他程序占用：{0}。请改用界面按钮。</value></data>
+  <data name="Check_HotkeysTitle" xml:space="preserve"><value>部分热键不可用</value></data>
+  <data name="Check_InputPending" xml:space="preserve"><value>正在检查 Raw Input</value></data>
+  <data name="Check_OpenMouseSettings" xml:space="preserve"><value>鼠标设置</value></data>
+  <data name="Check_RangeMessage" xml:space="preserve"><value>将准星对准固定参照点。合成输入可能被反作弊系统识别。</value></data>
+  <data name="Check_RangeTitle" xml:space="preserve"><value>请在训练场中使用</value></data>
+  <data name="Check_RawFallback" xml:space="preserve"><value>Raw Input 不可用</value></data>
+  <data name="Check_RawFallbackMessage" xml:space="preserve"><value>手动录制将使用低级鼠标钩子，精度可能较低。</value></data>
+  <data name="Check_RawReady" xml:space="preserve"><value>Raw Input 就绪</value></data>
+  <data name="Check_RawReadyHook" xml:space="preserve"><value>可使用手动录制 (F4)，鼠标钩子作为备用。</value></data>
+  <data name="Check_RawReadyMessage" xml:space="preserve"><value>可使用手动录制 (F4)。</value></data>
+  <data name="Check_RawUnavailable" xml:space="preserve"><value>手动录制不可用</value></data>
+  <data name="Check_RawUnavailableMessage" xml:space="preserve"><value>Raw Input 与鼠标钩子均未能初始化。</value></data>
+  <data name="Check_Title" xml:space="preserve"><value>环境检查</value></data>
+  <data name="Check_WindowMessage" xml:space="preserve"><value>独占全屏模式下悬浮窗可能被遮挡。</value></data>
+  <data name="Check_WindowTitle" xml:space="preserve"><value>游戏需使用无边框窗口模式</value></data>
+  <data name="Col_Added" xml:space="preserve"><value>添加时间</value></data>
+  <data name="Col_Adjustment" xml:space="preserve"><value>调整</value></data>
+  <data name="Col_AdsYaw" xml:space="preserve"><value>开镜 yaw</value></data>
+  <data name="Col_Counts" xml:space="preserve"><value>count</value></data>
+  <data name="Col_Game" xml:space="preserve"><value>游戏</value></data>
+  <data name="Col_HipYaw" xml:space="preserve"><value>腰射 yaw</value></data>
+  <data name="Col_Notes" xml:space="preserve"><value>说明</value></data>
+  <data name="Col_Result" xml:space="preserve"><value>判断</value></data>
+  <data name="Col_Source" xml:space="preserve"><value>来源</value></data>
+  <data name="Col_Time" xml:space="preserve"><value>时间</value></data>
+  <data name="Command_Test" xml:space="preserve"><value>开始试转 (F6)</value></data>
+  <data name="Command_ToggleHud" xml:space="preserve"><value>显示/隐藏悬浮窗 (F3)</value></data>
+  <data name="Command_Verify" xml:space="preserve"><value>连续验证 (F9)</value></data>
+  <data name="Common_Back" xml:space="preserve"><value>上一步</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>取消</value></data>
+  <data name="Common_Delete" xml:space="preserve"><value>删除</value></data>
+  <data name="Common_Save" xml:space="preserve"><value>保存</value></data>
+  <data name="Convert_Ads" xml:space="preserve"><value>开镜 ADS</value></data>
+  <data name="Convert_AdsMultiplier" xml:space="preserve"><value>开镜倍率</value></data>
+  <data name="Convert_AdsSens" xml:space="preserve"><value>开镜灵敏度</value></data>
+  <data name="Convert_Copied" xml:space="preserve"><value>已复制到剪贴板。</value></data>
+  <data name="Convert_Copy" xml:space="preserve"><value>复制</value></data>
+  <data name="Convert_EffectiveYaw" xml:space="preserve"><value>有效 yaw</value></data>
+  <data name="Convert_Formula" xml:space="preserve"><value>目标灵敏度 = 源灵敏度 × 源 yaw × 源 DPI ÷ (目标 yaw × 目标 DPI)</value></data>
+  <data name="Convert_FormulaCheck" xml:space="preserve"><value>一致性核对</value></data>
+  <data name="Convert_FormulaCheckLine" xml:space="preserve"><value>源 {0} cm · 目标 {1} cm · 差值 {2} cm</value></data>
+  <data name="Convert_FormulaCm" xml:space="preserve"><value>源 cm/360</value></data>
+  <data name="Convert_FormulaConvert" xml:space="preserve"><value>换算</value></data>
+  <data name="Convert_FormulaTitle" xml:space="preserve"><value>公式与核对</value></data>
+  <data name="Convert_FormulaYaw" xml:space="preserve"><value>yaw</value></data>
+  <data name="Convert_FormulaYawLine" xml:space="preserve"><value>源 {0} °/count · 目标 {1} °/count</value></data>
+  <data name="Convert_FullValue" xml:space="preserve"><value>完整数值 {0}</value></data>
+  <data name="Convert_Hip" xml:space="preserve"><value>腰射</value></data>
+  <data name="Convert_HipSens" xml:space="preserve"><value>腰射灵敏度</value></data>
+  <data name="Convert_Invalid" xml:space="preserve"><value>请输入有效的灵敏度与 DPI。</value></data>
+  <data name="Convert_Match" xml:space="preserve"><value>cm/360 一致：{0} cm</value></data>
+  <data name="Convert_MatchMessage" xml:space="preserve"><value>两侧每转 360° 所需鼠标移动距离相同。</value></data>
+  <data name="Convert_Mismatch" xml:space="preserve"><value>cm/360 相差 {0} cm</value></data>
+  <data name="Convert_MismatchMessage" xml:space="preserve"><value>请检查两侧的 DPI 与开镜倍率。</value></data>
+  <data name="Convert_ResultAds" xml:space="preserve"><value>{0} 开镜灵敏度</value></data>
+  <data name="Convert_ResultHip" xml:space="preserve"><value>{0} 腰射灵敏度</value></data>
+  <data name="Convert_Source" xml:space="preserve"><value>源游戏</value></data>
+  <data name="Convert_Swap" xml:space="preserve"><value>交换源与目标</value></data>
+  <data name="Convert_Target" xml:space="preserve"><value>目标游戏</value></data>
+  <data name="Error_Copy" xml:space="preserve"><value>复制失败：{0}</value></data>
+  <data name="Error_OpenData" xml:space="preserve"><value>无法打开数据目录：{0}</value></data>
+  <data name="Error_OpenMouseSettings" xml:space="preserve"><value>无法打开 Windows 鼠标设置：{0}</value></data>
+  <data name="Error_Restart" xml:space="preserve"><value>无法重新启动：{0}</value></data>
+  <data name="Error_SaveSamples" xml:space="preserve"><value>样本保存失败：{0}</value></data>
+  <data name="Error_Unhandled" xml:space="preserve"><value>YawLab 发生错误：
+
+{0}
+
+详细信息已写入：
+{1}
+
+可以继续使用。如界面异常，请重新启动程序。</value></data>
+  <data name="Hud_Converged" xml:space="preserve"><value>已收敛</value></data>
+  <data name="Hud_ConvergedHint" xml:space="preserve"><value>可在 YawLab 中记录样本。</value></data>
+  <data name="Hud_EffectiveYaw" xml:space="preserve"><value>有效 yaw</value></data>
+  <data name="Hud_Footer" xml:space="preserve"><value>第 {0} 次 · 步长 {1} · {2} · 样本 {3}</value></data>
+  <data name="Hud_KeyDecrease" xml:space="preserve"><value>减少</value></data>
+  <data name="Hud_KeyIncrease" xml:space="preserve"><value>增加</value></data>
+  <data name="Hud_KeyRecord" xml:space="preserve"><value>录制</value></data>
+  <data name="Hud_KeyReset" xml:space="preserve"><value>重置</value></data>
+  <data name="Hud_KeyTest" xml:space="preserve"><value>试转</value></data>
+  <data name="Hud_KeyVerify" xml:space="preserve"><value>验证</value></data>
+  <data name="Hud_Keys" xml:space="preserve"><value>F6 试转 · F7 增加 · F8 减少 · F9 验证</value></data>
+  <data name="Hud_NoCount" xml:space="preserve"><value>无初始值</value></data>
+  <data name="Hud_NoCountHint" xml:space="preserve"><value>按 F6 开始试转，或按 F4 手动录制。</value></data>
+  <data name="Hud_Recording" xml:space="preserve"><value>正在录制</value></data>
+  <data name="Hud_RecordingHint" xml:space="preserve"><value>转动一整圈后按 F4。</value></data>
+  <data name="Hud_Sending" xml:space="preserve"><value>正在试转</value></data>
+  <data name="Hud_SendingHint" xml:space="preserve"><value>请勿移动鼠标。</value></data>
+  <data name="Hud_Step" xml:space="preserve"><value>步长 {0}</value></data>
+  <data name="Hud_ToggleHint" xml:space="preserve"><value>F3 显示/隐藏 · 仅限训练场使用</value></data>
+  <data name="Hud_Waiting" xml:space="preserve"><value>等待确认</value></data>
+  <data name="Hud_WaitingHint" xml:space="preserve"><value>请确认准星位置。</value></data>
+  <data name="Inject_CountMismatch" xml:space="preserve"><value>发送计数不一致：预期 {0}，实际 {1}。</value></data>
+  <data name="Inject_NoQpc" xml:space="preserve"><value>系统不支持高精度计时器，无法精确控制发送间隔。</value></data>
+  <data name="Inject_QpcFailed" xml:space="preserve"><value>读取高精度计时器失败。</value></data>
+  <data name="Inject_Rejected" xml:space="preserve"><value>SendInput 未接受此次相对移动。可能被安全软件或反作弊拦截，可尝试以管理员身份运行。</value></data>
+  <data name="Inject_StructSize" xml:space="preserve"><value>SendInput 结构大小异常，请使用 x64 版本。</value></data>
+  <data name="Inject_TooMany" xml:space="preserve"><value>单次发送的 count 超出上限。</value></data>
+  <data name="Key_F10" xml:space="preserve"><value>重置本轮（保留 count，步长恢复为 50）</value></data>
+  <data name="Key_F3" xml:space="preserve"><value>显示/隐藏悬浮窗</value></data>
+  <data name="Key_F4" xml:space="preserve"><value>开始/停止手动录制</value></data>
+  <data name="Key_F6" xml:space="preserve"><value>以当前 count 试转一圈</value></data>
+  <data name="Key_F7" xml:space="preserve"><value>增加（未到达参照点）</value></data>
+  <data name="Key_F8" xml:space="preserve"><value>减少（超过参照点）</value></data>
+  <data name="Key_F9" xml:space="preserve"><value>连续多圈验证</value></data>
+  <data name="Library_Add" xml:space="preserve"><value>添加</value></data>
+  <data name="Library_AddAds" xml:space="preserve"><value>开镜倍率</value></data>
+  <data name="Library_AddName" xml:space="preserve"><value>名称</value></data>
+  <data name="Library_AddTitle" xml:space="preserve"><value>添加自定义游戏</value></data>
+  <data name="Library_AddYaw" xml:space="preserve"><value>腰射 yaw（°/count）</value></data>
+  <data name="Library_BuiltIn" xml:space="preserve"><value>内置</value></data>
+  <data name="Library_Count" xml:space="preserve"><value>{0} 个游戏 · {1} 个自定义</value></data>
+  <data name="Library_Custom" xml:space="preserve"><value>自定义</value></data>
+  <data name="Library_Delete" xml:space="preserve"><value>删除</value></data>
+  <data name="Library_DeleteMessage" xml:space="preserve"><value>将从游戏库中删除「{0}」。内置游戏与样本不受影响。</value></data>
+  <data name="Library_DeleteTitle" xml:space="preserve"><value>删除自定义预设？</value></data>
+  <data name="Library_Deleted" xml:space="preserve"><value>已删除「{0}」。</value></data>
+  <data name="Library_FilterAll" xml:space="preserve"><value>全部来源</value></data>
+  <data name="Library_Search" xml:space="preserve"><value>搜索游戏</value></data>
+  <data name="Library_UseAsSource" xml:space="preserve"><value>设为源游戏</value></data>
+  <data name="Library_UseAsTarget" xml:space="preserve"><value>设为目标游戏</value></data>
+  <data name="Nav_Calibrate" xml:space="preserve"><value>标定</value></data>
+  <data name="Nav_Convert" xml:space="preserve"><value>换算</value></data>
+  <data name="Nav_Library" xml:space="preserve"><value>游戏库</value></data>
+  <data name="Nav_Settings" xml:space="preserve"><value>设置</value></data>
+  <data name="Raw_RegisterFailed" xml:space="preserve"><value>Raw Input 注册失败（错误码 {0}），无法使用手动录制。</value></data>
+  <data name="Sample_Note" xml:space="preserve"><value>第 {0} 轮 · 测量灵敏度 {1}</value></data>
+  <data name="Samples_Clear" xml:space="preserve"><value>清空样本</value></data>
+  <data name="Samples_ClearMessage" xml:space="preserve"><value>将删除 {0} 个样本。当前 count 与已保存的预设不受影响。</value></data>
+  <data name="Samples_ClearTitle" xml:space="preserve"><value>清空全部样本？</value></data>
+  <data name="Samples_Count" xml:space="preserve"><value>样本数</value></data>
+  <data name="Samples_MeanCm" xml:space="preserve"><value>平均 cm/360</value></data>
+  <data name="Samples_MeanYaw" xml:space="preserve"><value>平均 yaw（°/count）</value></data>
+  <data name="Samples_NewRound" xml:space="preserve"><value>继续测量 (F10)</value></data>
+  <data name="Samples_Next" xml:space="preserve"><value>下一步：保存为预设</value></data>
+  <data name="Samples_Sigma" xml:space="preserve"><value>σ count</value></data>
+  <data name="Samples_Title" xml:space="preserve"><value>样本</value></data>
+  <data name="Save_Ads" xml:space="preserve"><value>开镜倍率（可选）</value></data>
+  <data name="Save_AdsRange" xml:space="preserve"><value>开镜倍率必须大于 0 且不超过 100。</value></data>
+  <data name="Save_AndConvert" xml:space="preserve"><value>保存并换算</value></data>
+  <data name="Save_Done" xml:space="preserve"><value>已保存「{0}」。</value></data>
+  <data name="Save_Equivalents" xml:space="preserve"><value>其他游戏的等效灵敏度</value></data>
+  <data name="Save_Failed" xml:space="preserve"><value>保存失败：{0}</value></data>
+  <data name="Save_Name" xml:space="preserve"><value>预设名称</value></data>
+  <data name="Save_NameRequired" xml:space="preserve"><value>请输入名称。</value></data>
+  <data name="Save_NameTaken" xml:space="preserve"><value>已存在同名游戏。</value></data>
+  <data name="Save_NameTooLong" xml:space="preserve"><value>名称最多 40 个字符。</value></data>
+  <data name="Save_Note" xml:space="preserve"><value>备注</value></data>
+  <data name="Save_Only" xml:space="preserve"><value>仅保存</value></data>
+  <data name="Save_OpenInConvert" xml:space="preserve"><value>保存并在换算页打开</value></data>
+  <data name="Save_Yaw" xml:space="preserve"><value>yaw（°/count）</value></data>
+  <data name="Save_YawRange" xml:space="preserve"><value>yaw 必须大于 0 且不超过 10 °/count。</value></data>
+  <data name="Search_Placeholder" xml:space="preserve"><value>搜索游戏、页面或命令</value></data>
+  <data name="Settings_About" xml:space="preserve"><value>关于</value></data>
+  <data name="Settings_AboutHint" xml:space="preserve"><value>本地运行，不读取游戏内存、不注入进程</value></data>
+  <data name="Settings_Advanced" xml:space="preserve"><value>高级</value></data>
+  <data name="Settings_Appearance" xml:space="preserve"><value>外观</value></data>
+  <data name="Settings_CornerBottomLeft" xml:space="preserve"><value>左下</value></data>
+  <data name="Settings_CornerBottomRight" xml:space="preserve"><value>右下</value></data>
+  <data name="Settings_CornerTopLeft" xml:space="preserve"><value>左上</value></data>
+  <data name="Settings_CornerTopRight" xml:space="preserve"><value>右上</value></data>
+  <data name="Settings_Data" xml:space="preserve"><value>数据目录</value></data>
+  <data name="Settings_DataSection" xml:space="preserve"><value>数据</value></data>
+  <data name="Settings_Delays" xml:space="preserve"><value>发送前后等待</value></data>
+  <data name="Settings_DelaysHint" xml:space="preserve"><value>试转前切换到游戏的时间，以及试转后的稳定时间。</value></data>
+  <data name="Settings_GameFps" xml:space="preserve"><value>发送节拍</value></data>
+  <data name="Settings_GameFpsHint" xml:space="preserve"><value>试转按游戏帧率每帧发送固定 {0} count。请勿选择高于游戏实际帧率的值。</value></data>
+  <data name="Settings_Hotkeys" xml:space="preserve"><value>快捷键</value></data>
+  <data name="Settings_HotkeysHint" xml:space="preserve"><value>全局热键，游戏在前台时同样有效。</value></data>
+  <data name="Settings_Hud" xml:space="preserve"><value>悬浮窗</value></data>
+  <data name="Settings_HudAuto" xml:space="preserve"><value>主窗口失去焦点时显示</value></data>
+  <data name="Settings_HudAutoHint" xml:space="preserve"><value>切换回 YawLab 时自动隐藏。F3 可切换。</value></data>
+  <data name="Settings_HudPosition" xml:space="preserve"><value>位置</value></data>
+  <data name="Settings_HudPositionHint" xml:space="preserve"><value>主显示器上的角落</value></data>
+  <data name="Settings_Language" xml:space="preserve"><value>语言 / Language</value></data>
+  <data name="Settings_LanguageHint" xml:space="preserve"><value>默认与 Windows 显示语言一致。</value></data>
+  <data name="Settings_LanguageSystem" xml:space="preserve"><value>使用系统设置</value></data>
+  <data name="Settings_Mouse" xml:space="preserve"><value>鼠标与输入</value></data>
+  <data name="Settings_MouseHint" xml:space="preserve"><value>建议禁用「提高指针精确度」，并以无边框窗口模式运行游戏。</value></data>
+  <data name="Settings_MouseSettings" xml:space="preserve"><value>鼠标设置</value></data>
+  <data name="Settings_NotPortable" xml:space="preserve"><value></value></data>
+  <data name="Settings_Open" xml:space="preserve"><value>打开</value></data>
+  <data name="Settings_OpenMouseSettings" xml:space="preserve"><value>打开 Windows 鼠标设置</value></data>
+  <data name="Settings_Portable" xml:space="preserve"><value>（便携模式）</value></data>
+  <data name="Settings_PostDelay" xml:space="preserve"><value>发送后等待（ms）</value></data>
+  <data name="Settings_PreDelay" xml:space="preserve"><value>发送前等待（ms）</value></data>
+  <data name="Settings_Precision" xml:space="preserve"><value>结果精度</value></data>
+  <data name="Settings_PrecisionHint" xml:space="preserve"><value>换算结果显示的小数位数。</value></data>
+  <data name="Settings_Restart" xml:space="preserve"><value>立即重新启动</value></data>
+  <data name="Settings_RestartMessage" xml:space="preserve"><value>重新启动 YawLab 后生效。</value></data>
+  <data name="Settings_RestartTitle" xml:space="preserve"><value>需要重新启动</value></data>
+  <data name="Settings_Send" xml:space="preserve"><value>发送参数</value></data>
+  <data name="Settings_SendSummary" xml:space="preserve"><value>{0} fps · 每帧 {1} count · 帧间隔 {2} ms</value></data>
+  <data name="Settings_Theme" xml:space="preserve"><value>应用主题</value></data>
+  <data name="Settings_ThemeDark" xml:space="preserve"><value>深色</value></data>
+  <data name="Settings_ThemeHint" xml:space="preserve"><value>选择应用的颜色模式。</value></data>
+  <data name="Settings_ThemeLight" xml:space="preserve"><value>浅色</value></data>
+  <data name="Settings_ThemeSystem" xml:space="preserve"><value>使用系统设置</value></data>
+  <data name="Source_Community" xml:space="preserve"><value>社区验证</value></data>
+  <data name="Source_Measured" xml:space="preserve"><value>实测</value></data>
+  <data name="Source_Pending" xml:space="preserve"><value>待实测</value></data>
+  <data name="Source_Unknown" xml:space="preserve"><value>未标注</value></data>
+  <data name="Source_Verified" xml:space="preserve"><value>已验证</value></data>
+  <data name="Stability_FairMessage" xml:space="preserve"><value>σ 在 2 到 10 count 之间，建议再测一轮。</value></data>
+  <data name="Stability_FairTitle" xml:space="preserve"><value>已记录 {0} 个样本，结果一般</value></data>
+  <data name="Stability_FewMessage" xml:space="preserve"><value>建议至少记录 3 个样本以评估稳定度。</value></data>
+  <data name="Stability_FewTitle" xml:space="preserve"><value>已记录 {0} 个样本</value></data>
+  <data name="Stability_StableMessage" xml:space="preserve"><value>σ 小于 2 count。可保存结果，或继续测量以提高精度。</value></data>
+  <data name="Stability_StableTitle" xml:space="preserve"><value>已记录 {0} 个样本，结果稳定</value></data>
+  <data name="Stability_UnstableMessage" xml:space="preserve"><value>σ 超过 10 count。请检查鼠标加速与参照点后重新测量。</value></data>
+  <data name="Stability_UnstableTitle" xml:space="preserve"><value>已记录 {0} 个样本，结果不稳定</value></data>
+  <data name="Store_PresetsCorrupt" xml:space="preserve"><value>自定义预设文件已损坏，已忽略：{0}</value></data>
+  <data name="Store_SamplesCorrupt" xml:space="preserve"><value>样本文件已损坏，已忽略：{0}</value></data>
+  <data name="Store_SettingsCorrupt" xml:space="preserve"><value>设置文件已损坏，已使用默认值：{0}</value></data>
+  <data name="Trial_Current" xml:space="preserve"><value>当前</value></data>
+  <data name="Trial_Over" xml:space="preserve"><value>▼ 超出</value></data>
+  <data name="Trial_Recorded" xml:space="preserve"><value>已记录</value></data>
+  <data name="Trial_Start" xml:space="preserve"><value>起点</value></data>
+  <data name="Trial_StepHalved" xml:space="preserve"><value>，步长减半</value></data>
+  <data name="Trial_Under" xml:space="preserve"><value>▲ 不足</value></data>
+  <data name="Trial_Verify" xml:space="preserve"><value>验证 ×{0}</value></data>
+</root>

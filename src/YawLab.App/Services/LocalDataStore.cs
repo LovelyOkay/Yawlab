@@ -4,6 +4,8 @@ using System.IO;
 using System.Text;
 using YawLab.Core;
 
+using YawLab.Localization;
+
 namespace YawLab.Services
 {
     /// <summary>All persistence is plain local files. Nothing leaves the machine.</summary>
@@ -28,7 +30,7 @@ namespace YawLab.Services
             }
             catch (Exception ex)
             {
-                Warnings.Add("设置文件损坏，已使用默认值：" + ex.Message);
+                Warnings.Add(L.F("Store_SettingsCorrupt", ex.Message));
                 TryBackupBrokenFile(AppPaths.SettingsFile);
                 return new AppSettings();
             }
@@ -59,7 +61,7 @@ namespace YawLab.Services
             }
             catch (Exception ex)
             {
-                Warnings.Add("样本文件损坏，已忽略：" + ex.Message);
+                Warnings.Add(L.F("Store_SamplesCorrupt", ex.Message));
                 TryBackupBrokenFile(AppPaths.SamplesFile);
             }
             return list;
@@ -81,7 +83,7 @@ namespace YawLab.Services
             }
             catch (Exception ex)
             {
-                Warnings.Add("自定义预设文件损坏，已忽略：" + ex.Message);
+                Warnings.Add(L.F("Store_PresetsCorrupt", ex.Message));
                 TryBackupBrokenFile(AppPaths.CustomGamesFile);
             }
         }
@@ -135,6 +137,9 @@ namespace YawLab.Services
         private static void Normalize(AppSettings settings)
         {
             if (settings.Dpi <= 0 || settings.Dpi > 100000) settings.Dpi = 800;
+            if (settings.Theme == null) settings.Theme = string.Empty;
+            if (settings.Language == null) settings.Language = string.Empty;
+            if (settings.HudCorner < 0 || settings.HudCorner > 3) settings.HudCorner = 1;
             if (settings.MeasureSensitivity <= 0) settings.MeasureSensitivity = 1.0;
             if (settings.CountsPerTurn < 0) settings.CountsPerTurn = 0;
             if (settings.CountsPerTurn > MeasurementState.MaxCounts) settings.CountsPerTurn = MeasurementState.MaxCounts;

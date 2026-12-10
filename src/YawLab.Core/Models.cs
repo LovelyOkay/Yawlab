@@ -191,6 +191,12 @@ namespace YawLab.Core
         public int PreDelayMs { get; set; }
         public int PostDelayMs { get; set; }
         public string LastPresetName { get; set; }
+        /// <summary>"" follows Windows, otherwise "light" or "dark".</summary>
+        public string Theme { get; set; }
+        /// <summary>"" follows the Windows display language, otherwise a culture name such as "zh-Hans" or "en".</summary>
+        public string Language { get; set; }
+        /// <summary>HUD corner on the primary screen: 0 top left, 1 top right, 2 bottom left, 3 bottom right.</summary>
+        public int HudCorner { get; set; }
 
         public AppSettings()
         {
@@ -221,6 +227,9 @@ namespace YawLab.Core
             PreDelayMs = 120;
             PostDelayMs = 160;
             LastPresetName = string.Empty;
+            Theme = string.Empty;
+            Language = string.Empty;
+            HudCorner = 1;
         }
     }
 }

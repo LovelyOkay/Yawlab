@@ -4,29 +4,33 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Threading;
+using YawLab.Localization;
 using YawLab.Services;
+using YawLab.ViewModels;
+using YawLab.Views;
 
 namespace YawLab
 {
-    public sealed class App : Application
+    public partial class App : Application
     {
-        [STAThread]
-        public static void Main()
+        protected override void OnStartup(StartupEventArgs e)
         {
-            var app = new App();
-            app.Initialize();
-            app.Run(new YawLab.UI.MainWindow());
-        }
-
-        private void Initialize()
-        {
-            ShutdownMode = ShutdownMode.OnMainWindowClose;
             DispatcherUnhandledException += OnDispatcherUnhandledException;
             AppDomain.CurrentDomain.UnhandledException += OnDomainUnhandledException;
             TaskScheduler.UnobservedTaskException += OnUnobservedTaskException;
+            base.OnStartup(e);
+
+            var host = AppHost.Create();
+            L.Apply(host.Settings.Language);
+            host.Initialize();
+            ThemeHelper.Apply(host.Settings.Theme);
+
+            var window = new MainWindow(host);
+            MainWindow = window;
+            window.Show();
         }
 
-        private static void Log(string context, Exception ex)
+        internal static void Log(string context, Exception ex)
         {
             try
             {
@@ -45,9 +49,7 @@ namespace YawLab
         private void OnDispatcherUnhandledException(object sender, DispatcherUnhandledExceptionEventArgs e)
         {
             Log("DispatcherUnhandledException", e.Exception);
-            MessageBox.Show("YawLab 遇到一个界面异常：\n\n" + e.Exception.Message +
-                "\n\n详细信息已写入：\n" + AppPaths.LogFile +
-                "\n\n可以继续使用；如果界面异常，请重启程序。",
+            MessageBox.Show(L.F("Error_Unhandled", e.Exception.Message, AppPaths.LogFile),
                 "YawLab", MessageBoxButton.OK, MessageBoxImage.Warning);
             e.Handled = true;
         }
