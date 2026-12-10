@@ -98,6 +98,12 @@ namespace YawLab.Services
         [DllImport("winmm.dll")]
         public static extern uint timeEndPeriod(uint period);
 
+        [DllImport("kernel32.dll")]
+        public static extern bool QueryPerformanceCounter(out long value);
+
+        [DllImport("kernel32.dll")]
+        public static extern bool QueryPerformanceFrequency(out long frequency);
+
         [DllImport("user32.dll", SetLastError = true)]
         public static extern uint GetRawInputData(IntPtr hRawInput, uint command, IntPtr pData, ref uint pcbSize, int cbSizeHeader);
 

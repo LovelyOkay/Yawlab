@@ -15,6 +15,9 @@ namespace YawLab.ViewModels
     {
         private static readonly string[] Themes = { ThemeHelper.System, ThemeHelper.Light, ThemeHelper.Dark };
         private static readonly string[] Languages = { L.System, L.Chinese, L.English };
+
+        /// <summary>Frame rates offered for frame-aligned sending; one fixed batch per frame.</summary>
+        private static readonly int[] FpsChoices = { 30, 60, 90, 120, 144, 165, 240 };
         private readonly AppHost _host;
         private readonly AppSettings _settings;
         private readonly string _startLanguage;
@@ -27,8 +30,7 @@ namespace YawLab.ViewModels
             _themeIndex = Math.Max(0, Array.IndexOf(Themes, (_settings.Theme ?? string.Empty).ToLowerInvariant()));
             _languageIndex = Math.Max(0, Array.IndexOf(Languages, _startLanguage));
             _hudCorner = _settings.HudCorner;
-            _chunkCounts = _settings.ChunkCounts;
-            _interChunkDelayMs = _settings.InterChunkDelayMs;
+            _gameFpsIndex = Math.Max(0, Array.IndexOf(FpsChoices, _settings.GameFps));
             _preDelayMs = _settings.PreDelayMs;
             _postDelayMs = _settings.PostDelayMs;
             _resultPrecision = _settings.ResultPrecision;
@@ -62,8 +64,7 @@ namespace YawLab.ViewModels
         [ObservableProperty] private int _themeIndex;
         [ObservableProperty] [NotifyPropertyChangedFor(nameof(RestartRequired))] private int _languageIndex;
         [ObservableProperty] private int _hudCorner;
-        [ObservableProperty] private double? _chunkCounts;
-        [ObservableProperty] private double? _interChunkDelayMs;
+        [ObservableProperty] private int _gameFpsIndex;
         [ObservableProperty] private double? _preDelayMs;
         [ObservableProperty] private double? _postDelayMs;
         [ObservableProperty] private double? _resultPrecision;
@@ -77,9 +78,18 @@ namespace YawLab.ViewModels
         {
             get
             {
-                return L.F("Settings_SendSummary", _settings.ChunkCounts, _settings.InterChunkDelayMs,
-                    _settings.PreDelayMs, _settings.PostDelayMs);
+                return L.F("Settings_SendSummary", _settings.GameFps, _settings.ChunkCounts, _settings.InterChunkDelayMs);
             }
+        }
+
+        public string[] FpsOptions
+        {
+            get { return Array.ConvertAll(FpsChoices, f => f.ToString(System.Globalization.CultureInfo.InvariantCulture) + " fps"); }
+        }
+
+        public string GameFpsHint
+        {
+            get { return L.F("Settings_GameFpsHint", AppSettings.FrameChunkCounts); }
         }
 
         public string DataPath
@@ -120,15 +130,12 @@ namespace YawLab.ViewModels
             _host.Calibration.RepositionHud();
         }
 
-        partial void OnChunkCountsChanged(double? value)
+        partial void OnGameFpsIndexChanged(int value)
         {
-            if (value >= 1) _settings.ChunkCounts = (int)Math.Min(100000, Math.Round(value.Value));
-            SendChanged();
-        }
-
-        partial void OnInterChunkDelayMsChanged(double? value)
-        {
-            if (value >= 0) _settings.InterChunkDelayMs = (int)Math.Min(1000, Math.Round(value.Value));
+            int fps = FpsChoices[Math.Max(0, Math.Min(FpsChoices.Length - 1, value))];
+            _settings.GameFps = fps;
+            _settings.ChunkCounts = AppSettings.FrameChunkCounts;
+            _settings.InterChunkDelayMs = AppSettings.FrameIntervalMs(fps);
             SendChanged();
         }
 

@@ -20,6 +20,7 @@
   <data name="Cal_Increase" xml:space="preserve"><value>增加 +{0} (F7)</value></data>
   <data name="Cal_JudgeMessage" xml:space="preserve"><value>未到达按 F7，超过按 F8。调整后自动重新试转，方向反转时步长减半。</value></data>
   <data name="Cal_JudgeTitle" xml:space="preserve"><value>请确认准星是否回到参照点</value></data>
+  <data name="Cal_LoadHint" xml:space="preserve"><value>标定前请关闭浏览器、录屏、下载、杀毒扫描等高负载后台程序。偶发卡顿无法完全消除，建议至少记录 3 个样本。</value></data>
   <data name="Cal_ManualApplied" xml:space="preserve"><value>初始值已设为 {0} count。按 F6 开始试转。</value></data>
   <data name="Cal_ManualEmpty" xml:space="preserve"><value>未录制到鼠标位移，请重试。</value></data>
   <data name="Cal_ManualRecord" xml:space="preserve"><value>手动录制初始值 (F4)</value></data>
@@ -49,6 +50,7 @@
   <data name="Cal_Sensitivity" xml:space="preserve"><value>游戏内腰射灵敏度</value></data>
   <data name="Cal_SensitivityHint" xml:space="preserve"><value>建议设为 1.00。</value></data>
   <data name="Cal_Sent" xml:space="preserve"><value>已发送 {0} count，用时 {1} 秒</value></data>
+  <data name="Cal_Settling" xml:space="preserve"><value>发送完成，正在等待视角静止。</value></data>
   <data name="Cal_StartTest" xml:space="preserve"><value>开始试转 (F6)</value></data>
   <data name="Cal_Step1" xml:space="preserve"><value>准备</value></data>
   <data name="Cal_Step2" xml:space="preserve"><value>试转微调</value></data>
@@ -140,6 +142,9 @@
   <data name="Hud_Step" xml:space="preserve"><value>步长 {0}</value></data>
   <data name="Hud_Waiting" xml:space="preserve"><value>等待确认</value></data>
   <data name="Hud_WaitingHint" xml:space="preserve"><value>请确认准星位置。</value></data>
+  <data name="Inject_CountMismatch" xml:space="preserve"><value>发送计数不一致：预期 {0}，实际 {1}。</value></data>
+  <data name="Inject_NoQpc" xml:space="preserve"><value>系统不支持高精度计时器，无法精确控制发送间隔。</value></data>
+  <data name="Inject_QpcFailed" xml:space="preserve"><value>读取高精度计时器失败。</value></data>
   <data name="Inject_Rejected" xml:space="preserve"><value>SendInput 未接受此次相对移动。可能被安全软件或反作弊拦截，可尝试以管理员身份运行。</value></data>
   <data name="Inject_StructSize" xml:space="preserve"><value>SendInput 结构大小异常，请使用 x64 版本。</value></data>
   <data name="Inject_TooMany" xml:space="preserve"><value>单次发送的 count 超出上限。</value></data>
@@ -191,13 +196,13 @@
   <data name="Search_Placeholder" xml:space="preserve"><value>搜索游戏、页面或命令</value></data>
   <data name="Settings_Advanced" xml:space="preserve"><value>高级</value></data>
   <data name="Settings_Appearance" xml:space="preserve"><value>外观</value></data>
-  <data name="Settings_Chunk" xml:space="preserve"><value>分块大小（count）</value></data>
-  <data name="Settings_ChunkDelay" xml:space="preserve"><value>块间间隔（ms）</value></data>
   <data name="Settings_CornerBottomLeft" xml:space="preserve"><value>左下</value></data>
   <data name="Settings_CornerBottomRight" xml:space="preserve"><value>右下</value></data>
   <data name="Settings_CornerTopLeft" xml:space="preserve"><value>左上</value></data>
   <data name="Settings_CornerTopRight" xml:space="preserve"><value>右上</value></data>
   <data name="Settings_Data" xml:space="preserve"><value>数据目录</value></data>
+  <data name="Settings_GameFps" xml:space="preserve"><value>游戏帧率</value></data>
+  <data name="Settings_GameFpsHint" xml:space="preserve"><value>试转按游戏帧率每帧发送固定 {0} count，使用 QPC 绝对节拍。请勿选择高于游戏实际帧率的值。</value></data>
   <data name="Settings_Hud" xml:space="preserve"><value>悬浮窗</value></data>
   <data name="Settings_HudAuto" xml:space="preserve"><value>主窗口失去焦点时显示</value></data>
   <data name="Settings_HudAutoHint" xml:space="preserve"><value>切换回 YawLab 时自动隐藏。F3 可切换。</value></data>
@@ -217,7 +222,7 @@
   <data name="Settings_RestartMessage" xml:space="preserve"><value>重新启动 YawLab 后生效。</value></data>
   <data name="Settings_RestartTitle" xml:space="preserve"><value>需要重新启动</value></data>
   <data name="Settings_Send" xml:space="preserve"><value>发送参数</value></data>
-  <data name="Settings_SendSummary" xml:space="preserve"><value>分块 {0} count · 间隔 {1} ms · 发送前 {2} ms / 后 {3} ms</value></data>
+  <data name="Settings_SendSummary" xml:space="preserve"><value>{0} fps · 每帧 {1} count · 帧间隔 {2} ms</value></data>
   <data name="Settings_Theme" xml:space="preserve"><value>应用主题</value></data>
   <data name="Settings_ThemeDark" xml:space="preserve"><value>深色</value></data>
   <data name="Settings_ThemeHint" xml:space="preserve"><value>选择应用的颜色模式。</value></data>

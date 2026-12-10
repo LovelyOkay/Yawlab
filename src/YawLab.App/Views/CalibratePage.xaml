@@ -67,6 +67,8 @@
                     </Grid>
                     <ui:InfoBar Margin="0,20,0,0" IsOpen="True" IsClosable="False" Severity="Informational"
                                 Title="{l:Tr Cal_ReadyTitle}" Message="{l:Tr Cal_ReadyMessage}" />
+                    <ui:InfoBar Margin="0,8,0,0" IsOpen="True" IsClosable="False" Severity="Warning"
+                                Message="{l:Tr Cal_LoadHint}" />
                     <ui:InfoBar Margin="0,8,0,0" IsClosable="False" Severity="Informational"
                                 IsOpen="{Binding IsRecording}" Title="{l:Tr Cal_RecordingTitle}" Message="{Binding RecordingText}" />
                     <ui:InfoBar Margin="0,8,0,0" IsClosable="False" Severity="Success"

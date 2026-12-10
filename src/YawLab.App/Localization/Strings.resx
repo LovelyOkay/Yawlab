@@ -20,6 +20,7 @@
   <data name="Cal_Increase" xml:space="preserve"><value>Increase +{0} (F7)</value></data>
   <data name="Cal_JudgeMessage" xml:space="preserve"><value>Press F7 if short or F8 if over. Each adjustment retries automatically; the step size halves when the direction reverses.</value></data>
   <data name="Cal_JudgeTitle" xml:space="preserve"><value>Confirm whether the crosshair returned to the reference point</value></data>
+  <data name="Cal_LoadHint" xml:space="preserve"><value>Before calibrating, close background programs with high load, such as browsers, screen recorders, downloads and antivirus scans. Occasional stutter cannot be fully eliminated; record at least 3 samples.</value></data>
   <data name="Cal_ManualApplied" xml:space="preserve"><value>Initial value set to {0} counts. Press F6 to start a trial.</value></data>
   <data name="Cal_ManualEmpty" xml:space="preserve"><value>No mouse movement was recorded. Try again.</value></data>
   <data name="Cal_ManualRecord" xml:space="preserve"><value>Record initial value manually (F4)</value></data>
@@ -49,6 +50,7 @@
   <data name="Cal_Sensitivity" xml:space="preserve"><value>In-game hip-fire sensitivity</value></data>
   <data name="Cal_SensitivityHint" xml:space="preserve"><value>A value of 1.00 is recommended.</value></data>
   <data name="Cal_Sent" xml:space="preserve"><value>Sent {0} counts in {1} s</value></data>
+  <data name="Cal_Settling" xml:space="preserve"><value>Sending complete. Waiting for the view to settle.</value></data>
   <data name="Cal_StartTest" xml:space="preserve"><value>Start trial (F6)</value></data>
   <data name="Cal_Step1" xml:space="preserve"><value>Preparation</value></data>
   <data name="Cal_Step2" xml:space="preserve"><value>Adjustment</value></data>
@@ -140,6 +142,9 @@ You can continue. Restart the app if the interface does not respond correctly.</
   <data name="Hud_Step" xml:space="preserve"><value>Step size {0}</value></data>
   <data name="Hud_Waiting" xml:space="preserve"><value>Awaiting confirmation</value></data>
   <data name="Hud_WaitingHint" xml:space="preserve"><value>Confirm the crosshair position.</value></data>
+  <data name="Inject_CountMismatch" xml:space="preserve"><value>Sent count mismatch: expected {0}, actual {1}.</value></data>
+  <data name="Inject_NoQpc" xml:space="preserve"><value>The system does not provide a high-resolution timer; send intervals cannot be controlled precisely.</value></data>
+  <data name="Inject_QpcFailed" xml:space="preserve"><value>Unable to read the high-resolution timer.</value></data>
   <data name="Inject_Rejected" xml:space="preserve"><value>SendInput rejected the movement. It may be blocked by security or anti-cheat software; try running as administrator.</value></data>
   <data name="Inject_StructSize" xml:space="preserve"><value>Unexpected SendInput structure size. Use the x64 build.</value></data>
   <data name="Inject_TooMany" xml:space="preserve"><value>The count for a single send exceeds the limit.</value></data>
@@ -191,13 +196,13 @@ You can continue. Restart the app if the interface does not respond correctly.</
   <data name="Search_Placeholder" xml:space="preserve"><value>Search games, pages or commands</value></data>
   <data name="Settings_Advanced" xml:space="preserve"><value>Advanced</value></data>
   <data name="Settings_Appearance" xml:space="preserve"><value>Appearance</value></data>
-  <data name="Settings_Chunk" xml:space="preserve"><value>Chunk size (counts)</value></data>
-  <data name="Settings_ChunkDelay" xml:space="preserve"><value>Interval between chunks (ms)</value></data>
   <data name="Settings_CornerBottomLeft" xml:space="preserve"><value>Bottom left</value></data>
   <data name="Settings_CornerBottomRight" xml:space="preserve"><value>Bottom right</value></data>
   <data name="Settings_CornerTopLeft" xml:space="preserve"><value>Top left</value></data>
   <data name="Settings_CornerTopRight" xml:space="preserve"><value>Top right</value></data>
   <data name="Settings_Data" xml:space="preserve"><value>Data folder</value></data>
+  <data name="Settings_GameFps" xml:space="preserve"><value>Game frame rate</value></data>
+  <data name="Settings_GameFpsHint" xml:space="preserve"><value>Trial rotations send a fixed {0} counts per game frame on an absolute QPC schedule. Do not select a rate higher than the actual in-game frame rate.</value></data>
   <data name="Settings_Hud" xml:space="preserve"><value>Overlay</value></data>
   <data name="Settings_HudAuto" xml:space="preserve"><value>Show when the main window loses focus</value></data>
   <data name="Settings_HudAutoHint" xml:space="preserve"><value>Hidden automatically when you return to YawLab. F3 toggles it.</value></data>
@@ -217,7 +222,7 @@ You can continue. Restart the app if the interface does not respond correctly.</
   <data name="Settings_RestartMessage" xml:space="preserve"><value>The new language takes effect after YawLab restarts.</value></data>
   <data name="Settings_RestartTitle" xml:space="preserve"><value>Restart required</value></data>
   <data name="Settings_Send" xml:space="preserve"><value>Input parameters</value></data>
-  <data name="Settings_SendSummary" xml:space="preserve"><value>Chunk {0} counts · interval {1} ms · before {2} ms / after {3} ms</value></data>
+  <data name="Settings_SendSummary" xml:space="preserve"><value>{0} fps · {1} counts per frame · frame interval {2} ms</value></data>
   <data name="Settings_Theme" xml:space="preserve"><value>App theme</value></data>
   <data name="Settings_ThemeDark" xml:space="preserve"><value>Dark</value></data>
   <data name="Settings_ThemeHint" xml:space="preserve"><value>Select the color mode of the app.</value></data>

@@ -67,13 +67,11 @@
                 </ui:CardExpander.Header>
                 <UniformGrid Columns="2">
                     <StackPanel Margin="0,0,8,12">
-                        <TextBlock Text="{l:Tr Settings_Chunk}" Margin="0,0,0,6" />
-                        <ui:NumberBox Value="{Binding ChunkCounts, UpdateSourceTrigger=PropertyChanged}" Minimum="1" Maximum="100000" MaxDecimalPlaces="0" />
+                        <TextBlock Text="{l:Tr Settings_GameFps}" Margin="0,0,0,6" />
+                        <ComboBox ItemsSource="{Binding FpsOptions}" SelectedIndex="{Binding GameFpsIndex}" />
                     </StackPanel>
-                    <StackPanel Margin="8,0,0,12">
-                        <TextBlock Text="{l:Tr Settings_ChunkDelay}" Margin="0,0,0,6" />
-                        <ui:NumberBox Value="{Binding InterChunkDelayMs, UpdateSourceTrigger=PropertyChanged}" Minimum="0" Maximum="1000" MaxDecimalPlaces="0" />
-                    </StackPanel>
+                    <ui:TextBlock Margin="8,0,0,12" FontTypography="Caption" TextWrapping="Wrap" VerticalAlignment="Center"
+                                  Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding GameFpsHint}" />
                     <StackPanel Margin="0,0,8,0">
                         <TextBlock Text="{l:Tr Settings_PreDelay}" Margin="0,0,0,6" />
                         <ui:NumberBox Value="{Binding PreDelayMs, UpdateSourceTrigger=PropertyChanged}" Minimum="0" Maximum="10000" MaxDecimalPlaces="0" />

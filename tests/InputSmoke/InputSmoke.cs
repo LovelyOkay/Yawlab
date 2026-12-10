@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using System.Diagnostics;
+using System.Linq;
 using System.Runtime.InteropServices;
 using System.Threading;
 using System.Threading.Tasks;
@@ -68,8 +70,12 @@ namespace YawLab.Tests
 
                     recorder.Start();
 
+                    // 200 counts at a constant 96/frame: 96/96/8. The full frames must all be
+                    // equal; only the last frame is allowed to be smaller.
+                    var sent = new List<long>();
+                    var progress = new Progress<InjectionProgress>(p => sent.Add(p.Sent));
                     Task<InjectionResult> sendTask = MouseInjector.SendAsync(
-                        200, 64, 1, null, CancellationToken.None);
+                        200, 96, 7, progress, CancellationToken.None);
 
                     var watch = Stopwatch.StartNew();
                     var frame = new DispatcherFrame();
@@ -97,12 +103,25 @@ namespace YawLab.Tests
 
                     InjectionResult result = sendTask.Result;
                     ManualCaptureResult captured = recorder.Stop();
+
+                    var frameSizes = new List<int>();
+                    long previous = 0;
+                    foreach (long current in sent)
+                    {
+                        frameSizes.Add((int)(current - previous));
+                        previous = current;
+                    }
+
                     Console.WriteLine("injected=" + result.Counts + " chunks=" + result.Chunks +
+                        " frames=" + string.Join("/", frameSizes) +
                         " rawCounts=" + captured.Counts + " rawEvents=" + recorder.RawEventCount +
                         " wmInput=" + wmInput +
                         " elapsedMs=" + result.Elapsed.TotalMilliseconds.ToString("0.0"));
 
-                    bool ok = result.Counts == 200 && result.Chunks == 4 && captured.Counts == 200;
+                    bool constantFullFrames = frameSizes.Count == 3 &&
+                        frameSizes[0] == 96 && frameSizes[1] == 96 && frameSizes[2] == 8;
+                    bool ok = result.Counts == 200 && result.Chunks == 3 &&
+                        captured.Counts == 200 && constantFullFrames;
                     Console.WriteLine(ok ? "PASS: SendInput -> Raw Input round-trip" : "FAIL: count mismatch");
                     return ok ? 0 : 1;
                 }

@@ -511,9 +511,16 @@ namespace YawLab.ViewModels
                 await Task.Delay(Math.Max(0, _settings.PreDelayMs), token);
                 var progress = new Progress<InjectionProgress>(p => SendProgress = Math.Round(p.Fraction * 100, 1));
                 var result = await MouseInjector.SendAsync(signed, _settings.ChunkCounts, _settings.InterChunkDelayMs, progress, token);
-                await Task.Delay(Math.Max(0, _settings.PostDelayMs), token);
+                // The last SendInput may still be queued in the game. Wait several frame intervals
+                // (never less than the configured delay) so the view is stationary before finishing.
+                int settleMs = Math.Max(Math.Max(0, _settings.PostDelayMs),
+                    Math.Max(3, 3 * Math.Max(0, _settings.InterChunkDelayMs)));
+                SendProgress = 99;
+                StatusText = L.Get("Cal_Settling");
+                await Task.Delay(settleMs, token);
                 SendProgress = 100;
-                StatusText = L.F("Cal_Sent", Num.Counts(result.Counts), result.Elapsed.TotalSeconds.ToString("0.00"));
+                double seconds = result.Elapsed.TotalSeconds + settleMs / 1000.0;
+                StatusText = L.F("Cal_Sent", Num.Counts(result.Counts), seconds.ToString("0.00"));
                 AddTrial(verify, turns);
             }
             catch (OperationCanceledException)

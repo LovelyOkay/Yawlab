@@ -154,6 +154,15 @@ namespace YawLab.Core
     public sealed class AppSettings
     {
         public const long DefaultCountsPerTurn = 5143;
+        public const int DefaultGameFps = 60;
+        public const int FrameChunkCounts = 16;
+
+        /// <summary>Rounded QPC interval for one rendered frame; never zero.</summary>
+        public static int FrameIntervalMs(int fps)
+        {
+            if (fps <= 0) fps = DefaultGameFps;
+            return Math.Max(1, (int)Math.Round(1000.0 / fps));
+        }
 
         public double Dpi { get; set; }
         public double MeasureSensitivity { get; set; }
@@ -175,6 +184,8 @@ namespace YawLab.Core
         /// <summary>Show the always-on-top in-game HUD when the game has focus.</summary>
         public bool HudEnabled { get; set; }
         public int ResultPrecision { get; set; }
+        /// <summary>Game refresh rate used to align one mouse batch per rendered frame.</summary>
+        public int GameFps { get; set; }
         public int ChunkCounts { get; set; }
         public int InterChunkDelayMs { get; set; }
         public int PreDelayMs { get; set; }
@@ -207,8 +218,12 @@ namespace YawLab.Core
             AdsMode = false;
             HudEnabled = true;
             ResultPrecision = 3;
-            ChunkCounts = 64;
-            InterChunkDelayMs = 1;
+            // One small, constant batch per rendered frame. 60 fps / 16 counts is intentionally
+            // below the game's consumption rate; slower cadence avoids the tail acceleration
+            // caused by a buffered input queue.
+            GameFps = DefaultGameFps;
+            ChunkCounts = FrameChunkCounts;
+            InterChunkDelayMs = 17;
             PreDelayMs = 120;
             PostDelayMs = 160;
             LastPresetName = string.Empty;
