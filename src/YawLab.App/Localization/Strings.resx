@@ -6,24 +6,30 @@
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <data name="Cal_ApplyManual" xml:space="preserve"><value>Use as initial value</value></data>
   <data name="Cal_AutoStep" xml:space="preserve"><value>Halve the step size when the direction reverses</value></data>
+  <data name="Cal_AutoStepOff" xml:space="preserve"><value>fixed step size</value></data>
+  <data name="Cal_AutoStepOn" xml:space="preserve"><value>halve the step when the direction reverses</value></data>
   <data name="Cal_Cancelled" xml:space="preserve"><value>Sending was cancelled.</value></data>
   <data name="Cal_CountsPer360" xml:space="preserve"><value>Counts per 360°</value></data>
-  <data name="Cal_Decrease" xml:space="preserve"><value>Decrease −{0} (F8)</value></data>
+  <data name="Cal_Decrease" xml:space="preserve"><value>▼ Decrease −{0} (F8)</value></data>
   <data name="Cal_DefaultGameName" xml:space="preserve"><value>Custom game</value></data>
   <data name="Cal_Direction" xml:space="preserve"><value>Direction</value></data>
   <data name="Cal_DirectionLeft" xml:space="preserve"><value>Left</value></data>
   <data name="Cal_DirectionRight" xml:space="preserve"><value>Right</value></data>
   <data name="Cal_Dpi" xml:space="preserve"><value>Mouse DPI</value></data>
   <data name="Cal_EquivalentsTitle" xml:space="preserve"><value>Hip-fire, {0} DPI, {1} cm/360</value></data>
+  <data name="Cal_FormulaCaption" xml:space="preserve"><value>Formula: yaw = 360 ÷ (counts × sensitivity); cm/360 = 2.54 × counts ÷ DPI</value></data>
   <data name="Cal_Game" xml:space="preserve"><value>Game</value></data>
   <data name="Cal_GameHint" xml:space="preserve"><value>Select a game from the library or enter a new name.</value></data>
-  <data name="Cal_Increase" xml:space="preserve"><value>Increase +{0} (F7)</value></data>
+  <data name="Cal_Increase" xml:space="preserve"><value>▲ Increase +{0} (F7)</value></data>
+  <data name="Cal_InitialStep" xml:space="preserve"><value>Initial step size</value></data>
   <data name="Cal_JudgeMessage" xml:space="preserve"><value>Press F7 if short or F8 if over. Each adjustment retries automatically; the step size halves when the direction reverses.</value></data>
   <data name="Cal_JudgeTitle" xml:space="preserve"><value>Confirm whether the crosshair returned to the reference point</value></data>
-  <data name="Cal_LoadHint" xml:space="preserve"><value>Before calibrating, close background programs with high load, such as browsers, screen recorders, downloads and antivirus scans. Occasional stutter cannot be fully eliminated; record at least 3 samples.</value></data>
+  <data name="Cal_LoadHint" xml:space="preserve"><value>Close browsers, screen recorders, downloads and antivirus scans before calibrating. Occasional stutter cannot be fully eliminated; record at least 3 samples.</value></data>
+  <data name="Cal_LoadHintTitle" xml:space="preserve"><value>Close high-load background programs</value></data>
   <data name="Cal_ManualApplied" xml:space="preserve"><value>Initial value set to {0} counts. Press F6 to start a trial.</value></data>
   <data name="Cal_ManualEmpty" xml:space="preserve"><value>No mouse movement was recorded. Try again.</value></data>
   <data name="Cal_ManualRecord" xml:space="preserve"><value>Record initial value manually (F4)</value></data>
+  <data name="Cal_ManualRecordShort" xml:space="preserve"><value>Record manually (F4)</value></data>
   <data name="Cal_ManualResult" xml:space="preserve"><value>{0} counts recorded in {1} s.</value></data>
   <data name="Cal_ManualResultTitle" xml:space="preserve"><value>Recording complete</value></data>
   <data name="Cal_NoGame" xml:space="preserve"><value>No game window was detected. Sending was cancelled.</value></data>
@@ -31,14 +37,14 @@
   <data name="Cal_OldSamples" xml:space="preserve"><value>{0} samples from an earlier calibration are stored. Clear them before calibrating another game.</value></data>
   <data name="Cal_OldSamplesTitle" xml:space="preserve"><value>Earlier samples</value></data>
   <data name="Cal_OverLimit" xml:space="preserve"><value>The total exceeds the safety limit of {0} counts.</value></data>
-  <data name="Cal_Parameters" xml:space="preserve"><value>Measurement parameters</value></data>
-  <data name="Cal_ParametersSummary" xml:space="preserve"><value>{0} DPI · sensitivity {1} · {2}</value></data>
+  <data name="Cal_Parameters" xml:space="preserve"><value>Direction and step size</value></data>
+  <data name="Cal_ParametersSummary" xml:space="preserve"><value>{0} · initial step {1} · {2} · send rate {3} fps (change in Settings)</value></data>
   <data name="Cal_Preparing" xml:space="preserve"><value>Preparing to send</value></data>
   <data name="Cal_PresetNameFormat" xml:space="preserve"><value>{0} · hip-fire</value></data>
   <data name="Cal_PresetNote" xml:space="preserve"><value>{0} samples · σ {1} · {2} DPI</value></data>
   <data name="Cal_ReadyMessage" xml:space="preserve"><value>Press F6 to start a trial rotation. Do not move the mouse during the trial, and check whether the crosshair returns to the reference point.</value></data>
   <data name="Cal_ReadyTitle" xml:space="preserve"><value>Switch to the game when ready</value></data>
-  <data name="Cal_RecordSample" xml:space="preserve"><value>Record sample</value></data>
+  <data name="Cal_RecordSample" xml:space="preserve"><value>Returned to reference point, record sample</value></data>
   <data name="Cal_Recording" xml:space="preserve"><value>{0} counts · {1} s. Rotate once, return to the reference point, then press F4.</value></data>
   <data name="Cal_RecordingCancelled" xml:space="preserve"><value>Recording cancelled.</value></data>
   <data name="Cal_RecordingTitle" xml:space="preserve"><value>Recording</value></data>
@@ -47,6 +53,7 @@
   <data name="Cal_Retry" xml:space="preserve"><value>Retry (F6)</value></data>
   <data name="Cal_SampleRecorded" xml:space="preserve"><value>Sample recorded: yaw {0}, cm/360 {1}</value></data>
   <data name="Cal_SendFailed" xml:space="preserve"><value>Sending failed: {0}</value></data>
+  <data name="Cal_SendRateHint" xml:space="preserve"><value>The send rate follows Settings &gt; Mouse and input.</value></data>
   <data name="Cal_Sending" xml:space="preserve"><value>Sending {0} counts</value></data>
   <data name="Cal_Sensitivity" xml:space="preserve"><value>In-game hip-fire sensitivity</value></data>
   <data name="Cal_SensitivityHint" xml:space="preserve"><value>A value of 1.00 is recommended.</value></data>
@@ -63,6 +70,7 @@
   <data name="Cal_StopRecording" xml:space="preserve"><value>Stop recording (F4)</value></data>
   <data name="Cal_Trials" xml:space="preserve"><value>Trial history</value></data>
   <data name="Cal_Verify" xml:space="preserve"><value>Verify rotations (F9)</value></data>
+  <data name="Cal_VerifyN" xml:space="preserve"><value>Verify {0} rotations (F9)</value></data>
   <data name="Cal_VerifyTurns" xml:space="preserve"><value>Verification rotations</value></data>
   <data name="Cal_WaitGame" xml:space="preserve"><value>Switch to the game window. Sending starts in {0} s.</value></data>
   <data name="Check_AccelOff" xml:space="preserve"><value>Mouse acceleration is disabled</value></data>
@@ -120,8 +128,10 @@
   <data name="Convert_Hip" xml:space="preserve"><value>Hip-fire</value></data>
   <data name="Convert_HipSens" xml:space="preserve"><value>Hip-fire sensitivity</value></data>
   <data name="Convert_Invalid" xml:space="preserve"><value>Enter a valid sensitivity and DPI.</value></data>
-  <data name="Convert_Match" xml:space="preserve"><value>cm/360 matches ({0} cm)</value></data>
+  <data name="Convert_Match" xml:space="preserve"><value>cm/360 matches: {0} cm</value></data>
+  <data name="Convert_MatchMessage" xml:space="preserve"><value>Both sides need the same mouse distance for a 360° turn.</value></data>
   <data name="Convert_Mismatch" xml:space="preserve"><value>cm/360 differs by {0} cm</value></data>
+  <data name="Convert_MismatchMessage" xml:space="preserve"><value>Check the DPI and ADS multiplier on both sides.</value></data>
   <data name="Convert_ResultAds" xml:space="preserve"><value>{0} ADS sensitivity</value></data>
   <data name="Convert_ResultHip" xml:space="preserve"><value>{0} hip-fire sensitivity</value></data>
   <data name="Convert_Source" xml:space="preserve"><value>Source game</value></data>
@@ -199,11 +209,13 @@ You can continue. Restart the app if the interface does not respond correctly.</
   <data name="Samples_Clear" xml:space="preserve"><value>Clear samples</value></data>
   <data name="Samples_ClearMessage" xml:space="preserve"><value>{0} samples will be deleted. The current count and saved presets are not affected.</value></data>
   <data name="Samples_ClearTitle" xml:space="preserve"><value>Clear all samples?</value></data>
+  <data name="Samples_Count" xml:space="preserve"><value>Samples</value></data>
   <data name="Samples_MeanCm" xml:space="preserve"><value>Mean cm/360</value></data>
   <data name="Samples_MeanYaw" xml:space="preserve"><value>Mean yaw (°/count)</value></data>
-  <data name="Samples_NewRound" xml:space="preserve"><value>New round (F10)</value></data>
-  <data name="Samples_Next" xml:space="preserve"><value>Next: save</value></data>
+  <data name="Samples_NewRound" xml:space="preserve"><value>Continue measuring (F10)</value></data>
+  <data name="Samples_Next" xml:space="preserve"><value>Next: save as preset</value></data>
   <data name="Samples_Sigma" xml:space="preserve"><value>σ counts</value></data>
+  <data name="Samples_Title" xml:space="preserve"><value>Samples</value></data>
   <data name="Save_Ads" xml:space="preserve"><value>ADS multiplier (optional)</value></data>
   <data name="Save_AdsRange" xml:space="preserve"><value>The ADS multiplier must be greater than 0 and at most 100.</value></data>
   <data name="Save_AndConvert" xml:space="preserve"><value>Save and convert</value></data>
@@ -220,6 +232,8 @@ You can continue. Restart the app if the interface does not respond correctly.</
   <data name="Save_Yaw" xml:space="preserve"><value>yaw (°/count)</value></data>
   <data name="Save_YawRange" xml:space="preserve"><value>yaw must be greater than 0 and at most 10 °/count.</value></data>
   <data name="Search_Placeholder" xml:space="preserve"><value>Search games, pages or commands</value></data>
+  <data name="Settings_About" xml:space="preserve"><value>About</value></data>
+  <data name="Settings_AboutHint" xml:space="preserve"><value>runs locally; does not read game memory or inject into processes</value></data>
   <data name="Settings_Advanced" xml:space="preserve"><value>Advanced</value></data>
   <data name="Settings_Appearance" xml:space="preserve"><value>Appearance</value></data>
   <data name="Settings_CornerBottomLeft" xml:space="preserve"><value>Bottom left</value></data>
@@ -227,8 +241,11 @@ You can continue. Restart the app if the interface does not respond correctly.</
   <data name="Settings_CornerTopLeft" xml:space="preserve"><value>Top left</value></data>
   <data name="Settings_CornerTopRight" xml:space="preserve"><value>Top right</value></data>
   <data name="Settings_Data" xml:space="preserve"><value>Data folder</value></data>
-  <data name="Settings_GameFps" xml:space="preserve"><value>Game frame rate</value></data>
-  <data name="Settings_GameFpsHint" xml:space="preserve"><value>Trial rotations send a fixed {0} counts per game frame on an absolute QPC schedule. Do not select a rate higher than the actual in-game frame rate.</value></data>
+  <data name="Settings_DataSection" xml:space="preserve"><value>Data</value></data>
+  <data name="Settings_Delays" xml:space="preserve"><value>Wait before and after sending</value></data>
+  <data name="Settings_DelaysHint" xml:space="preserve"><value>Time to switch to the game before a trial, and to settle after it.</value></data>
+  <data name="Settings_GameFps" xml:space="preserve"><value>Send rate</value></data>
+  <data name="Settings_GameFpsHint" xml:space="preserve"><value>Trial rotations send a fixed {0} counts per game frame. Do not select a rate higher than the actual in-game frame rate.</value></data>
   <data name="Settings_Hotkeys" xml:space="preserve"><value>Hotkeys</value></data>
   <data name="Settings_HotkeysHint" xml:space="preserve"><value>Global hotkeys; they also work while the game is in the foreground.</value></data>
   <data name="Settings_Hud" xml:space="preserve"><value>Overlay</value></data>
@@ -236,11 +253,12 @@ You can continue. Restart the app if the interface does not respond correctly.</
   <data name="Settings_HudAutoHint" xml:space="preserve"><value>Hidden automatically when you return to YawLab. F3 toggles it.</value></data>
   <data name="Settings_HudPosition" xml:space="preserve"><value>Position</value></data>
   <data name="Settings_HudPositionHint" xml:space="preserve"><value>Corner of the primary display</value></data>
-  <data name="Settings_Language" xml:space="preserve"><value>Language</value></data>
+  <data name="Settings_Language" xml:space="preserve"><value>Language / 语言</value></data>
   <data name="Settings_LanguageHint" xml:space="preserve"><value>Matches the Windows display language by default.</value></data>
   <data name="Settings_LanguageSystem" xml:space="preserve"><value>Use system setting</value></data>
   <data name="Settings_Mouse" xml:space="preserve"><value>Mouse and input</value></data>
-  <data name="Settings_MouseHint" xml:space="preserve"><value>Synthetic input uses relative SendInput movement. Disable "Enhance pointer precision" and run games in borderless windowed mode.</value></data>
+  <data name="Settings_MouseHint" xml:space="preserve"><value>Disable "Enhance pointer precision" and run games in borderless windowed mode.</value></data>
+  <data name="Settings_MouseSettings" xml:space="preserve"><value>Mouse settings</value></data>
   <data name="Settings_NotPortable" xml:space="preserve"><value></value></data>
   <data name="Settings_Open" xml:space="preserve"><value>Open</value></data>
   <data name="Settings_OpenMouseSettings" xml:space="preserve"><value>Open Windows mouse settings</value></data>
@@ -276,10 +294,10 @@ You can continue. Restart the app if the interface does not respond correctly.</
   <data name="Store_SamplesCorrupt" xml:space="preserve"><value>The samples file is damaged and was ignored: {0}</value></data>
   <data name="Store_SettingsCorrupt" xml:space="preserve"><value>The settings file is damaged; defaults are used: {0}</value></data>
   <data name="Trial_Current" xml:space="preserve"><value>Current</value></data>
-  <data name="Trial_Over" xml:space="preserve"><value>Over</value></data>
+  <data name="Trial_Over" xml:space="preserve"><value>▼ Over</value></data>
   <data name="Trial_Recorded" xml:space="preserve"><value>Recorded</value></data>
   <data name="Trial_Start" xml:space="preserve"><value>Start</value></data>
   <data name="Trial_StepHalved" xml:space="preserve"><value>, step halved</value></data>
-  <data name="Trial_Under" xml:space="preserve"><value>Under</value></data>
+  <data name="Trial_Under" xml:space="preserve"><value>▲ Under</value></data>
   <data name="Trial_Verify" xml:space="preserve"><value>Verification ×{0}</value></data>
 </root>

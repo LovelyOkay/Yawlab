@@ -32,6 +32,9 @@ namespace YawLab.ViewModels
         }
 
         public string SourceText { get { return SourceLabel(Preset); } }
+
+        /// <summary>Source label with a symbol, so the source is not told apart by colour alone.</summary>
+        public string SourceBadge { get { return SourceSymbol(Preset) + " " + SourceText; } }
         public string HipYawText { get { return Preset.HipYawText; } }
         public string AdsYawText { get { return Preset.AdsYawText; } }
 
@@ -76,6 +79,18 @@ namespace YawLab.ViewModels
                 case "pending": return L.Get("Source_Pending");
                 case "measured": return L.Get("Source_Measured");
                 default: return L.Get("Source_Unknown");
+            }
+        }
+
+        public static string SourceSymbol(GamePreset preset)
+        {
+            switch ((preset.Source ?? string.Empty).ToLowerInvariant())
+            {
+                case "verified": return "\u2713";   // ✓
+                case "community": return "\u2248";  // ≈
+                case "pending": return "?";
+                case "measured": return "\u2605";   // ★
+                default: return "\u2013";           // –
             }
         }
 

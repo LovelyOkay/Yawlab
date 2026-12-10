@@ -61,6 +61,7 @@ namespace YawLab.ViewModels
         [ObservableProperty] private string _sourceCmText;
         [ObservableProperty] private string _targetCmText;
         [ObservableProperty] private string _matchText;
+        [ObservableProperty] private string _matchMessage;
         [ObservableProperty] private InfoBarSeverity _matchSeverity;
         [ObservableProperty] private string _formulaText;
         [ObservableProperty] private string _sourceYawText;
@@ -154,6 +155,7 @@ namespace YawLab.ViewModels
                 FormulaYaw = FormulaCm = FormulaConvert = FormulaCheck = string.Empty;
                 MatchSeverity = InfoBarSeverity.Warning;
                 MatchText = L.Get("Convert_Invalid");
+                MatchMessage = string.Empty;
                 FormulaText = L.Get("Convert_Formula");
                 CopyCommand.NotifyCanExecuteChanged();
                 return;
@@ -166,6 +168,7 @@ namespace YawLab.ViewModels
             MatchText = result.CmMatches
                 ? L.F("Convert_Match", Num.F(result.SourceCm360, 2))
                 : L.F("Convert_Mismatch", Num.F(result.DeltaCm, 3));
+            MatchMessage = L.Get(result.CmMatches ? "Convert_MatchMessage" : "Convert_MismatchMessage");
             double delta = Math.Abs(result.DeltaCm) < 0.0005 ? 0.0 : result.DeltaCm;
             SourceYawText = Num.F(result.SourceYaw, 6);
             TargetYawText = Num.F(result.TargetYaw, 6);

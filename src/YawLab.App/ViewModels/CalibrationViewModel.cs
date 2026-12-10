@@ -24,7 +24,13 @@ namespace YawLab.ViewModels
         public long Counts { get; set; }
         public string CountsText { get { return Num.Counts(Counts); } }
         public string ChangeText { get; set; }
-        public bool IsOver { get; set; }
+        private bool _isOver;
+
+        public bool IsOver
+        {
+            get { return _isOver; }
+            set { SetProperty(ref _isOver, value); }
+        }
 
         public string Result
         {
@@ -172,6 +178,7 @@ namespace YawLab.ViewModels
         {
             _state.AutoStep = value;
             _settings.AutoStep = value;
+            OnPropertyChanged(nameof(ParametersText));
             _host.ScheduleSave();
         }
 
@@ -185,6 +192,7 @@ namespace YawLab.ViewModels
         partial void OnVerifyTurnsChanged(double? value)
         {
             if (value.HasValue) _settings.VerifyTurns = Math.Max(2, Math.Min(20, (int)Math.Round(value.Value)));
+            OnPropertyChanged(nameof(VerifyText));
             _host.ScheduleSave();
         }
 
@@ -321,15 +329,33 @@ namespace YawLab.ViewModels
         private bool _isRecording;
 
         [ObservableProperty] private double _sendProgress;
+        [ObservableProperty] private string _sampleCountText = "0";
         [ObservableProperty] private string _statusText;
 
+        /// <summary>Header summary of the "direction and step" expander in step 1.</summary>
         public string ParametersText
         {
             get
             {
-                return L.F("Cal_ParametersSummary", Num.F(DpiValue, 0), NumberText.FormatSetting(SensValue),
-                    L.Get(DirectionRight ? "Cal_DirectionRight" : "Cal_DirectionLeft"));
+                return L.F("Cal_ParametersSummary",
+                    L.Get(DirectionRight ? "Cal_DirectionRight" : "Cal_DirectionLeft"),
+                    Num.Counts(_state.Step),
+                    L.Get(AutoStep ? "Cal_AutoStepOn" : "Cal_AutoStepOff"),
+                    _settings.GameFps);
             }
+        }
+
+        /// <summary>Label of the verification button, e.g. "Verify 5 rotations (F9)".</summary>
+        public string VerifyText
+        {
+            get { return L.F("Cal_VerifyN", Math.Max(2, Math.Min(20, _settings.VerifyTurns))); }
+        }
+
+        /// <summary>Re-reads values that can be changed on other pages (send rate).</summary>
+        public void RefreshSummaries()
+        {
+            OnPropertyChanged(nameof(ParametersText));
+            OnPropertyChanged(nameof(VerifyText));
         }
 
         private void RefreshMeasurement()
@@ -632,9 +658,16 @@ namespace YawLab.ViewModels
             get { return L.Get(IsRecording ? "Cal_StopRecording" : "Cal_ManualRecord"); }
         }
 
+        /// <summary>Shorter label for the secondary button row of step 2.</summary>
+        public string RecordShortButtonText
+        {
+            get { return L.Get(IsRecording ? "Cal_StopRecording" : "Cal_ManualRecordShort"); }
+        }
+
         partial void OnIsRecordingChanged(bool value)
         {
             OnPropertyChanged(nameof(RecordButtonText));
+            OnPropertyChanged(nameof(RecordShortButtonText));
         }
 
         private bool CanToggleRecording() { return !IsBusy; }
@@ -765,6 +798,7 @@ namespace YawLab.ViewModels
             foreach (var sample in _samples.OrderBy(s => s.Timestamp)) Samples.Add(new SampleRow(index++, sample));
             var stats = SensitivityMath.ComputeStatistics(_samples);
             HasSamples = _samples.Count > 0;
+            SampleCountText = _samples.Count.ToString(System.Globalization.CultureInfo.CurrentCulture);
             MeanYawText = HasSamples ? Num.F(stats.MeanYaw, 6) : "—";
             MeanCmText = HasSamples ? Num.F(stats.MeanCm360, 2) : "—";
             SigmaText = _samples.Count > 1 ? Num.F(stats.StdDevCounts, 2) : "—";

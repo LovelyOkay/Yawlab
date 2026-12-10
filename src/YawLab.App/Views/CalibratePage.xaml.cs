@@ -9,6 +9,7 @@ namespace YawLab.Views
         {
             DataContext = viewModel;
             InitializeComponent();
+            Loaded += (sender, e) => viewModel.RefreshSummaries();
         }
     }
 }

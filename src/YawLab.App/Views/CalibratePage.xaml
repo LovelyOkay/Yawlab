@@ -67,10 +67,46 @@
                                           Text="{l:Tr Cal_SensitivityHint}" />
                         </StackPanel>
                     </Grid>
-                    <ui:InfoBar Margin="0,20,0,0" IsOpen="True" IsClosable="False" Severity="Informational"
+                    <ui:CardExpander Margin="0,20,0,0">
+                        <ui:CardExpander.Header>
+                            <StackPanel>
+                                <TextBlock Text="{l:Tr Cal_Parameters}" />
+                                <ui:TextBlock FontTypography="Caption" Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                              TextWrapping="Wrap" Text="{Binding ParametersText}" />
+                            </StackPanel>
+                        </ui:CardExpander.Header>
+                        <StackPanel>
+                            <TextBlock Text="{l:Tr Cal_Direction}" Margin="0,0,0,6" />
+                            <StackPanel Orientation="Horizontal">
+                                <RadioButton Content="{l:Tr Cal_DirectionRight}" IsChecked="{Binding DirectionRight}" GroupName="Direction" />
+                                <RadioButton Content="{l:Tr Cal_DirectionLeft}" GroupName="Direction" Margin="16,0,0,0" />
+                            </StackPanel>
+                            <Grid Margin="0,12,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="16" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock Text="{l:Tr Cal_InitialStep}" Margin="0,0,0,6" />
+                                    <ui:NumberBox Value="{Binding StepSizeValue, UpdateSourceTrigger=PropertyChanged}"
+                                                  Minimum="1" Maximum="100000" MaxDecimalPlaces="0" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="2">
+                                    <TextBlock Text="{l:Tr Cal_VerifyTurns}" Margin="0,0,0,6" />
+                                    <ui:NumberBox Value="{Binding VerifyTurns, UpdateSourceTrigger=PropertyChanged}"
+                                                  Minimum="2" Maximum="20" MaxDecimalPlaces="0" />
+                                </StackPanel>
+                            </Grid>
+                            <CheckBox Content="{l:Tr Cal_AutoStep}" IsChecked="{Binding AutoStep}" Margin="0,12,0,0" />
+                            <ui:TextBlock FontTypography="Caption" Margin="0,8,0,0" TextWrapping="Wrap"
+                                          Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{l:Tr Cal_SendRateHint}" />
+                        </StackPanel>
+                    </ui:CardExpander>
+                    <ui:InfoBar Margin="0,12,0,0" IsOpen="True" IsClosable="False" Severity="Informational"
                                 Title="{l:Tr Cal_ReadyTitle}" Message="{l:Tr Cal_ReadyMessage}" />
                     <ui:InfoBar Margin="0,8,0,0" IsOpen="True" IsClosable="False" Severity="Warning"
-                                Message="{l:Tr Cal_LoadHint}" />
+                                Title="{l:Tr Cal_LoadHintTitle}" Message="{l:Tr Cal_LoadHint}" />
                     <ui:InfoBar Margin="0,8,0,0" IsClosable="False" Severity="Informational"
                                 IsOpen="{Binding IsRecording}" Title="{l:Tr Cal_RecordingTitle}" Message="{Binding RecordingText}" />
                     <ui:InfoBar Margin="0,8,0,0" IsClosable="False" Severity="Success"
@@ -116,10 +152,10 @@
                                       Text="{l:Tr Cal_CountsPer360}" />
                         <ui:TextBlock FontTypography="Display" FontFamily="{StaticResource MonoFont}" Text="{Binding CountsText}" />
                         <WrapPanel Margin="0,4,0,0">
-                            <TextBlock Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,0,32,0">
+                            <TextBlock VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,0,32,0">
                                 <Run Text="yaw" /> <Run FontFamily="{StaticResource MonoFont}" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{Binding YawText, Mode=OneWay}" /> <Run Text="°/count" />
                             </TextBlock>
-                            <TextBlock Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,0,32,0">
+                            <TextBlock VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,0,32,0">
                                 <Run Text="cm/360" /> <Run FontFamily="{StaticResource MonoFont}" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{Binding CmText, Mode=OneWay}" />
                             </TextBlock>
                             <StackPanel Orientation="Horizontal">
@@ -128,15 +164,23 @@
                                               Minimum="1" Maximum="100000" MaxDecimalPlaces="0" SpinButtonPlacementMode="Inline" />
                             </StackPanel>
                         </WrapPanel>
+                        <ProgressBar Margin="0,16,0,0" Minimum="0" Maximum="100" Value="{Binding SendProgress, Mode=OneWay}"
+                                     Visibility="{Binding IsBusy, Converter={StaticResource BoolToVisibility}}" />
+                        <ui:TextBlock FontTypography="Caption" Margin="0,8,0,0" TextWrapping="Wrap"
+                                      Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding StatusText}" />
                     </StackPanel>
                 </ui:Card>
 
-                <ProgressBar Margin="0,12,0,0" Minimum="0" Maximum="100" Value="{Binding SendProgress, Mode=OneWay}"
-                             Visibility="{Binding IsBusy, Converter={StaticResource BoolToVisibility}}" />
-                <ui:TextBlock FontTypography="Caption" Margin="0,8,0,0"
-                              Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding StatusText}" />
+                <ui:InfoBar Margin="0,16,0,0" IsOpen="True" IsClosable="False" Severity="Warning"
+                            Title="{l:Tr Cal_JudgeTitle}" Message="{l:Tr Cal_JudgeMessage}" />
+                <ui:InfoBar Margin="0,8,0,0" IsClosable="False" Severity="Informational"
+                            IsOpen="{Binding IsRecording}" Title="{l:Tr Cal_RecordingTitle}" Message="{Binding RecordingText}" />
+                <ui:InfoBar Margin="0,8,0,0" IsClosable="False" Severity="Success"
+                            IsOpen="{Binding HasManualResult}" Title="{l:Tr Cal_ManualResultTitle}" Message="{Binding RecordingText}">
+                    <ui:Button Content="{l:Tr Cal_ApplyManual}" Command="{Binding ApplyManualCommand}" />
+                </ui:InfoBar>
 
-                <Grid Margin="0,12,0,0">
+                <Grid Margin="0,16,0,0">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*" />
                         <ColumnDefinition Width="8" />
@@ -151,54 +195,22 @@
                     <ui:Button Grid.Column="4" HorizontalAlignment="Stretch" Padding="12,10"
                                Content="{Binding DecreaseText}" Command="{Binding DecreaseCommand}" />
                 </Grid>
-                <WrapPanel Margin="0,8,0,0">
+                <DockPanel Margin="0,8,0,0" LastChildFill="False">
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                        <ui:Button Appearance="Transparent" Margin="0,0,8,0" Content="{l:Tr Common_Cancel}" Command="{Binding CancelRecordingCommand}"
+                                   Visibility="{Binding IsRecording, Converter={StaticResource BoolToVisibility}}" />
+                        <ui:Button Content="{Binding RecordShortButtonText}" Command="{Binding ToggleRecordingCommand}" />
+                    </StackPanel>
                     <ui:Button Margin="0,0,8,0" Content="{l:Tr Cal_Retry}" Command="{Binding TestCommand}" />
-                    <ui:Button Margin="0,0,8,0" Content="{l:Tr Cal_Verify}" Command="{Binding VerifyCommand}" />
+                    <ui:Button Margin="0,0,8,0" Content="{Binding VerifyText}" Command="{Binding VerifyCommand}" />
                     <ui:Button Margin="0,0,8,0" Content="{l:Tr Cal_Reset}" Command="{Binding ResetCommand}" />
-                    <ui:Button Margin="0,0,8,0" Content="{Binding RecordButtonText}" Command="{Binding ToggleRecordingCommand}" />
-                    <ui:Button Margin="0,0,8,0" Appearance="Transparent" Content="{l:Tr Common_Cancel}" Command="{Binding CancelRecordingCommand}"
-                               Visibility="{Binding IsRecording, Converter={StaticResource BoolToVisibility}}" />
                     <ui:Button Appearance="Transparent" Content="{l:Tr Common_Back}" Command="{Binding BackCommand}" />
-                </WrapPanel>
-                <ui:InfoBar Margin="0,16,0,0" IsOpen="True" IsClosable="False" Severity="Warning"
-                            Title="{l:Tr Cal_JudgeTitle}" Message="{l:Tr Cal_JudgeMessage}" />
-                <ui:InfoBar Margin="0,8,0,0" IsClosable="False" Severity="Informational"
-                            IsOpen="{Binding IsRecording}" Title="{l:Tr Cal_RecordingTitle}" Message="{Binding RecordingText}" />
-                <ui:InfoBar Margin="0,8,0,0" IsClosable="False" Severity="Success"
-                            IsOpen="{Binding HasManualResult}" Title="{l:Tr Cal_ManualResultTitle}" Message="{Binding RecordingText}">
-                    <ui:Button Content="{l:Tr Cal_ApplyManual}" Command="{Binding ApplyManualCommand}" />
-                </ui:InfoBar>
+                </DockPanel>
             </StackPanel>
 
             <DockPanel Grid.Column="2">
-                <ui:CardExpander DockPanel.Dock="Bottom" Margin="0,12,0,0">
-                    <ui:CardExpander.Icon>
-                        <ui:SymbolIcon Symbol="Options24" />
-                    </ui:CardExpander.Icon>
-                    <ui:CardExpander.Header>
-                        <StackPanel>
-                            <TextBlock Text="{l:Tr Cal_Parameters}" />
-                            <ui:TextBlock FontTypography="Caption" Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                                          Text="{Binding ParametersText}" />
-                        </StackPanel>
-                    </ui:CardExpander.Header>
-                    <StackPanel>
-                        <TextBlock Text="{l:Tr Cal_Dpi}" Margin="0,0,0,6" />
-                        <ui:NumberBox Value="{Binding Dpi, UpdateSourceTrigger=PropertyChanged}" Minimum="1" Maximum="100000" MaxDecimalPlaces="0" />
-                        <TextBlock Text="{l:Tr Cal_Sensitivity}" Margin="0,12,0,6" />
-                        <ui:NumberBox Value="{Binding MeasureSensitivity, UpdateSourceTrigger=PropertyChanged}" Minimum="0.0001" MaxDecimalPlaces="4" />
-                        <TextBlock Text="{l:Tr Cal_Direction}" Margin="0,12,0,6" />
-                        <StackPanel Orientation="Horizontal">
-                            <RadioButton Content="{l:Tr Cal_DirectionRight}" IsChecked="{Binding DirectionRight}" GroupName="Direction" />
-                            <RadioButton Content="{l:Tr Cal_DirectionLeft}" GroupName="Direction" Margin="16,0,0,0" />
-                        </StackPanel>
-                        <CheckBox Content="{l:Tr Cal_AutoStep}" IsChecked="{Binding AutoStep}" Margin="0,12,0,0" />
-                        <TextBlock Text="{l:Tr Cal_VerifyTurns}" Margin="0,12,0,6" />
-                        <ui:NumberBox Value="{Binding VerifyTurns, UpdateSourceTrigger=PropertyChanged}" Minimum="2" Maximum="20" MaxDecimalPlaces="0" />
-                        <ui:TextBlock FontTypography="Caption" Margin="0,12,0,0" FontFamily="{StaticResource MonoFont}"
-                                      Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding FormulaText}" />
-                    </StackPanel>
-                </ui:CardExpander>
+                <ui:TextBlock DockPanel.Dock="Bottom" FontTypography="Caption" Margin="0,12,0,0" TextWrapping="Wrap"
+                              Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{l:Tr Cal_FormulaCaption}" />
                 <ui:TextBlock DockPanel.Dock="Top" FontTypography="BodyStrong" Text="{l:Tr Cal_Trials}" Margin="0,0,0,12" />
                 <DataGrid ItemsSource="{Binding Trials}" AutoGenerateColumns="False" IsReadOnly="True"
                           HeadersVisibility="Column" CanUserSortColumns="False" CanUserResizeRows="False"
@@ -207,7 +219,17 @@
                         <DataGridTextColumn Header="#" Binding="{Binding Index}" Width="48" />
                         <DataGridTextColumn Header="{l:Tr Col_Counts}" Binding="{Binding CountsText}" Width="*" />
                         <DataGridTextColumn Header="{l:Tr Col_Adjustment}" Binding="{Binding ChangeText}" Width="*" />
-                        <DataGridTextColumn Header="{l:Tr Col_Result}" Binding="{Binding Result}" Width="1.6*" />
+                        <DataGridTextColumn Header="{l:Tr Col_Result}" Binding="{Binding Result}" Width="1.6*">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsOver}" Value="True">
+                                            <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCriticalBrush}" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
                     </DataGrid.Columns>
                 </DataGrid>
             </DockPanel>
@@ -219,8 +241,14 @@
             <StackPanel DockPanel.Dock="Top">
                 <ui:InfoBar IsOpen="True" IsClosable="False" Severity="{Binding StabilitySeverity}"
                             Title="{Binding StabilityTitle}" Message="{Binding StabilityMessage}" />
-                <UniformGrid Columns="3" Margin="0,12,0,0">
+                <UniformGrid Columns="4" Margin="0,12,0,0">
                     <ui:Card Margin="0,0,6,0">
+                        <StackPanel>
+                            <ui:TextBlock FontTypography="Caption" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{l:Tr Samples_Count}" />
+                            <ui:TextBlock FontTypography="Subtitle" FontFamily="{StaticResource MonoFont}" Text="{Binding SampleCountText}" />
+                        </StackPanel>
+                    </ui:Card>
+                    <ui:Card Margin="6,0">
                         <StackPanel>
                             <ui:TextBlock FontTypography="Caption" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{l:Tr Samples_MeanYaw}" />
                             <ui:TextBlock FontTypography="Subtitle" FontFamily="{StaticResource MonoFont}" Text="{Binding MeanYawText}" />
@@ -239,13 +267,16 @@
                         </StackPanel>
                     </ui:Card>
                 </UniformGrid>
+                <DockPanel Margin="0,20,0,0" LastChildFill="False">
+                    <ui:Button DockPanel.Dock="Right" Content="{l:Tr Samples_Clear}" Command="{Binding ClearSamplesCommand}" />
+                    <ui:TextBlock VerticalAlignment="Center" FontTypography="BodyStrong" Text="{l:Tr Samples_Title}" />
+                </DockPanel>
             </StackPanel>
             <WrapPanel DockPanel.Dock="Bottom" Margin="0,16,0,0">
                 <ui:Button Appearance="Primary" Padding="20,8" Margin="0,0,8,0" Content="{l:Tr Samples_Next}"
                            Command="{Binding GoToSaveCommand}" IsEnabled="{Binding HasSamples}" />
                 <ui:Button Padding="16,8" Margin="0,0,8,0" Content="{l:Tr Samples_NewRound}" Command="{Binding ResetCommand}" />
-                <ui:Button Padding="16,8" Margin="0,0,8,0" Content="{l:Tr Cal_Verify}" Command="{Binding VerifyCommand}" />
-                <ui:Button Padding="16,8" Margin="0,0,8,0" Content="{l:Tr Samples_Clear}" Command="{Binding ClearSamplesCommand}" />
+                <ui:Button Padding="16,8" Margin="0,0,8,0" Content="{Binding VerifyText}" Command="{Binding VerifyCommand}" />
                 <ui:Button Appearance="Transparent" Content="{l:Tr Common_Back}" Command="{Binding BackCommand}" />
             </WrapPanel>
             <DataGrid Margin="0,12,0,0" ItemsSource="{Binding Samples}" AutoGenerateColumns="False" IsReadOnly="True"

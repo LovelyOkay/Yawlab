@@ -110,6 +110,11 @@ namespace YawLab.ViewModels
             }
         }
 
+        public string AboutText
+        {
+            get { return VersionText + " · " + L.Get("Settings_AboutHint"); }
+        }
+
         partial void OnThemeIndexChanged(int value)
         {
             _settings.Theme = Themes[Math.Max(0, Math.Min(Themes.Length - 1, value))];
