@@ -83,7 +83,7 @@ if ($Package) {
         foreach ($file in 'CALIBRATION.md', 'DATA_SOURCES.md', 'RELEASE_NOTES.md') {
             Copy-Item -LiteralPath (Join-Path $root "docs\$file") -Destination (Join-Path $stage 'docs') -Force
         }
-        foreach ($file in 'measure.png', 'convert.png', 'library.png', 'settings.png', 'hud.png') {
+        foreach ($file in 'calibrate.png', 'convert.png', 'library.png', 'settings.png', 'hud.png') {
             Copy-Item -LiteralPath (Join-Path $root "screenshots\$file") -Destination (Join-Path $stage 'screenshots') -Force
         }
 
