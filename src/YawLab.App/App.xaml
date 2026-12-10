@@ -10,7 +10,8 @@
                 <ui:ThemesDictionary Theme="Dark" />
                 <ui:ControlsDictionary />
             </ResourceDictionary.MergedDictionaries>
-            <FontFamily x:Key="MonoFont">Cascadia Mono, Consolas</FontFamily>
+            <!-- 数字、表格、公式、键帽使用内置 Maple Mono（SIL OFL 1.1）；正文使用系统字体。 -->
+            <FontFamily x:Key="MonoFont">pack://application:,,,/Fonts/#Maple Mono, Consolas</FontFamily>
             <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
             <vm:InverseBooleanToVisibilityConverter x:Key="InverseBoolToVisibility" />
             <vm:StepToVisibilityConverter x:Key="StepToVisibility" />

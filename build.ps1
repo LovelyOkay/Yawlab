@@ -77,7 +77,7 @@ if ($Package) {
 
         Copy-Item -LiteralPath $variant.Exe -Destination $stage -Force
         Copy-Item -LiteralPath (Join-Path $root 'assets\portable.txt') -Destination $stage -Force
-        foreach ($file in 'README.md', 'LICENSE', 'CHANGELOG.md') {
+        foreach ($file in 'README.md', 'LICENSE', 'THIRD-PARTY-NOTICES.md', 'CHANGELOG.md') {
             Copy-Item -LiteralPath (Join-Path $root $file) -Destination $stage -Force
         }
         foreach ($file in 'CALIBRATION.md', 'DATA_SOURCES.md', 'RELEASE_NOTES.md') {

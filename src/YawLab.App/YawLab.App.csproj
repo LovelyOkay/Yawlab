@@ -21,6 +21,7 @@
   <ItemGroup>
     <EmbeddedResource Include="..\..\assets\games.json" LogicalName="YawLab.assets.games.json" Link="assets\games.json" />
     <Resource Include="..\..\assets\yawlab.ico" Link="Assets\yawlab.ico" />
+    <Resource Include="Fonts\*.ttf" />
   </ItemGroup>
 
   <ItemGroup>

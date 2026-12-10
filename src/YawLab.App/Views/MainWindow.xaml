@@ -10,7 +10,8 @@
                  ExtendsContentIntoTitleBar="True"
                  WindowBackdropType="Mica"
                  WindowCornerPreference="Round"
-                 Icon="pack://application:,,,/Assets/yawlab.ico">
+                 Icon="pack://application:,,,/Assets/yawlab.ico"
+                 Typography.StandardLigatures="False" Typography.ContextualAlternates="False">
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
